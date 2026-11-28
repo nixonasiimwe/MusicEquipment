@@ -527,6 +527,60 @@ function route_(req) {
       return { needs: needsWithTotals_() };
     }
 
+    case 'staffSetNeeds': {
+      requireStaff_(req);
+      const raw = Array.isArray(req.names) ? req.names : [];
+      const seen = {};
+      const names = [];
+      for (let i = 0; i < raw.length; i++) {
+        const s = String(raw[i] || '').trim().slice(0, 60);
+        const k = s.toLowerCase();
+        if (s.length >= 2 && !seen[k]) { seen[k] = true; names.push(s); }
+      }
+      if (!names.length) throw new Error('Type at least one giving option');
+
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        const sh = needSheet_();
+        const existing = getNeeds_();
+        const byLower = {};
+        existing.forEach(function(n){ byLower[n.name.toLowerCase()] = n; });
+
+        const keptIds = {};
+        const now = new Date().toISOString();
+        let nextNum = existing.length + 1;
+        const usedIds = existing.map(function(n){ return n.id; });
+
+        names.forEach(function(nm){
+          const hit = byLower[nm.toLowerCase()];
+          if (hit) {
+            keptIds[hit.id] = true;
+            const r = needRow_(hit.id);
+            if (r > 0) {
+              sh.getRange(r, 2).setValue(nm);
+              sh.getRange(r, 5).setValue(true);
+            }
+          } else {
+            while (usedIds.indexOf('NEED-' + nextNum) >= 0) nextNum++;
+            const newId = 'NEED-' + nextNum;
+            usedIds.push(newId);
+            keptIds[newId] = true;
+            sh.appendRow([newId, nm, 0, '', true, now]);
+          }
+        });
+
+        /* Pause any existing needs not in the submitted list so guests only see what was typed. */
+        existing.forEach(function(n){
+          if (!keptIds[n.id] && n.active) {
+            const r = needRow_(n.id);
+            if (r > 0) sh.getRange(r, 5).setValue(false);
+          }
+        });
+      } finally { lock.releaseLock(); }
+      return { needs: needsWithTotals_() };
+    }
+
     default:
       throw new Error('Unknown action: ' + req.action);
   }
