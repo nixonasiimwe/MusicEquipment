@@ -160,7 +160,7 @@
   .give-tabs button:hover{color:var(--ink)}
   .give-tabs button.active{background:var(--hero);color:#fff}
   body.staff .give-tabs button.active{background:var(--brand);color:#0E1511}
-  #gtab-gift,#gtab-shirt{border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:0;padding-top:26px}
+  #gtab-gift{margin-top:0}
 
   /* ---------- Amount chips ---------- */
   .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0}
@@ -323,6 +323,22 @@
   .modal-card{width:100%;max-width:380px;background:linear-gradient(176deg, var(--surface) 0%, var(--surface-2) 100%);border-radius:var(--r-lg);padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
   .modal-card h2{font-family:var(--display);font-weight:500;font-size:1.4rem;margin-bottom:8px;color:var(--ink);letter-spacing:-.01em}
   .modal-card .sub{color:var(--ink-2);font-size:.88rem;line-height:1.6}
+  /* Equipment needs (guest picker + staff manager) */
+  .needs{display:grid;gap:9px;margin-top:6px}
+  .need{display:block;width:100%;text-align:left;background:var(--field);border:2px solid transparent;border-radius:var(--r-md);padding:13px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+  .need:hover{background:var(--field-hi)}
+  .need.active{border-color:var(--brand);background:var(--surface)}
+  .need .n-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .need .n-name{font-weight:600}
+  .need .n-goal{font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+  .need .n-desc{font-size:.85rem;color:var(--ink-2);margin-top:3px}
+  .bar{height:6px;border-radius:6px;background:var(--rule);margin-top:9px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--brand);border-radius:6px}
+  .need-admin{background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px;margin-bottom:9px}
+  .need-admin.off{opacity:.6}
+  .need-admin .na-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .need-admin .na-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .kindflag.item{background:var(--brand);color:#fff}
 </style>
 </head>
 <body>
@@ -361,7 +377,7 @@
   <div class="brandmark">CCI Stockholm</div>
   <h1 class="display" id="dinner-word">Music Equipment</h1>
   <div class="joy" id="joy-word">Give with Joy.</div>
-  <p class="hero-sub">Every gift you give provides food for our youth ministry and feeds a family in the city. Serving Christ by serving others.</p>
+  <p class="hero-sub">Every gift helps equip our worship team with the instruments and sound gear we need to lead the church in praise. Serving Christ by serving others.</p>
   <div class="hero-verse">2 Corinthians 9:7</div>
   <span id="formlabel" style="display:none"></span>
 </header>
@@ -373,15 +389,12 @@
   <!-- ============ GUEST VIEWS ============ -->
 
   <section class="view active" id="view-give">
-    <div class="give-tabs" id="give-tabs">
-      <button data-gtab="gift" class="active">Give a gift</button>
-      <button data-gtab="shirt">Order a shirt</button>
-    </div>
-
-    <!-- ===== Gift tab ===== -->
     <div id="gtab-gift" class="card">
       <h2>If you are led to give</h2>
-      <p class="sub">Enter your name and the amount you'd like to send to the CCI Music Equipment. We'll open Swish for you on the next screen.</p>
+      <p class="sub">Choose what you'd like to give towards, then enter your name and amount. We'll open Swish for you on the next screen.</p>
+
+      <label>What are you giving towards?</label>
+      <div class="needs" id="needs-list"><p class="hint">Loading equipment needs…</p></div>
 
       <label for="g-name">Your name</label>
       <input id="g-name" autocomplete="name" placeholder="e.g. Grace Nabirye">
@@ -403,30 +416,6 @@
 
       <p class="error" id="give-error"></p>
       <button class="btn" id="btn-give">Continue to Swish</button>
-      <p class="hint center">The Swish number and your unique reference will be filled in for you on the next screen.</p>
-    </div>
-
-    <!-- ===== Shirt tab ===== -->
-    <div id="gtab-shirt" class="card" style="display:none">
-      <h2>Order the Music Equipment tee</h2>
-      <p class="sub"><b id="shirt-price-line">200 kr</b> per shirt. Collect your order at CCI Stockholm — we’ll message you as soon as it’s ready.</p>
-
-      <label for="s-name">Your name</label>
-      <input id="s-name" autocomplete="name" placeholder="e.g. Grace Nabirye">
-
-      <label for="s-contact">Phone or email <span class="opt">(so we can tell you when to pick up)</span></label>
-      <input id="s-contact" autocomplete="tel" placeholder="07x xxx xx xx or you@example.com">
-
-      <div class="order-lines" id="size-lines" style="margin-top:22px"></div>
-      <button type="button" class="addline" id="btn-add-line">Add another size</button>
-
-      <div class="total-line">
-        <span class="tl-label">Total<span class="tl-count" id="s-total-break">No shirts chosen yet</span></span>
-        <span class="total-amt" id="s-total">0 kr</span>
-      </div>
-
-      <p class="error" id="shirt-error"></p>
-      <button class="btn" id="btn-shirt">Continue to Swish</button>
       <p class="hint center">The Swish number and your unique reference will be filled in for you on the next screen.</p>
     </div>
 
@@ -469,9 +458,9 @@
   <section class="view" id="view-lookup">
     <div class="card">
       <h2>Check your record</h2>
-      <p class="sub">Enter the reference we gave you — it starts with <b>FBG-</b> for a gift or <b>FBT-</b> for a shirt order.</p>
+      <p class="sub">Enter the reference we gave you — it starts with <b>GIFT-</b>.</p>
       <label for="lu-ref">Reference</label>
-      <input id="lu-ref" placeholder="FBG-XXXXXX or FBT-XXXXXX" style="text-transform:uppercase">
+      <input id="lu-ref" placeholder="GIFT-XXXXXX" style="text-transform:uppercase">
       <p class="error" id="lu-error"></p>
       <button class="btn" id="btn-lookup">Look up</button>
       <div id="lu-result" style="margin-top:14px"></div>
@@ -506,7 +495,7 @@
 
     <div id="atab-live">
       <div class="queuehead">
-        Open your <b>Swish app</b> beside this list. Every gift's message field /^(FBG|FBT)-[A-Z0-9]{4,}$/ carries an <b>FBG-</b> or <b>FBT-</b> reference — match it against your Swish history, then tap <b>Received</b> here. If the amount in Swish is different, you can correct it when confirming.
+        Open your <b>Swish app</b> beside this list. Every gift's message field carries a <b>GIFT-</b> reference — match it against your Swish history, then tap <b>Received</b> here. If the amount in Swish is different, you can correct it when confirming.
       </div>
       <div class="filterbar" id="filter-bar">
         <button data-f="unreceived" class="active">Awaiting <span id="f-count-un"></span></button>
@@ -515,7 +504,7 @@
         <button data-f="all">All</button>
       </div>
       <div class="row" style="margin-bottom:10px">
-        <input id="live-search" placeholder="Search name, reference or size…">
+        <input id="live-search" placeholder="Search name, reference or equipment…">
         <button class="btn small ghost" id="btn-refresh" style="flex:0 0 auto">Refresh</button>
       </div>
       <div id="live-list"><p class="hint center">Loading…</p></div>
@@ -528,16 +517,6 @@
           <div class="n" id="st-received">0 kr</div>
           <div class="sub" id="st-received-sub">from 0 contributions · matched in Swish</div>
         </div>
-        <div class="headline">
-          <div class="l">Gifts</div>
-          <div class="n" id="st-gift-recv">0 kr</div>
-          <div class="sub" id="st-gift-sub">0 received</div>
-        </div>
-        <div class="headline">
-          <div class="l">Shirts</div>
-          <div class="n" id="st-shirt-recv">0 kr</div>
-          <div class="sub" id="st-shirt-sub">0 sold</div>
-        </div>
       </div>
       <div class="stats-mini">
         <div class="stat"><div class="n" id="st-count">0</div><div class="l">Givers</div></div>
@@ -549,60 +528,47 @@
         <p class="sub"><span id="st-await">0 kr</span> across <span id="st-await-sub">0 to reconcile</span>.</p>
       </div>
       <div class="card" style="padding:15px 16px">
-        <h2 style="margin-bottom:4px">Shirts by size</h2>
-        <p class="sub" id="sz-hint">Paid and pending orders.</p>
-        <div class="size-totals" id="size-totals">
-          <div class="size-box"><div class="sz" data-sz="S">0</div><div class="ct">S</div></div>
-          <div class="size-box"><div class="sz" data-sz="M">0</div><div class="ct">M</div></div>
-          <div class="size-box"><div class="sz" data-sz="L">0</div><div class="ct">L</div></div>
-          <div class="size-box"><div class="sz" data-sz="XL">0</div><div class="ct">XL</div></div>
-          <div class="size-box"><div class="sz" data-sz="XXL">0</div><div class="ct">XXL</div></div>
-        </div>
+        <h2 style="margin-bottom:4px">By equipment</h2>
+        <p class="sub">Received so far against each goal. Pending gifts shown in brackets.</p>
+        <div id="need-totals" style="margin-top:12px"></div>
       </div>
     </div>
 
     <div id="atab-setup" style="display:none">
       <div class="card">
         <h2>Add by hand</h2>
-        <p class="sub">For someone giving in cash or ordering a shirt in person. Marks it as received immediately.</p>
+        <p class="sub">For someone giving in cash or in person. Marks it as received immediately.</p>
 
-        <label>What is it?</label>
-        <div class="kind-picker" id="a-kind-picker">
-          <button type="button" data-kind="gift" class="active">Gift</button>
-          <button type="button" data-kind="shirt">Shirt</button>
-        </div>
+        <label>Giving towards</label>
+        <div id="a-need-host"></div>
 
         <label for="a-name">Name</label>
         <input id="a-name" placeholder="Name">
 
-        <!-- Gift-only: amount -->
-        <div id="a-gift-fields">
-          <label for="a-amount">Amount (kr)</label>
-          <input id="a-amount" type="number" min="1" inputmode="numeric" placeholder="e.g. 500">
-        </div>
-
-        <!-- Shirt-only: per-size steppers -->
-        <div id="a-shirt-fields" style="display:none">
-          <div class="order-lines" id="a-size-lines" style="margin-top:22px"></div>
-          <button type="button" class="addline" id="a-btn-add-line">Add another size</button>
-          <div class="total-line">
-            <span class="tl-label">Total<span class="tl-count" id="a-total-break">No shirts chosen yet</span></span>
-            <span class="total-amt" id="a-shirt-total">0 kr</span>
-          </div>
-        </div>
+        <label for="a-amount">Amount (kr)</label>
+        <input id="a-amount" type="number" min="1" inputmode="numeric" placeholder="e.g. 500">
 
         <label for="a-contact">Phone or email <span class="opt">(optional)</span></label>
-        <input id="a-contact" placeholder="For a thank-you or pickup reminder">
+        <input id="a-contact" placeholder="For a thank-you">
         <p class="error" id="a-error"></p>
-        <button class="btn" id="btn-add-gift">Record</button>
+        <button class="btn" id="btn-add-gift">Record gift</button>
       </div>
 
       <div class="card">
-        <h2>Shirt price</h2>
-        <p class="sub">The price shown to guests and used to work out the Swish total. Change it here any time.</p>
-        <label for="set-shirt-price">Price per shirt (kr)</label>
-        <input id="set-shirt-price" type="number" min="1" inputmode="numeric" placeholder="e.g. 200">
-        <button class="btn ghost" id="btn-save-price">Update price</button>
+        <h2>Equipment needs</h2>
+        <p class="sub">What guests can give towards. Add, edit, pause or remove items any time as needs change — the giving page updates straight away.</p>
+        <div id="needs-admin"><p class="hint">Loading…</p></div>
+        <div class="divider"></div>
+        <h2 id="need-form-title" style="font-size:1.1rem">Add an item</h2>
+        <input type="hidden" id="need-id">
+        <label for="need-name">Name</label>
+        <input id="need-name" placeholder="e.g. Microphones">
+        <label for="need-goal">Goal (kr) <span class="opt">(optional — shows a progress bar)</span></label>
+        <input id="need-goal" type="number" min="0" inputmode="numeric" placeholder="e.g. 10000">
+        <label for="need-desc">Short description <span class="opt">(optional)</span></label>
+        <input id="need-desc" placeholder="e.g. 4 wireless handheld mics for the worship team">
+        <button class="btn ghost" id="btn-save-need">Add item</button>
+        <div class="center"><button class="linkbtn" id="btn-cancel-need" style="display:none">Cancel editing</button></div>
       </div>
 
       <div class="card">
@@ -793,20 +759,18 @@ $('dinner-word').addEventListener('click', countTap);
 
 /* ---------- state ---------- */
 
-let currentGift = null;         // record being paid or just paid (gift or shirt)
+let currentGift = null;         // record being paid or just paid
 let pinHash = LS.get('pinHash', null);
-let allGifts = [];              // staff cache (gifts + shirts)
+let allGifts = [];              // staff cache
 let liveFilter = 'unreceived';
 let liveSearch = '';
 let refreshTimer = null;
 let currentReceiveId = null;    // id being confirmed in modal
 
-/* Give-page UI state */
-let giveTab = 'gift';           // 'gift' | 'shirt'
-let shirtPrice = 200;           // fetched from server config; staff can edit
-
-/* Staff Setup — add-by-hand state */
-let addKind = 'gift';           // 'gift' | 'shirt'
+/* Equipment needs — set up by staff in the Setup tab. */
+let needs = [];                 // [{id,name,goal,description,active,raised,pending}]
+let selectedNeed = '';          // need id chosen on the give page ('' = where most needed)
+let addNeed = '';               // need id chosen in add-by-hand
 
 /* If a saved PIN is present, jump straight to staff. Otherwise start on give. */
 function bootView(){
@@ -817,8 +781,6 @@ function bootView(){
   } else {
     setChrome(false);
     show('give');
-    /* Fetch the public shirt price so the guest sees the current number
-       even if staff has changed it. Fail-quiet — the default stays. */
     fetchPublicConfig();
   }
 }
@@ -826,20 +788,47 @@ function bootView(){
 async function fetchPublicConfig(){
   try {
     const cfg = await api('config', {});
-    if (cfg && Number(cfg.shirtPrice) > 0) {
-      shirtPrice = Number(cfg.shirtPrice);
-      updateShirtPriceDisplay();
-    }
+    needs = (cfg && cfg.needs) || [];
   } catch (e) {
-    /* Stay quiet — the giving page still works; the price shown is the
-       default from the file. Staff can correct via the Setup tab. */
+    /* Stay quiet — guests can still give "where most needed". */
   }
+  renderNeedPicker();
 }
 
-function updateShirtPriceDisplay(){
-  updateShirtTotal();
-  updateAddShirtTotal();
+function needProgress(n){
+  const goal = Number(n.goal) || 0;
+  if (!goal) return '';
+  const pct = Math.min(100, Math.round((Number(n.raised) || 0) / goal * 100));
+  return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
 }
+
+/* Guest picker: one card per active need, plus "where most needed". */
+function renderNeedPicker(){
+  const host = $('needs-list'); if (!host) return;
+  const active = needs.filter(n => n.active);
+  if (selectedNeed && !active.some(n => n.id === selectedNeed)) selectedNeed = '';
+  if (!selectedNeed && active.length === 1) selectedNeed = active[0].id;
+  const cards = active.map(n =>
+    '<button type="button" class="need' + (selectedNeed === n.id ? ' active' : '') + '" data-need="' + esc(n.id) + '">' +
+      '<div class="n-top"><span class="n-name">' + esc(n.name) + '</span>' +
+        (Number(n.goal) ? '<span class="n-goal">' + fmtKr(n.raised) + ' of ' + fmtKr(n.goal) + '</span>' : '') +
+      '</div>' +
+      (n.description ? '<div class="n-desc">' + esc(n.description) + '</div>' : '') +
+      needProgress(n) +
+    '</button>');
+  cards.push('<button type="button" class="need' + (selectedNeed === '' ? ' active' : '') + '" data-need="">' +
+    '<div class="n-top"><span class="n-name">Wherever it\u2019s needed most</span></div></button>');
+  host.innerHTML = cards.join('');
+  host.querySelectorAll('.need').forEach(b => {
+    b.onclick = () => { selectedNeed = b.dataset.need; renderNeedPicker(); };
+  });
+}
+
+function needName(id){
+  const n = needs.find(x => x.id === id);
+  return n ? n.name : '';
+}
+function itemLabel(g){ return g.item || 'Where most needed'; }
 
 function setChrome(isStaff){
   document.body.classList.toggle('staff', !!isStaff);
@@ -847,17 +836,6 @@ function setChrome(isStaff){
   /* .verse-line is hidden via CSS (body.staff .verse-line). */
   if (isStaff) startAutoRefresh(); else stopAutoRefresh();
 }
-
-/* ---------- give-page tabs (Gift vs Shirt) ---------- */
-document.querySelectorAll('#give-tabs button').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('#give-tabs button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    giveTab = btn.dataset.gtab;
-    $('gtab-gift').style.display  = giveTab === 'gift'  ? '' : 'none';
-    $('gtab-shirt').style.display = giveTab === 'shirt' ? '' : 'none';
-  };
-});
 
 /* ---------- amount chips (gift) ---------- */
 document.querySelectorAll('#chips .chip').forEach(btn => {
@@ -969,144 +947,6 @@ function buildSelect(options, value, onPick, ariaLabel){
   return wrap;
 }
 
-/* ---------- shirt order lines ----------
-   A buyer picks a size and a quantity, and can add more lines to mix sizes
-   in one order. Sizes already on the order are disabled in the other menus. */
-
-const SIZE_ORDER = ['S','M','L','XL','XXL'];
-const MAX_PER_LINE = 10;
-
-function createLineGroup(containerId, addBtnId, onChange){
-  const lines = [{ size:'M', qty:1 }];
-
-  function render(){
-    const host = $(containerId);
-    if (!host) return;
-    closeOpenSelect();
-    host.innerHTML = '';
-
-    lines.forEach((line, idx) => {
-      const taken = lines.filter((l,i) => i !== idx).map(l => l.size);
-      const row = document.createElement('div');
-      row.className = 'order-line' + (idx > 0 ? ' subsequent' : '');
-
-      /* Size */
-      const sizeWrap = document.createElement('div');
-      sizeWrap.innerHTML = '<span class="ln-lbl">Size</span>';
-      sizeWrap.appendChild(buildSelect(
-        SIZE_ORDER.map(sz => ({ value:sz, label:sz, disabled: taken.indexOf(sz) >= 0 })),
-        line.size,
-        v => { line.size = v; render(); onChange && onChange(); },
-        'Shirt size'
-      ));
-
-      /* Quantity */
-      const qtyWrap = document.createElement('div');
-      qtyWrap.innerHTML = '<span class="ln-lbl">Qty</span>';
-      const qtyOpts = [];
-      for (let n = 1; n <= MAX_PER_LINE; n++) qtyOpts.push({ value:n, label:String(n) });
-      qtyWrap.appendChild(buildSelect(
-        qtyOpts, line.qty,
-        v => { line.qty = Number(v) || 1; render(); onChange && onChange(); },
-        'Quantity'
-      ));
-
-      /* Remove — hidden on the only line so one always remains. */
-      const rm = document.createElement('button');
-      rm.type = 'button'; rm.className = 'line-remove';
-      rm.innerHTML = '&times;';
-      rm.setAttribute('aria-label', 'Remove this size');
-      if (lines.length === 1) rm.hidden = true;
-      rm.onclick = () => { lines.splice(idx,1); render(); onChange && onChange(); };
-
-      row.appendChild(sizeWrap); row.appendChild(qtyWrap); row.appendChild(rm);
-      host.appendChild(row);
-    });
-
-    const addBtn = $(addBtnId);
-    if (addBtn) addBtn.disabled = lines.length >= SIZE_ORDER.length;
-  }
-
-  function addLine(){
-    const taken = lines.map(l => l.size);
-    const next = SIZE_ORDER.find(s => taken.indexOf(s) < 0);
-    if (!next) return;
-    lines.push({ size: next, qty: 1 });
-    render(); onChange && onChange();
-  }
-
-  const addBtn = $(addBtnId);
-  if (addBtn) addBtn.onclick = addLine;
-
-  return {
-    render: render,
-    total: function(){ return lines.reduce((s,l) => s + (Number(l.qty)||0), 0); },
-    sizes: function(){
-      const out = {};
-      lines.forEach(l => { out[l.size] = (out[l.size] || 0) + (Number(l.qty)||0); });
-      return out;
-    },
-    reset: function(){ lines.length = 0; lines.push({ size:'M', qty:1 }); render(); }
-  };
-}
-
-let shirtLines = null;   // public form
-let addLines   = null;   // admin add-by-hand
-
-function updateShirtTotal(){
-  if (!shirtLines) return;
-  const n = shirtLines.total();
-  const t  = $('s-total');       if (t)  t.textContent  = fmtKr(n * shirtPrice);
-  const br = $('s-total-break'); if (br) br.textContent = n
-    ? n + ' shirt' + (n === 1 ? '' : 's') + ' at ' + shirtPrice + ' kr'
-    : 'No shirts chosen yet';
-  const pr = $('shirt-price-line'); if (pr) pr.textContent = shirtPrice + ' kr';
-}
-
-function updateAddShirtTotal(){
-  if (!addLines) return;
-  const n = addLines.total();
-  const t  = $('a-shirt-total'); if (t)  t.textContent  = fmtKr(n * shirtPrice);
-  const br = $('a-total-break'); if (br) br.textContent = n
-    ? n + ' shirt' + (n === 1 ? '' : 's') + ' at ' + shirtPrice + ' kr'
-    : 'No shirts chosen yet';
-}
-
-function initSizeRows(){
-  shirtLines = createLineGroup('size-lines',   'btn-add-line',   updateShirtTotal);
-  addLines   = createLineGroup('a-size-lines', 'a-btn-add-line', updateAddShirtTotal);
-  shirtLines.render();
-  addLines.render();
-  updateShirtTotal();
-  updateAddShirtTotal();
-}
-
-$('btn-shirt').onclick = async () => {
-  const name = $('s-name').value.trim();
-  const contact = $('s-contact').value.trim();
-  const totalShirts = shirtLines.total();
-  const err = $('shirt-error');
-
-  if (name.length < 2) { err.textContent = 'Enter your name so we know whose shirt this is.'; err.style.display='block'; return; }
-  if (totalShirts < 1) { err.textContent = 'Choose at least one shirt.';                      err.style.display='block'; return; }
-  err.style.display = 'none';
-
-  const sizes = shirtLines.sizes();
-
-  const b = $('btn-shirt'); b.disabled = true; b.classList.add('loading');
-  try {
-    const rec = await api('pledge', { kind:'shirt', name, contact, sizes });
-    currentGift = rec;
-    buildPay(rec);
-    show('pay');
-  } catch (e) {
-    err.textContent = e.message || 'Could not save that. Please try again.';
-    err.style.display = 'block';
-  } finally {
-    b.disabled = false; b.classList.remove('loading');
-  }
-};
-
 /* ---------- give: submit ---------- */
 
 $('btn-give').onclick = async () => {
@@ -1121,7 +961,7 @@ $('btn-give').onclick = async () => {
 
   const b = $('btn-give'); b.disabled = true; b.classList.add('loading');
   try {
-    const gift = await api('pledge', { kind:'gift', name, contact, amount });
+    const gift = await api('pledge', { kind:'gift', name, contact, amount, needId: selectedNeed });
     currentGift = gift;
     buildPay(gift);
     show('pay');
@@ -1192,14 +1032,9 @@ $('btn-sent').onclick = async () => {
     const saved = LS.get('myGifts', []);
     saved.unshift({ id: currentGift.id, kind: currentGift.kind, name: currentGift.name, amount: currentGift.amount, at: Date.now() });
     LS.set('myGifts', saved.slice(0, 5));
-    const isShirt = currentGift.kind === 'shirt';
-    $('thanks-title').textContent = isShirt
-      ? ((currentGift.qty > 1 ? 'Your shirts are reserved' : 'Your shirt is reserved'))
-      : 'Thank you for your gift';
-    const sizeBreak = isShirt ? formatSizes(currentGift.size) : '';
-    $('thanks-line').textContent  = isShirt
-      ? 'Order of ' + sizeBreak + ' (' + currentGift.qty + ' shirt' + (currentGift.qty === 1 ? '' : 's') + ') for ' + fmtKr(currentGift.amount) + ' \u2014 we\u2019ll be in touch about pickup.'
-      : 'Your gift of ' + fmtKr(currentGift.amount) + ' is recorded.';
+    $('thanks-title').textContent = 'Thank you for your gift';
+    $('thanks-line').textContent  = 'Your gift of ' + fmtKr(currentGift.amount) + ' towards ' +
+      (currentGift.item ? currentGift.item : 'wherever it\u2019s needed most') + ' is recorded.';
     $('thanks-ref').textContent = currentGift.id;
     show('thanks');
   } catch (e) {
@@ -1215,17 +1050,16 @@ $('btn-pay-back').onclick = () => { show('give'); };
 
 $('btn-give-again').onclick = () => {
   /* Clear BOTH forms so the next giver at the same phone starts fresh. */
-  ['g-name','g-contact','g-amount','s-name','s-contact'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  ['g-name','g-contact','g-amount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
   document.querySelectorAll('#chips .chip').forEach(b => b.classList.remove('active'));
-  shirtLines.reset();
-  updateShirtTotal();
+  fetchPublicConfig();
   currentGift = null;
   show('give');
 };
 
 $('btn-check-later').onclick = () => {
   if (!currentGift) { toast('No record to save'); return; }
-  const label = currentGift.kind === 'shirt' ? 'shirt order' : 'gift';
+  const label = 'gift';
   const text = 'CCI Music Equipment ' + label + ' reference: ' + currentGift.id + ' (' + fmtKr(currentGift.amount) + ')';
   try {
     if (navigator.share) navigator.share({ text: text }).catch(()=>{});
@@ -1245,8 +1079,8 @@ $('btn-lookup-back').onclick = () => show('give');
 $('btn-lookup').onclick = async () => {
   const ref = $('lu-ref').value.trim().toUpperCase();
   const err = $('lu-error'); err.style.display = 'none';
-  if (!/^(GIFT|TEE)-[A-Z0-9]{4,}$/.test(ref)) {
-    err.textContent = 'That doesn\u2019t look like a reference. It starts with FBG- or FBT-.';
+  if (!/^GIFT-[A-Z0-9]{4,}$/.test(ref)) {
+    err.textContent = 'That doesn\u2019t look like a reference. It starts with GIFT-.';
     err.style.display = 'block'; return;
   }
   const b = $('btn-lookup'); b.disabled = true; b.classList.add('loading');
@@ -1254,9 +1088,7 @@ $('btn-lookup').onclick = async () => {
     const g = await api('lookup', { id: ref });
     const statusText = g.status === 'received' ? 'Received' : g.status === 'claimed' ? 'Awaiting confirmation' : 'Pending';
     const cls = g.status === 'received' ? 'received' : g.status === 'claimed' ? 'claimed' : 'pending';
-    const kindBadge = g.kind === 'shirt'
-      ? '<span class="kindflag shirt">Shirt · ' + esc(formatSizes(g.size) || ('?×' + (g.qty||1))) + '</span>'
-      : '<span class="kindflag gift">Gift</span>';
+    const kindBadge = '<span class="kindflag item">' + esc(itemLabel(g)) + '</span>';
     $('lu-result').innerHTML =
       '<div class="giftrow"><div class="g-top">' +
         '<div><div class="g-name">' + esc(g.name) + '</div><div class="g-ref">' + esc(g.id) + '</div></div>' +
@@ -1337,13 +1169,11 @@ async function loadGifts(){
   if (!pinHash) return;
   try {
     const res = await api('staffList', { pin: pinHash });
-    /* Backend returns {gifts, shirtPrice}. */
+    /* Backend returns {gifts, needs}. */
     allGifts = (res && res.gifts) || [];
-    if (res && Number(res.shirtPrice) > 0) {
-      shirtPrice = Number(res.shirtPrice);
-      const inp = $('set-shirt-price');
-      if (inp && !inp.value) inp.value = shirtPrice;
-    }
+    needs = (res && res.needs) || [];
+    renderNeedsAdmin();
+    renderAddNeedPicker();
     renderLive();
     if ($('atab-stats').style.display !== 'none') renderStats();
     updateLiveCount();
@@ -1394,8 +1224,7 @@ function giftMatchesSearch(g){
   const q = liveSearch;
   return String(g.name||'').toLowerCase().includes(q)
       || String(g.id||'').toLowerCase().includes(q)
-      || String(g.size||'').toLowerCase().includes(q)
-      || formatSizes(g.size||'').toLowerCase().includes(q)
+      || itemLabel(g).toLowerCase().includes(q)
       || String(g.contact||'').toLowerCase().includes(q);
 }
 
@@ -1429,10 +1258,7 @@ function giftRowHTML(g){
   const statusText = g.status === 'received' ? 'Received' : g.status === 'claimed' ? 'Confirmed by giver' : 'Pending';
   const displayAmt = g.status === 'received' ? g.received : g.amount;
   const amtNote = (g.status === 'received' && g.received !== g.amount) ? ' <span class="g-meta" style="margin:0">(pledged ' + fmtKr(g.amount) + ')</span>' : '';
-  const isShirt = g.kind === 'shirt';
-  const kindFlag = isShirt
-    ? '<span class="kindflag shirt">Shirt · ' + esc(formatSizes(g.size) || ('?×' + (g.qty||1))) + '</span>'
-    : '<span class="kindflag gift">Gift</span>';
+  const kindFlag = '<span class="kindflag item">' + esc(itemLabel(g)) + '</span>';
   const contactBit = g.contact ? ', ' + esc(g.contact) : '';
   const timeBit = g.status === 'received' ? 'Received ' + timeAgo(g.receivedAt)
                 : g.status === 'claimed'  ? 'Sent ' + timeAgo(g.claimedAt)
@@ -1534,29 +1360,11 @@ function renderStats(){
   const awaiting     = claimed.concat(pending).reduce((s,g) => s + (Number(g.amount) || 0), 0);
   const avg          = received.length ? Math.round(totalRecv / received.length) : 0;
 
-  /* Gift-only totals (avg + largest exclude shirts to keep them meaningful). */
-  const giftsRecv  = received.filter(g => g.kind !== 'shirt');
-  const giftsAll   = allGifts.filter(g => g.kind !== 'shirt');
-  const giftRecvKr = giftsRecv.reduce((s,g) => s + (Number(g.received) || 0), 0);
-  const giftAvg    = giftsRecv.length ? Math.round(giftRecvKr / giftsRecv.length) : 0;
-  const giftLargest= giftsRecv.reduce((m,g) => Math.max(m, Number(g.received) || 0), 0);
-
-  /* Shirt-only totals (money + units). */
-  const shirtsRecv = received.filter(g => g.kind === 'shirt');
-  const shirtsAll  = allGifts.filter(g => g.kind === 'shirt');
-  const shirtRecvKr= shirtsRecv.reduce((s,g) => s + (Number(g.received) || 0), 0);
-  const shirtsSold = shirtsRecv.reduce((s,g) => s + (Number(g.qty) || 0), 0);
-  const shirtsPending = shirtsAll.filter(g => g.status !== 'received').reduce((s,g) => s + (Number(g.qty) || 0), 0);
+  const giftAvg    = avg;
+  const giftLargest= received.reduce((m,g) => Math.max(m, Number(g.received) || 0), 0);
 
   $('st-received').textContent = fmtKr(totalRecv);
   $('st-received-sub').textContent = 'Matched in Swish from ' + received.length + ' contribution' + (received.length === 1 ? '' : 's');
-
-  $('st-gift-recv').textContent = fmtKr(giftRecvKr);
-  $('st-gift-sub').textContent  = giftsRecv.length + ' received of ' + giftsAll.length;
-
-  $('st-shirt-recv').textContent = fmtKr(shirtRecvKr);
-  $('st-shirt-sub').textContent  = shirtsSold + ' sold'
-                                 + (shirtsPending ? ', ' + shirtsPending + ' pending' : '');
 
   $('st-await').textContent    = fmtKr(awaiting);
   $('st-await-sub').textContent = (claimed.length + pending.length) + ' record' + ((claimed.length + pending.length) === 1 ? '' : 's');
@@ -1565,39 +1373,35 @@ function renderStats(){
   $('st-avg').textContent      = fmtKr(giftAvg);
   $('st-largest').textContent  = fmtKr(giftLargest);
 
-  /* Shirts by size (all orders — paid + pending — counted by qty).
-     Each shirt row's `size` field holds "M:2,L:1" so we tally per piece. */
-  const sizes = { S:0, M:0, L:0, XL:0, XXL:0 };
-  shirtsAll.forEach(g => {
-    const parsed = parseSizes(g.size);
-    Object.keys(parsed).forEach(k => { if (sizes[k] != null) sizes[k] += parsed[k]; });
+  /* Per-equipment totals: every configured need plus anything given to an
+     item that has since been removed, plus "where most needed". */
+  const rows = {};
+  needs.forEach(n => { rows[n.name] = { name:n.name, goal:Number(n.goal)||0, recv:0, pend:0, off:!n.active }; });
+  allGifts.forEach(g => {
+    const k = itemLabel(g);
+    if (!rows[k]) rows[k] = { name:k, goal:0, recv:0, pend:0 };
+    if (g.status === 'received') rows[k].recv += Number(g.received) || 0;
+    else rows[k].pend += Number(g.amount) || 0;
   });
-  document.querySelectorAll('#size-totals .size-box').forEach(box => {
-    const el = box.querySelector('.sz');
-    const sz = el.getAttribute('data-sz');
-    const n = sizes[sz] || 0;
-    el.textContent = n;
-    box.classList.toggle('has', n > 0);
-  });
-  const sum = Object.keys(sizes).reduce((s,k) => s + sizes[k], 0);
-  $('sz-hint').textContent = sum
-    ? sum + ' shirt' + (sum === 1 ? '' : 's') + ' ordered so far, paid and pending'
-    : 'No shirt orders yet.';
+  const list = Object.keys(rows).map(k => rows[k]);
+  $('need-totals').innerHTML = list.length ? list.map(r =>
+    '<div class="need-admin' + (r.off ? ' off' : '') + '"><div class="na-top"><b>' + esc(r.name) + '</b><span>' +
+      fmtKr(r.recv) + (r.goal ? ' of ' + fmtKr(r.goal) : '') + (r.pend ? ' <span class="hint">(+' + fmtKr(r.pend) + ')</span>' : '') +
+    '</span></div>' + (r.goal ? needProgress({ goal:r.goal, raised:r.recv }) : '') + '</div>'
+  ).join('') : '<p class="hint">No gifts yet.</p>';
 }
 
 /* ---------- setup: walk-up add ---------- */
 
-/* Kind picker (Gift / Shirt) toggles which fields show. */
-document.querySelectorAll('#a-kind-picker button').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('#a-kind-picker button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    addKind = btn.dataset.kind;
-    $('a-gift-fields').style.display  = addKind === 'gift'  ? '' : 'none';
-    $('a-shirt-fields').style.display = addKind === 'shirt' ? '' : 'none';
-    $('btn-add-gift').textContent = addKind === 'shirt' ? 'Record shirt order' : 'Record gift';
-  };
-});
+/* Add-by-hand: pick which need the cash gift is for. */
+function renderAddNeedPicker(){
+  const host = $('a-need-host'); if (!host) return;
+  const opts = needs.filter(n => n.active).map(n => ({ value:n.id, label:n.name }));
+  opts.push({ value:'', label:'Wherever it\u2019s needed most' });
+  if (!opts.some(o => o.value === addNeed)) addNeed = opts[0].value;
+  host.innerHTML = '';
+  host.appendChild(buildSelect(opts, addNeed, v => { addNeed = v; renderAddNeedPicker(); }, 'Giving towards'));
+}
 
 $('btn-add-gift').onclick = async () => {
   const name = $('a-name').value.trim();
@@ -1605,20 +1409,10 @@ $('btn-add-gift').onclick = async () => {
   const err = $('a-error');
   if (name.length < 2) { err.textContent = 'Enter a name.'; err.style.display='block'; return; }
 
-  let payload = { pin: pinHash, by: 'staff', status: 'received', name, contact, kind: addKind };
-  let summaryAmt;
-
-  if (addKind === 'shirt') {
-    const total = addLines.total();
-    if (total < 1) { err.textContent = 'Choose at least one shirt.'; err.style.display='block'; return; }
-    payload.sizes = addLines.sizes();
-    summaryAmt    = total * shirtPrice;
-  } else {
-    const amount = parseInt($('a-amount').value, 10);
-    if (!(amount > 0)) { err.textContent = 'Enter an amount.'; err.style.display='block'; return; }
-    payload.amount = amount;
-    summaryAmt = amount;
-  }
+  const amount = parseInt($('a-amount').value, 10);
+  if (!(amount > 0)) { err.textContent = 'Enter an amount.'; err.style.display='block'; return; }
+  const payload = { pin: pinHash, by: 'staff', status: 'received', name, contact, kind: 'gift', amount, needId: addNeed };
+  const summaryAmt = amount;
   err.style.display = 'none';
 
   const b = $('btn-add-gift'); b.disabled = true; b.classList.add('loading');
@@ -1627,36 +1421,100 @@ $('btn-add-gift').onclick = async () => {
     allGifts.unshift(g);
     /* Reset fields */
     ['a-name','a-contact','a-amount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
-    addLines.reset();
-    updateAddShirtTotal();
     renderLive(); updateLiveCount();
     if ($('atab-stats').style.display !== 'none') renderStats();
-    const label = addKind === 'shirt' ? 'Shirt order' : 'Gift';
-    toast(label + ' recorded — ' + fmtKr(summaryAmt) + ' from ' + name);
+    toast('Gift recorded — ' + fmtKr(summaryAmt) + ' from ' + name);
   } catch (e) {
     err.textContent = e.message || 'Could not save.';
     err.style.display = 'block';
   } finally { b.disabled = false; b.classList.remove('loading'); }
 };
 
-/* Update the shirt price shown to guests (and used for the Swish total). */
-$('btn-save-price').onclick = async () => {
-  const p = parseInt($('set-shirt-price').value, 10);
-  if (!(p > 0)) { toast('Enter a valid price'); return; }
-  const b = $('btn-save-price'); b.disabled = true; b.classList.add('loading');
-  try {
-    const res = await api('staffSetShirtPrice', { pin: pinHash, price: p });
-    shirtPrice = Number(res.shirtPrice) || p;
-    updateShirtPriceDisplay();
-    toast('Shirt price updated to ' + fmtKr(shirtPrice));
-  } catch (e) { toast('Could not update: ' + (e.message || 'try again')); }
+/* ---------- setup: equipment needs ---------- */
+
+function renderNeedsAdmin(){
+  const host = $('needs-admin'); if (!host) return;
+  if (!needs.length) { host.innerHTML = '<p class="hint">No items yet. Add one below.</p>'; return; }
+  host.innerHTML = needs.map(n =>
+    '<div class="need-admin' + (n.active ? '' : ' off') + '">' +
+      '<div class="na-top"><b>' + esc(n.name) + (n.active ? '' : ' (paused)') + '</b><span>' +
+        fmtKr(n.raised) + (Number(n.goal) ? ' of ' + fmtKr(n.goal) : '') + '</span></div>' +
+      (n.description ? '<div class="hint" style="margin-top:3px">' + esc(n.description) + '</div>' : '') +
+      needProgress(n) +
+      '<div class="na-actions">' +
+        '<button class="btn small ghost" data-nact="edit" data-id="' + esc(n.id) + '">Edit</button>' +
+        '<button class="btn small ghost" data-nact="toggle" data-id="' + esc(n.id) + '">' + (n.active ? 'Pause' : 'Show again') + '</button>' +
+        '<button class="btn small ghost" data-nact="delete" data-id="' + esc(n.id) + '">Remove</button>' +
+      '</div>' +
+    '</div>').join('');
+  host.querySelectorAll('[data-nact]').forEach(b => { b.onclick = () => needAction(b.dataset.id, b.dataset.nact); });
+}
+
+function resetNeedForm(){
+  ['need-id','need-name','need-goal','need-desc'].forEach(id => $(id).value = '');
+  $('need-form-title').textContent = 'Add an item';
+  $('btn-save-need').textContent = 'Add item';
+  $('btn-cancel-need').style.display = 'none';
+}
+$('btn-cancel-need').onclick = resetNeedForm;
+
+async function saveNeed(need){
+  const res = await api('staffSaveNeed', { pin: pinHash, need: need });
+  needs = (res && res.needs) || needs;
+  renderNeedsAdmin(); renderAddNeedPicker();
+  if ($('atab-stats').style.display !== 'none') renderStats();
+}
+
+async function needAction(id, act){
+  const n = needs.find(x => x.id === id); if (!n) return;
+  if (act === 'edit') {
+    $('need-id').value = n.id; $('need-name').value = n.name;
+    $('need-goal').value = Number(n.goal) || ''; $('need-desc').value = n.description || '';
+    $('need-form-title').textContent = 'Edit ' + n.name;
+    $('btn-save-need').textContent = 'Save changes';
+    $('btn-cancel-need').style.display = '';
+    $('need-name').focus();
+    return;
+  }
+  if (act === 'toggle') {
+    try { await saveNeed(Object.assign({}, n, { active: !n.active })); toast(n.active ? n.name + ' hidden from guests' : n.name + ' is showing again'); }
+    catch (e) { toast('Could not update: ' + (e.message || 'try again')); }
+    return;
+  }
+  if (act === 'delete') {
+    const yes = await ask('Remove ' + n.name + '?', 'Guests won\u2019t see it any more. Gifts already given to it stay on the sheet.', 'Remove');
+    if (!yes) return;
+    try {
+      const res = await api('staffDeleteNeed', { pin: pinHash, id: id });
+      needs = (res && res.needs) || needs.filter(x => x.id !== id);
+      renderNeedsAdmin(); renderAddNeedPicker();
+      toast('Removed');
+    } catch (e) { toast('Could not remove: ' + (e.message || 'try again')); }
+  }
+}
+
+$('btn-save-need').onclick = async () => {
+  const name = $('need-name').value.trim();
+  if (name.length < 2) { toast('Enter a name for the item'); return; }
+  const id = $('need-id').value;
+  const existing = needs.find(x => x.id === id);
+  const need = {
+    id: id || '',
+    name: name,
+    goal: Math.max(0, parseInt($('need-goal').value, 10) || 0),
+    description: $('need-desc').value.trim(),
+    active: existing ? existing.active : true
+  };
+  const b = $('btn-save-need'); b.disabled = true; b.classList.add('loading');
+  try { await saveNeed(need); toast(id ? 'Saved' : name + ' added'); resetNeedForm(); }
+  catch (e) { toast('Could not save: ' + (e.message || 'try again')); }
   finally { b.disabled = false; b.classList.remove('loading'); }
 };
 
 /* ---------- setup: export CSV ---------- */
 
 $('btn-export').onclick = () => {
-  const cols = ['id','kind','name','contact','amount','received','size','qty','status','createdAt','claimedAt','receivedAt','by','note'];
+  const cols = ['id','item','name','contact','amount','received','status','createdAt','claimedAt','receivedAt','by','note'];
   const header = cols.join(',');
   const rows = allGifts.map(g => cols.map(c => {
     const v = g[c] == null ? '' : String(g[c]);
@@ -1706,7 +1564,6 @@ document.querySelectorAll('input[type=number]').forEach(el => {
 /* ---------- boot ---------- */
 
 paintOnline();
-initSizeRows();
 bootView();
 
 </script>

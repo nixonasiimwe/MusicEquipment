@@ -3,17 +3,16 @@
  * Google Apps Script bound to a Google Sheet.
  * (Duplicated from the CCI Food Bank backend.)
  *
- * Same operational pattern as the Dinner-with-Pastor-Jessica app:
- *  - Guests pledge a gift or buy a shirt → row created, unique reference.
+ * Same operational pattern as the Food Bank app:
+ *  - Guests pledge a gift towards an equipment need → row created, unique
+ *    GIFT- reference.
  *  - Guest pays via Swish with the reference in the message field.
  *  - Staff reconcile in the console, matching Swish message to the ref.
  *
- * New here (vs the dinner app):
- *  - A `kind` column: 'gift' or 'shirt'. Shirt rows carry `size` and `qty`.
- *  - References are prefixed per kind: GIFT- or TEE-. Staff can tell at a
- *    glance in Swish what each payment is for.
- *  - Shirt price lives in Config (default 200 kr) and is editable from the
- *    staff Setup tab — no redeploy needed to change it.
+ * Equipment needs live in the "Needs" tab and are managed by staff from the
+ * Setup tab of the console (add / edit / pause / remove) — no redeploy
+ * needed as needs change. Each gift records which need it was for in the
+ * `item` / `itemId` columns ('' = wherever it's needed most).
  *
  * Setup: see README.md. In short —
  *   1. Create a Google Sheet, Extensions > Apps Script, paste this file in.
@@ -25,8 +24,9 @@
 
 const GIFT_SHEET = 'Gifts';
 const CFG_SHEET  = 'Config';
+const NEED_SHEET = 'Needs';
 const SALT       = 'cci-musicequipment-giving-2026:'; // must match SALT in index.html
-const DEFAULT_SHIRT_PRICE = 200;
+const DEFAULT_NEEDS = [['Microphones', 0, 'Help us get new microphones for the worship team.']];
 
 /* Your Google Sheet.
    Taken from the sheet URL:
@@ -34,9 +34,10 @@ const DEFAULT_SHIRT_PRICE = 200;
                                           ^--- copy this bit ---^        */
 const SHEET_ID = '1eRVd_LSRnGvT7JoD5oZvlWMzRr0xxbIoWrvYK7tamE4'; // CCI Music Equipment
 
-const COLS = ['id','kind','name','contact','amount','received','size','qty',
+const COLS = ['id','kind','name','contact','amount','received','item','itemId',
               'status','createdAt','claimedAt','receivedAt','by','note'];
 const TIME_COLS = [10, 11, 12]; // 1-indexed columns kept as plain text
+const NEED_COLS = ['id','name','goal','description','active','createdAt'];
 
 /* ============================ setup ============================ */
 
@@ -44,10 +45,10 @@ function setup() {
   const ss = ss_();
   Logger.log('Connected to: ' + ss.getName());
   ensure_();
-  Logger.log('Setup complete — Gifts and Config tabs are ready. Deploy as a web app next.');
+  Logger.log('Setup complete — Gifts, Needs and Config tabs are ready. Deploy as a web app next.');
 }
 
-/* Creates the two tabs if they are missing. Safe to call on every request:
+/* Creates the tabs if they are missing. Safe to call on every request:
    when they already exist it is just two lookups. */
 function ensure_() {
   const ss = ss_();
@@ -59,8 +60,7 @@ function ensure_() {
     g.setFrozenRows(1);
     TIME_COLS.forEach(function(c){ g.getRange(1, c, g.getMaxRows(), 1).setNumberFormat('@'); });
     g.getRange(1, 4, g.getMaxRows(), 1).setNumberFormat('@'); // contact as text
-    g.getRange(1, 7, g.getMaxRows(), 1).setNumberFormat('@'); // size as text
-  } else if (g.getLastRow() === 0 || String(g.getRange(1,1).getValue()) !== 'id') {
+  } else if (g.getLastRow() === 0 || String(g.getRange(1,1).getValue()) !== 'id' || String(g.getRange(1,7).getValue()) !== 'item') {
     g.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
     g.setFrozenRows(1);
   }
@@ -68,21 +68,23 @@ function ensure_() {
   let cfg = ss.getSheetByName(CFG_SHEET);
   if (!cfg) {
     cfg = ss.insertSheet(CFG_SHEET);
-    cfg.getRange(1, 1, 3, 2).setValues([
-      ['key','value'],
-      ['pin','1234'],
-      ['shirtPrice', String(DEFAULT_SHIRT_PRICE)]
-    ]);
+    cfg.getRange(1, 1, 2, 2).setValues([['key','value'], ['pin','1234']]);
     cfg.getRange(1, 1, 1, 2).setFontWeight('bold');
-  } else {
-    /* Make sure shirtPrice row exists even in a sheet that pre-dates it. */
-    const vals = cfg.getDataRange().getValues();
-    let found = false;
-    for (let i = 1; i < vals.length; i++) if (String(vals[i][0]) === 'shirtPrice') { found = true; break; }
-    if (!found) cfg.appendRow(['shirtPrice', String(DEFAULT_SHIRT_PRICE)]);
+  }
+
+  let n = ss.getSheetByName(NEED_SHEET);
+  if (!n) {
+    n = ss.insertSheet(NEED_SHEET);
+    n.getRange(1, 1, 1, NEED_COLS.length).setValues([NEED_COLS]).setFontWeight('bold');
+    n.setFrozenRows(1);
+    n.getRange(1, 6, n.getMaxRows(), 1).setNumberFormat('@');
+    const now = new Date().toISOString();
+    DEFAULT_NEEDS.forEach(function(d, i){
+      n.appendRow(['NEED-' + (i + 1), d[0], d[1], d[2], true, now]);
+    });
   }
   SpreadsheetApp.flush();
-  return { gifts: g, cfg: cfg };
+  return { gifts: g, cfg: cfg, needs: n };
 }
 
 /* ============================ plumbing ============================ */
@@ -90,6 +92,7 @@ function ensure_() {
 function ss_()       { return SpreadsheetApp.openById(SHEET_ID); }
 function giftSheet_(){ return ss_().getSheetByName(GIFT_SHEET); }
 function cfgSheet_() { return ss_().getSheetByName(CFG_SHEET); }
+function needSheet_(){ return ss_().getSheetByName(NEED_SHEET); }
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
@@ -133,10 +136,7 @@ function getConfig_() {
   const vals = cfgSheet_().getDataRange().getValues();
   const out = {};
   for (let i = 1; i < vals.length; i++) if (vals[i][0]) out[String(vals[i][0])] = vals[i][1];
-  return {
-    pin: String(out.pin == null ? '' : out.pin),
-    shirtPrice: Math.max(1, Math.floor(Number(out.shirtPrice) || DEFAULT_SHIRT_PRICE))
-  };
+  return { pin: String(out.pin == null ? '' : out.pin) };
 }
 function setConfig_(key, value) {
   const sh = cfgSheet_(), vals = sh.getDataRange().getValues();
@@ -161,8 +161,7 @@ function publicView_(row) {
     name: firstName_(row.name),
     amount: row.amount,
     received: row.received,
-    size: row.size || '',
-    qty: row.qty || 0,
+    item: row.item || '',
     status: row.status
   };
 }
@@ -193,7 +192,6 @@ function getAll_() {
       for (let c = 0; c < COLS.length; c++) o[COLS[c]] = str_(vals[i][c]);
       o.amount   = Number(o.amount)   || 0;
       o.received = Number(o.received) || 0;
-      o.qty      = Number(o.qty)      || 0;
       if (!o.kind) o.kind = 'gift';
       list.push(o);
     }
@@ -216,7 +214,6 @@ function readRow_(row) {
   for (let c = 0; c < COLS.length; c++) o[COLS[c]] = str_(vals[c]);
   o.amount   = Number(o.amount)   || 0;
   o.received = Number(o.received) || 0;
-  o.qty      = Number(o.qty)      || 0;
   if (!o.kind) o.kind = 'gift';
   return o;
 }
@@ -233,6 +230,48 @@ function newId_(prefix, existingIds) {
     if (existingIds.indexOf(id) === -1) return id;
   }
   return prefix + '-' + Date.now().toString(36).toUpperCase().slice(-6);
+}
+
+/* ---------- equipment needs ---------- */
+
+function getNeeds_() {
+  const sh = needSheet_(), last = sh.getLastRow(), list = [];
+  if (last > 1) {
+    const vals = sh.getRange(2, 1, last - 1, NEED_COLS.length).getValues();
+    for (let i = 0; i < vals.length; i++) {
+      if (!vals[i][0]) continue;
+      list.push({
+        id: String(vals[i][0]),
+        name: String(vals[i][1]),
+        goal: Math.max(0, Math.floor(Number(vals[i][2]) || 0)),
+        description: String(vals[i][3] || ''),
+        active: vals[i][4] === true || String(vals[i][4]).toUpperCase() === 'TRUE'
+      });
+    }
+  }
+  return list;
+}
+
+/* Needs with running totals: raised = received kr, pending = pledged not yet received. */
+function needsWithTotals_(gifts) {
+  const list = getNeeds_();
+  const byId = {};
+  list.forEach(function(n){ n.raised = 0; n.pending = 0; byId[n.id] = n; });
+  (gifts || getAll_()).forEach(function(g){
+    const n = byId[g.itemId];
+    if (!n) return;
+    if (g.status === 'received') n.raised += Number(g.received) || 0;
+    else n.pending += Number(g.amount) || 0;
+  });
+  return list;
+}
+
+function needRow_(id) {
+  const sh = needSheet_(), last = sh.getLastRow();
+  if (last < 2) return -1;
+  const ids = sh.getRange(2, 1, last - 1, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return i + 2;
+  return -1;
 }
 
 /* ============================ routes ============================ */
@@ -300,53 +339,28 @@ function route_(req) {
       return { ok: true };
     }
 
-    /* Public config so the guest form can show the current shirt price
-       without staff having to redeploy anything. */
+    /* Public config: the active equipment needs with progress totals. */
     case 'config': {
-      const cfg = getConfig_();
-      return { shirtPrice: cfg.shirtPrice };
+      const list = needsWithTotals_().filter(function(n){ return n.active; })
+        .map(function(n){ return { id: n.id, name: n.name, goal: n.goal, description: n.description, active: true, raised: n.raised }; });
+      return { needs: list };
     }
 
     case 'pledge': {
-      const kind = String(req.kind || 'gift') === 'shirt' ? 'shirt' : 'gift';
+      const kind = 'gift';
       const name = String(req.name || '').trim().slice(0, 80);
       const contact = String(req.contact || '').trim().slice(0, 80);
       if (name.length < 2) throw new Error('Please enter your name');
 
-      let amount, size = '', qty = 0;
-      if (kind === 'shirt') {
-        /* Accepts `sizes` as an object {M:2, L:1}. Falls back to the older
-           `size`+`qty` shape for backward compatibility. */
-        const VALID = ['XS','S','M','L','XL','XXL','3XL'];
-        let sizesIn = req.sizes;
-        if ((!sizesIn || typeof sizesIn !== 'object') && req.size) {
-          sizesIn = {};
-          sizesIn[String(req.size).toUpperCase()] = Number(req.qty) || 1;
-        }
-        if (!sizesIn || typeof sizesIn !== 'object') throw new Error('Please pick at least one shirt');
+      const amount = Math.max(1, Math.min(1000000, Math.floor(Number(req.amount) || 0)));
+      if (!(Number(req.amount) >= 1)) throw new Error('Please enter an amount');
 
-        const clean = {};
-        let total = 0;
-        for (let i = 0; i < VALID.length; i++) {
-          const k = VALID[i];
-          const n = Math.max(0, Math.min(50, Math.floor(Number(sizesIn[k] || sizesIn[k.toLowerCase()]) || 0)));
-          if (n > 0) { clean[k] = n; total += n; }
-        }
-        if (total < 1) throw new Error('Please pick at least one shirt');
-        if (total > 50) throw new Error('Too many shirts — please contact us for bulk orders');
-
-        /* Store as readable "M:2,L:1" in the sheet's size column. */
-        size = VALID.filter(function(k){ return clean[k]; })
-                    .map(function(k){ return k + ':' + clean[k]; })
-                    .join(',');
-        qty  = total;
-
-        /* Price is server-side so a crafted request can't under-pay. */
-        const cfg = getConfig_();
-        amount = qty * cfg.shirtPrice;
-      } else {
-        amount = Math.max(1, Math.min(1000000, Math.floor(Number(req.amount) || 0)));
-        if (amount < 1) throw new Error('Please enter an amount');
+      /* Which need is this for? '' means wherever it's needed most. */
+      let item = '', itemId = String(req.needId || '');
+      if (itemId) {
+        const need = getNeeds_().filter(function(n){ return n.id === itemId; })[0];
+        if (!need || (!need.active && req.by !== 'staff')) throw new Error('That item is no longer open for giving — please pick another.');
+        item = need.name;
       }
 
       const lock = LockService.getScriptLock();
@@ -356,14 +370,14 @@ function route_(req) {
         const ids = last > 1
           ? sh.getRange(2, 1, last - 1, 1).getValues().map(function(r){ return String(r[0]); })
           : [];
-        const prefix = kind === 'shirt' ? 'TEE' : 'GIFT';
+        const prefix = 'GIFT';
         const id = newId_(prefix, ids);
         const now = new Date().toISOString();
         const isStaff = req.by === 'staff';
         const row = {
           id: id, kind: kind, name: name, contact: contact,
           amount: amount, received: 0,
-          size: size, qty: qty,
+          item: item, itemId: itemId,
           status: isStaff && req.status === 'received' ? 'received' : 'pending',
           createdAt: now,
           claimedAt: '',
@@ -407,8 +421,9 @@ function route_(req) {
     }
 
     case 'staffList': {
-      const cfg = requireStaff_(req);
-      return { gifts: getAll_(), shirtPrice: cfg.shirtPrice };
+      requireStaff_(req);
+      const gifts = getAll_();
+      return { gifts: gifts, needs: needsWithTotals_(gifts) };
     }
 
     case 'staffAction': {
@@ -471,12 +486,45 @@ function route_(req) {
       return { ok: true };
     }
 
-    case 'staffSetShirtPrice': {
+    case 'staffSaveNeed': {
       requireStaff_(req);
-      const p = Math.max(1, Math.min(100000, Math.floor(Number(req.price) || 0)));
-      if (p < 1) throw new Error('Enter a valid price');
-      setConfig_('shirtPrice', String(p));
-      return { ok: true, shirtPrice: p };
+      const n = req.need || {};
+      const name = String(n.name || '').trim().slice(0, 60);
+      if (name.length < 2) throw new Error('Enter a name for the item');
+      const goal = Math.max(0, Math.min(10000000, Math.floor(Number(n.goal) || 0)));
+      const desc = String(n.description || '').trim().slice(0, 200);
+      const active = n.active !== false;
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        const sh = needSheet_();
+        const row = n.id ? needRow_(String(n.id)) : -1;
+        if (row > 0) {
+          sh.getRange(row, 2, 1, 4).setValues([[name, goal, desc, active]]);
+          /* Keep the readable item name on existing gifts in sync. */
+          const gs = giftSheet_(), last = gs.getLastRow();
+          if (last > 1) {
+            const ic = COLS.indexOf('item') + 1, idc = COLS.indexOf('itemId') + 1;
+            const ids = gs.getRange(2, idc, last - 1, 1).getValues();
+            for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(n.id)) gs.getRange(i + 2, ic).setValue(name);
+            bust_();
+          }
+        } else {
+          const existing = getNeeds_().map(function(x){ return x.id; });
+          let num = existing.length + 1;
+          while (existing.indexOf('NEED-' + num) >= 0) num++;
+          sh.appendRow(['NEED-' + num, name, goal, desc, active, new Date().toISOString()]);
+        }
+      } finally { lock.releaseLock(); }
+      return { needs: needsWithTotals_() };
+    }
+
+    case 'staffDeleteNeed': {
+      requireStaff_(req);
+      const row = needRow_(String(req.id || ''));
+      if (row < 0) throw new Error('Item not found');
+      needSheet_().deleteRow(row);
+      return { needs: needsWithTotals_() };
     }
 
     default:
