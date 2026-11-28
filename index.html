@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Give with Joy — CCI Music Equipment · CCI Stockholm</title>
+<meta name="description" content="Give to the CCI Music Equipment — serving Christ by serving others. 2 Corinthians 9:7.">
+<meta name="theme-color" content="#1b2a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    /* Light oat page, forest hero, paper panels. Soft tints layered behind
+       surfaces so nothing reads as a flat block. */
+    --page:#EFEADA;
+    --surface:#FBF8EF;
+    --surface-2:#F4F0E2;   /* slightly deeper paper, for nested blocks */
+    --field:#EDE8D7;
+    --field-hi:#E5DFC9;
+    --ink:#19271F;
+    --ink-2:#5E6E62;
+    --rule:rgba(25,39,31,.12);
+    --brand:#5F7D68;
+    --brand-deep:#3F5A4A;
+    --gold:#A9802F;
+    --hero:#1B3326;
+    --hero-ink:#FFFFFF;
+    --hero-ink-2:#AFC3B4;
+    --ok:#3F7D52;
+    --warn:#9A6B1E;
+    --bad:#A33E3E;
+    --r-lg:18px;   /* panels */
+    --r-btn:18px;  /* buttons — rounded */
+    --r-md:12px;   /* fields, chips */
+    --r-sm:9px;    /* badges */
+    --display:"Newsreader",Georgia,serif;
+    --ui:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  body.staff{
+    --page:#0E1511;--surface:#18211A;--surface-2:#1C261E;--field:#212C24;--field-hi:#2A382D;
+    --ink:#FFFFFF;--ink-2:#93A397;--rule:rgba(255,255,255,.1);
+    --brand:#7E9C86;--brand-deep:#9BB7A2;--gold:#C9A24C;
+    --hero:#0E1511;--hero-ink:#FFFFFF;--hero-ink-2:#93A397;
+    --ok:#7BC98A;--warn:#D9A94C;--bad:#E08585;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  button,h1.display{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  button:focus{outline:none}
+  button:focus-visible,[role="combobox"]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  html{background:var(--page)}
+  /* Slight hue washes behind the page — warm at the top, sage low down. */
+  body{
+    font-family:var(--ui);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(90% 40% at 50% 22%, rgba(95,125,104,.10), rgba(95,125,104,0) 70%),
+      radial-gradient(80% 50% at 85% 100%, rgba(169,128,47,.09), rgba(169,128,47,0) 70%),
+      var(--page);
+    background-attachment:fixed;
+  }
+  body.staff{
+    background:
+      radial-gradient(85% 40% at 50% 0%, rgba(126,156,134,.12), rgba(126,156,134,0) 70%),
+      radial-gradient(80% 45% at 90% 100%, rgba(201,162,76,.07), rgba(201,162,76,0) 70%),
+      var(--page);
+  }
+
+  /* ---------- Hero ---------- */
+  header{
+    color:var(--hero-ink);padding:54px 22px 66px;text-align:center;
+    background:
+      radial-gradient(70% 70% at 50% 8%, rgba(127,163,140,.26), rgba(127,163,140,0) 72%),
+      var(--hero);
+  }
+  .brandmark{font-size:.82rem;font-weight:500;color:var(--hero-ink-2)}
+  h1.display{
+    font-family:var(--ui);font-weight:700;font-size:clamp(2.5rem,11.5vw,3.5rem);
+    line-height:1;letter-spacing:-.03em;color:var(--hero-ink);-webkit-text-fill-color:var(--hero-ink);
+    margin:12px 0 0;text-transform:uppercase;
+  }
+  .joy{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.7rem;color:var(--hero-ink);line-height:1.1;margin-top:10px;letter-spacing:-.01em}
+  .hero-sub{font-family:var(--display);font-size:1.02rem;line-height:1.5;color:var(--hero-ink-2);max-width:30ch;margin:18px auto 0}
+  .hero-verse{font-size:.76rem;font-weight:500;color:rgba(175,195,180,.75);margin-top:12px}
+  body.staff header{padding:34px 22px 26px}
+  body.staff h1.display{font-size:1.5rem;letter-spacing:-.01em;text-transform:none}
+  body.staff .brandmark,body.staff .joy,body.staff .hero-sub,body.staff .hero-verse{display:none}
+
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 84px}
+  .lift{margin-top:-42px;position:relative;z-index:2}
+  body.staff .lift{margin-top:0;padding-top:4px}
+
+  /* ---------- Panels: soft tint, no border ---------- */
+  .card{
+    border-radius:var(--r-lg);padding:24px 20px;margin-bottom:16px;
+    background:linear-gradient(176deg, var(--surface) 0%, var(--surface-2) 100%);
+  }
+  .card h2{font-family:var(--display);font-weight:500;font-size:1.32rem;line-height:1.25;margin-bottom:7px;color:var(--ink);letter-spacing:-.01em}
+  .card .sub{color:var(--ink-2);font-size:.88rem;line-height:1.6}
+  .card .sub b{color:var(--ink);font-weight:600}
+
+  /* ---------- Fields ---------- */
+  label{display:block;font-size:.84rem;font-weight:600;color:var(--ink);margin:22px 0 8px}
+  label .opt{font-weight:400;color:var(--ink-2)}
+  input{
+    width:100%;padding:14px;border:0;border-radius:var(--r-md);
+    background:var(--field);color:var(--ink);font-size:1rem;font-family:var(--ui);
+    transition:box-shadow .15s,background .15s;
+  }
+  input::placeholder{color:var(--ink-2);opacity:.85}
+  input:focus{outline:none;background:var(--field-hi);box-shadow:inset 0 0 0 1.5px var(--brand)}
+  input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
+    -webkit-text-fill-color:var(--ink)!important;
+    -webkit-box-shadow:0 0 0 1000px var(--field) inset!important;
+    caret-color:var(--ink);transition:background-color 9999s ease-in-out 0s;
+  }
+  /* No spinners on money fields (wheel + arrows are blocked in JS too) */
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+
+  /* ---------- Buttons: rounded ---------- */
+  .btn{
+    display:block;width:100%;margin-top:26px;padding:16px;border:0;border-radius:var(--r-btn);
+    font-family:var(--ui);font-size:.95rem;font-weight:600;cursor:pointer;
+    background:var(--hero);color:#fff;transition:background .15s,transform .08s;
+  }
+  .btn:hover{background:var(--brand-deep)}
+  .btn:active{transform:translateY(1px)}
+  body.staff .btn{background:var(--gold);color:#17210F}
+  body.staff .btn:hover{background:#D9B566}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.loading{position:relative;color:transparent!important;pointer-events:none}
+  .btn.loading::after{content:"";position:absolute;top:50%;left:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:btnspin .6s linear infinite}
+  body.staff .btn.loading::after{border-color:rgba(23,33,15,.3);border-top-color:#17210F}
+  .btn.ghost{background:var(--field);color:var(--ink)}
+  .btn.ghost:hover{background:var(--field-hi)}
+  .btn.ghost.loading::after{border-color:rgba(94,110,98,.35);border-top-color:var(--ink)}
+  .btn.small{width:auto;display:inline-block;padding:11px 16px;font-size:.8rem;margin-top:0;border-radius:14px}
+  @keyframes btnspin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.btn.loading::after{animation:none}.btn:active{transform:none}}
+  .linkbtn{display:inline-block;width:auto;margin:16px auto 0;padding:7px 4px;border:0;background:none;color:var(--ink-2);font-family:var(--ui);font-size:.82rem;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+  .linkbtn:hover{color:var(--ink)}
+  .hint{font-size:.8rem;color:var(--ink-2);margin-top:12px;line-height:1.6}
+  .error{color:var(--bad);font-size:.84rem;margin-top:12px;display:none;font-weight:500}
+  .divider{height:1px;background:var(--rule);margin:22px 0}
+  .center{text-align:center}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+
+  /* ---------- Give tabs fused to the panel ---------- */
+  .give-tabs{
+    display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-lg) var(--r-lg) 0 0;
+    padding:7px 7px 0;margin-bottom:0;background:var(--surface);
+  }
+  .give-tabs button{
+    background:transparent;border:0;border-radius:14px 14px 0 0;color:var(--ink-2);
+    padding:15px 8px;font-family:var(--ui);font-size:.92rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .give-tabs button:hover{color:var(--ink)}
+  .give-tabs button.active{background:var(--hero);color:#fff}
+  body.staff .give-tabs button.active{background:var(--brand);color:#0E1511}
+  #gtab-gift,#gtab-shirt{border-radius:0 0 var(--r-lg) var(--r-lg);margin-top:0;padding-top:26px}
+
+  /* ---------- Amount chips ---------- */
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0}
+  .chip{
+    padding:14px 4px;border:0;border-radius:var(--r-md);background:var(--field);color:var(--ink);
+    font-family:var(--ui);font-weight:600;font-size:.95rem;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .chip:hover{background:var(--field-hi)}
+  .chip.active{background:var(--brand);color:#fff}
+  .amount-in{position:relative;margin-top:10px}
+  .amount-in .kr{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:.9rem;font-weight:500;pointer-events:none}
+  .amount-in input{padding-right:42px;text-align:right;font-family:var(--display);font-weight:500;font-size:1.3rem}
+  .amount-in input::placeholder{font-family:var(--ui);font-size:.95rem}
+
+  /* ---------- Custom dropdown (no browser-native popups) ---------- */
+  .sel{position:relative}
+  .sel-btn{
+    width:100%;text-align:left;padding:14px 34px 14px 14px;border:0;border-radius:var(--r-md);
+    background:var(--field);color:var(--ink);font-family:var(--ui);font-size:1rem;cursor:pointer;
+    transition:box-shadow .15s,background .15s;
+  }
+  .sel-btn:hover{background:var(--field-hi)}
+  .sel.open .sel-btn{background:var(--field-hi);box-shadow:inset 0 0 0 1.5px var(--brand)}
+  .sel-btn::after{
+    content:"";position:absolute;right:15px;top:50%;width:9px;height:9px;margin-top:-6px;
+    border-right:1.8px solid var(--ink-2);border-bottom:1.8px solid var(--ink-2);
+    transform:rotate(45deg);transition:transform .18s;
+  }
+  .sel.open .sel-btn::after{transform:rotate(225deg);margin-top:-2px}
+  .sel-menu{
+    position:absolute;z-index:60;left:0;right:0;top:calc(100% + 6px);display:none;
+    background:var(--surface);border-radius:var(--r-md);padding:6px;
+    box-shadow:0 16px 38px rgba(25,39,31,.2);max-height:244px;overflow-y:auto;
+  }
+  body.staff .sel-menu{background:var(--field-hi);box-shadow:0 16px 38px rgba(0,0,0,.5)}
+  .sel.open .sel-menu{display:block}
+  .sel-opt{
+    display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+    padding:12px 13px;border-radius:var(--r-sm);font-family:var(--ui);font-size:.95rem;cursor:pointer;
+  }
+  .sel-opt:hover:not(:disabled){background:var(--field)}
+  .sel-opt[aria-selected="true"]{background:var(--brand);color:#fff;font-weight:600}
+  .sel-opt:disabled{color:var(--ink-2);opacity:.45;cursor:default}
+
+  /* ---------- Shirt order lines ---------- */
+  .order-lines{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+  .order-line{display:grid;grid-template-columns:1fr 96px 34px;align-items:end;gap:10px}
+  .order-line .ln-lbl{font-size:.74rem;font-weight:500;color:var(--ink-2);margin-bottom:6px;display:block}
+  .order-line.subsequent .ln-lbl{display:none}
+  .line-remove{
+    border:0;background:var(--field);color:var(--ink-2);font-size:1.2rem;line-height:1;
+    cursor:pointer;height:50px;border-radius:var(--r-md);font-family:var(--ui);transition:background .15s,color .15s;
+  }
+  .line-remove:hover{background:var(--field-hi);color:var(--bad)}
+  .line-remove[hidden]{visibility:hidden;pointer-events:none}
+  .addline{margin-top:14px;border:0;background:transparent;color:var(--brand);font-family:var(--ui);font-size:.86rem;font-weight:600;cursor:pointer;padding:6px 0}
+  .addline:hover{color:var(--ink)}
+  .addline:disabled{color:var(--ink-2);opacity:.5;cursor:default}
+
+  /* ---------- Total ---------- */
+  .total-line{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding:17px 18px;
+    border-radius:var(--r-md);
+    background:linear-gradient(170deg, rgba(169,128,47,.11), rgba(95,125,104,.09));
+  }
+  body.staff .total-line{background:linear-gradient(170deg, rgba(201,162,76,.14), rgba(126,156,134,.1))}
+  .total-line .tl-label{font-size:.88rem;font-weight:600;color:var(--ink)}
+  .total-line .tl-count{display:block;font-size:.78rem;font-weight:400;color:var(--ink-2);margin-top:3px}
+  .total-line .total-amt{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1;color:var(--gold);letter-spacing:-.02em}
+
+  /* ---------- Pay ---------- */
+  .pay-qr{background:#fff;padding:16px;border-radius:var(--r-md);width:fit-content;margin:0 auto 18px;display:flex;box-shadow:0 10px 26px rgba(25,39,31,.12)}
+  .pay-hero{text-align:center}
+  .pay-amt{font-family:var(--display);font-weight:500;font-size:2.8rem;color:var(--gold);line-height:1;letter-spacing:-.02em}
+  .pay-num{font-size:1rem;font-weight:600;margin-top:8px;color:var(--ink)}
+  .pay-lbl{font-size:.8rem;color:var(--ink-2);margin-top:3px}
+  .notice{background:linear-gradient(170deg, rgba(169,128,47,.12), rgba(169,128,47,.05));border-radius:var(--r-md);padding:13px 15px;margin:14px 0 2px;font-size:.84rem;line-height:1.6;color:var(--ink-2)}
+  .notice b{color:var(--ink);font-weight:600}
+  .copybar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--field);border-radius:var(--r-md);padding:14px 15px;margin-top:10px}
+  .copybar .code{font-family:var(--display);font-weight:600;letter-spacing:.1em;color:var(--ink);font-size:1.05rem}
+
+  /* ---------- Thanks ---------- */
+  .thanks-mark{width:56px;height:56px;margin:4px auto 18px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(95,125,104,.3)}
+  .thanks-mark svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .thanks-verse{font-family:var(--display);font-style:italic;color:var(--ink-2);font-size:1rem;line-height:1.65;padding:18px 4px 0;text-align:center}
+  .thanks-ref{background:linear-gradient(170deg, rgba(169,128,47,.11), rgba(95,125,104,.08));border-radius:var(--r-md);padding:15px;margin-top:18px;text-align:center;font-size:.82rem;color:var(--ink-2)}
+  .thanks-ref b{display:block;color:var(--gold);font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:.1em;margin-top:4px}
+
+  /* ---------- Staff chrome ---------- */
+  .staffbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border-radius:var(--r-md);padding:13px 15px;margin:0 0 12px;font-size:.84rem;color:var(--ink-2);font-weight:500}
+  .admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);padding:5px;border-radius:var(--r-md);margin-bottom:14px}
+  .admin-tabs button{border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font-family:var(--ui);font-weight:600;font-size:.84rem;padding:12px 4px;cursor:pointer}
+  .admin-tabs button.active{background:var(--brand);color:#0E1511}
+  .tabcount{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:var(--r-sm);background:var(--gold);color:#17210F;font-size:.66rem;font-weight:700;line-height:18px;text-align:center}
+  .admin-tabs button.active .tabcount{background:#0E1511;color:var(--gold)}
+
+  .queuehead{background:var(--surface);border-radius:var(--r-md);padding:16px;margin-bottom:12px;font-size:.84rem;line-height:1.65;color:var(--ink-2)}
+  .queuehead b{color:var(--ink);font-weight:600}
+  .filterbar{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .filterbar button{padding:9px 14px;border-radius:var(--r-sm);border:0;background:var(--surface);color:var(--ink-2);font-family:var(--ui);font-size:.8rem;font-weight:600;cursor:pointer}
+  .filterbar button.active{background:var(--brand);color:#0E1511}
+
+  /* ---------- Records ---------- */
+  .giftrow{background:linear-gradient(176deg, var(--surface) 0%, var(--surface-2) 100%);border-radius:var(--r-lg);padding:17px;margin-bottom:10px}
+  .giftrow .g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .giftrow .g-amt{font-family:var(--display);font-weight:500;font-size:1.5rem;color:var(--ink);line-height:1;letter-spacing:-.02em}
+  .giftrow .g-name{font-weight:600;font-size:1rem;color:var(--ink)}
+  .giftrow .g-ref{font-family:var(--display);font-weight:500;letter-spacing:.08em;font-size:.86rem;color:var(--ink-2);margin-top:1px}
+  .giftrow .g-meta{color:var(--ink-2);font-size:.8rem;margin-top:10px;line-height:1.55}
+  .giftrow .g-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:var(--r-sm);white-space:nowrap;display:inline-block}
+  .pill.pending{color:var(--warn);background:rgba(154,107,30,.13)}
+  .pill.claimed{color:var(--brand-deep);background:rgba(95,125,104,.17)}
+  .pill.received{color:var(--ok);background:rgba(63,125,82,.14)}
+  body.staff .pill.pending{color:var(--warn);background:rgba(217,169,76,.14)}
+  body.staff .pill.claimed{color:var(--brand-deep);background:rgba(126,156,134,.18)}
+  body.staff .pill.received{color:var(--ok);background:rgba(123,201,138,.14)}
+  .kindflag{display:inline-block;padding:4px 10px;border-radius:var(--r-sm);font-size:.72rem;font-weight:600;background:var(--field);color:var(--ink-2)}
+
+  /* ---------- Stats ---------- */
+  .headline-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .headline{background:linear-gradient(176deg, var(--surface) 0%, var(--surface-2) 100%);border-radius:var(--r-lg);padding:19px 17px}
+  .headline.big{
+    grid-column:span 2;padding:25px 21px;
+    background:linear-gradient(168deg, rgba(169,128,47,.14), rgba(95,125,104,.08)), var(--surface);
+  }
+  body.staff .headline.big{background:linear-gradient(168deg, rgba(201,162,76,.16), rgba(126,156,134,.07)), var(--surface)}
+  .headline .l{font-size:.8rem;color:var(--ink-2);font-weight:500}
+  .headline .n{font-family:var(--display);font-weight:500;font-size:1.9rem;line-height:1.05;color:var(--ink);margin-top:8px;letter-spacing:-.02em}
+  .headline.big .n{font-size:3rem;color:var(--gold)}
+  .headline .sub{color:var(--ink-2);font-size:.78rem;margin-top:6px;line-height:1.5}
+  .stat{background:linear-gradient(176deg, var(--surface) 0%, var(--surface-2) 100%);border-radius:var(--r-lg);padding:17px 10px;text-align:center}
+  .stat .n{font-family:var(--display);font-weight:500;font-size:1.4rem;line-height:1;color:var(--ink);letter-spacing:-.02em}
+  .stat .l{font-size:.76rem;color:var(--ink-2);margin-top:7px;font-weight:500}
+  .stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .size-totals{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}
+  .size-box{background:var(--field);border-radius:var(--r-md);padding:14px 4px;text-align:center}
+  .size-box .sz{font-family:var(--display);font-weight:500;font-size:1.35rem;color:var(--ink-2);line-height:1}
+  .size-box.has{background:var(--brand)}
+  .size-box.has .sz{color:#fff}
+  .size-box.has .ct{color:rgba(255,255,255,.85)}
+  body.staff .size-box.has .sz{color:#0E1511}
+  body.staff .size-box.has .ct{color:rgba(14,21,17,.75)}
+  .size-box .ct{color:var(--ink-2);font-size:.74rem;font-weight:600;margin-top:5px}
+
+  .kind-picker{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:5px;border-radius:var(--r-md);margin-top:10px}
+  .kind-picker button{padding:13px 8px;border-radius:var(--r-sm);border:0;background:transparent;color:var(--ink-2);font-family:var(--ui);font-weight:600;font-size:.88rem;cursor:pointer}
+  .kind-picker button.active{background:var(--brand);color:#fff}
+  body.staff .kind-picker button.active{background:var(--brand);color:#0E1511}
+
+  /* ---------- Misc ---------- */
+  .banner{display:none;background:rgba(163,62,62,.1);color:var(--ink);border-radius:var(--r-md);padding:13px 15px;font-size:.85rem;line-height:1.6;margin-bottom:16px}
+  .view{display:none}
+  .view.active{display:block}
+  footer{position:fixed;bottom:0;left:0;right:0;z-index:3;text-align:center;padding:16px 10px;font-size:.78rem;color:var(--ink-2);background:var(--page);pointer-events:none}
+  .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:140;display:none;max-width:90%;background:var(--hero);color:#fff;padding:14px 22px;border-radius:14px;font-size:.88rem;font-weight:500;box-shadow:0 12px 30px rgba(25,39,31,.28)}
+  body.staff .toast{background:var(--gold);color:#17210F}
+  .modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(14,21,17,.6)}
+  .modal.open{display:flex}
+  .modal-card{width:100%;max-width:380px;background:linear-gradient(176deg, var(--surface) 0%, var(--surface-2) 100%);border-radius:var(--r-lg);padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal-card h2{font-family:var(--display);font-weight:500;font-size:1.4rem;margin-bottom:8px;color:var(--ink);letter-spacing:-.01em}
+  .modal-card .sub{color:var(--ink-2);font-size:.88rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="exit-modal">
+  <div class="modal-card">
+    <h2>Leave staff console?</h2>
+    <p class="sub" style="color:var(--muted)">You'll go back to the guest giving page.</p>
+    <button class="btn" id="btn-exit-confirm">Exit to guest page</button>
+    <div class="center"><button class="linkbtn" id="btn-exit-cancel">Stay in the console</button></div>
+  </div>
+</div>
+
+<div class="modal" id="ask-modal">
+  <div class="modal-card">
+    <h2 id="ask-title">Are you sure?</h2>
+    <p class="sub" id="ask-body"></p>
+    <button class="btn" id="btn-ask-yes">Confirm</button>
+    <div class="center"><button class="linkbtn" id="btn-ask-no">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal" id="confirm-receive-modal">
+  <div class="modal-card">
+    <h2 id="crm-title">Confirm gift received</h2>
+    <p class="sub" style="color:var(--muted)">If the amount in Swish is different from what the giver entered, correct it here.</p>
+    <label for="crm-amt">Amount received (kr)</label>
+    <input id="crm-amt" type="number" min="0" inputmode="numeric">
+    <button class="btn" id="btn-crm-confirm">Mark as received</button>
+    <div class="center"><button class="linkbtn" id="btn-crm-cancel">Cancel</button></div>
+  </div>
+</div>
+
+<header>
+  <div class="brandmark">CCI Stockholm</div>
+  <h1 class="display" id="dinner-word">Music Equipment</h1>
+  <div class="joy" id="joy-word">Give with Joy.</div>
+  <p class="hero-sub">Every gift you give provides food for our youth ministry and feeds a family in the city. Serving Christ by serving others.</p>
+  <div class="hero-verse">2 Corinthians 9:7</div>
+  <span id="formlabel" style="display:none"></span>
+</header>
+
+<div class="wrap lift">
+
+  <div class="banner" id="offline-banner">You're offline. Your record can't be saved until the connection is back.</div>
+
+  <!-- ============ GUEST VIEWS ============ -->
+
+  <section class="view active" id="view-give">
+    <div class="give-tabs" id="give-tabs">
+      <button data-gtab="gift" class="active">Give a gift</button>
+      <button data-gtab="shirt">Order a shirt</button>
+    </div>
+
+    <!-- ===== Gift tab ===== -->
+    <div id="gtab-gift" class="card">
+      <h2>If you are led to give</h2>
+      <p class="sub">Enter your name and the amount you'd like to send to the CCI Music Equipment. We'll open Swish for you on the next screen.</p>
+
+      <label for="g-name">Your name</label>
+      <input id="g-name" autocomplete="name" placeholder="e.g. Grace Nabirye">
+
+      <label for="g-contact">Phone or email <span class="opt">(optional — so we can thank you later)</span></label>
+      <input id="g-contact" autocomplete="tel" placeholder="07x xxx xx xx or you@example.com">
+
+      <label>Amount</label>
+      <div class="chips" id="chips">
+        <button class="chip" data-amt="100" type="button">100</button>
+        <button class="chip" data-amt="200" type="button">200</button>
+        <button class="chip" data-amt="500" type="button">500</button>
+        <button class="chip" data-amt="1000" type="button">1000</button>
+      </div>
+      <div class="amount-in">
+        <input id="g-amount" type="number" min="1" inputmode="numeric" placeholder="Or enter any amount">
+        <span class="kr">kr</span>
+      </div>
+
+      <p class="error" id="give-error"></p>
+      <button class="btn" id="btn-give">Continue to Swish</button>
+      <p class="hint center">The Swish number and your unique reference will be filled in for you on the next screen.</p>
+    </div>
+
+    <!-- ===== Shirt tab ===== -->
+    <div id="gtab-shirt" class="card" style="display:none">
+      <h2>Order the Music Equipment tee</h2>
+      <p class="sub"><b id="shirt-price-line">200 kr</b> per shirt. Collect your order at CCI Stockholm — we’ll message you as soon as it’s ready.</p>
+
+      <label for="s-name">Your name</label>
+      <input id="s-name" autocomplete="name" placeholder="e.g. Grace Nabirye">
+
+      <label for="s-contact">Phone or email <span class="opt">(so we can tell you when to pick up)</span></label>
+      <input id="s-contact" autocomplete="tel" placeholder="07x xxx xx xx or you@example.com">
+
+      <div class="order-lines" id="size-lines" style="margin-top:22px"></div>
+      <button type="button" class="addline" id="btn-add-line">Add another size</button>
+
+      <div class="total-line">
+        <span class="tl-label">Total<span class="tl-count" id="s-total-break">No shirts chosen yet</span></span>
+        <span class="total-amt" id="s-total">0 kr</span>
+      </div>
+
+      <p class="error" id="shirt-error"></p>
+      <button class="btn" id="btn-shirt">Continue to Swish</button>
+      <p class="hint center">The Swish number and your unique reference will be filled in for you on the next screen.</p>
+    </div>
+
+    <div class="center"><button class="linkbtn" id="btn-open-lookup">Already gave? Check your record</button></div>
+  </section>
+
+  <section class="view" id="view-pay">
+    <div class="card">
+      <h2>Send with Swish</h2>
+      <p class="sub">Scan the code below <b>inside your Swish app</b> — the number, amount and reference are already filled in.</p>
+      <div class="notice">The reference in the message field is how we match your gift to your name. Please keep it there.</div>
+      <div class="divider"></div>
+      <div class="pay-hero">
+        <div class="pay-qr" id="swish-qr"></div>
+        <div class="pay-amt" id="pay-amount"></div>
+        <div class="pay-num" id="pay-num">+46 72 352 29 10</div>
+        <div class="pay-lbl">CCI Stockholm</div>
+      </div>
+      <button class="btn ghost" id="btn-open-swish" style="margin-top:18px">Open Swish with details filled in</button>
+      <div class="divider"></div>
+      <p class="sub">Paying by hand? Send the amount to <b id="pay-num-2">+46 72 352 29 10</b> and write this reference in the message field:</p>
+      <div class="copybar"><span class="code" id="pay-ref"></span><button class="btn small ghost" id="btn-copy-ref">Copy</button></div>
+      <button class="btn" id="btn-sent">I have sent my gift</button>
+      <div class="center"><button class="linkbtn" id="btn-pay-back">Change amount or details</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-thanks">
+    <div class="card center">
+      <div class="thanks-mark"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
+      <h2 id="thanks-title" style="margin-bottom:6px">Thank you for your gift</h2>
+      <p class="sub" id="thanks-line" style="color:var(--muted)"></p>
+      <div class="thanks-ref">Your reference<b id="thanks-ref"></b></div>
+      <p class="thanks-verse">“Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.”</p>
+      <button class="btn" id="btn-give-again">Give again</button>
+      <div class="center"><button class="linkbtn" id="btn-check-later">Save my reference for later</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-lookup">
+    <div class="card">
+      <h2>Check your record</h2>
+      <p class="sub">Enter the reference we gave you — it starts with <b>FBG-</b> for a gift or <b>FBT-</b> for a shirt order.</p>
+      <label for="lu-ref">Reference</label>
+      <input id="lu-ref" placeholder="FBG-XXXXXX or FBT-XXXXXX" style="text-transform:uppercase">
+      <p class="error" id="lu-error"></p>
+      <button class="btn" id="btn-lookup">Look up</button>
+      <div id="lu-result" style="margin-top:14px"></div>
+      <div class="center"><button class="linkbtn" id="btn-lookup-back">Back to give</button></div>
+    </div>
+  </section>
+
+  <!-- ============ STAFF VIEWS ============ -->
+
+  <section class="view" id="view-admin-login">
+    <div class="card">
+      <h2>Team access</h2>
+      <p class="sub">Enter the staff PIN to open the giving console.</p>
+      <label for="admin-pin">Staff PIN</label>
+      <input id="admin-pin" type="password" autocomplete="off" placeholder="Staff PIN or passphrase">
+      <p class="error" id="pin-error">Wrong PIN.</p>
+      <button class="btn" id="btn-admin-login">Unlock</button>
+      <div class="center"><button class="linkbtn" id="btn-login-cancel">Back to giving page</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-admin">
+    <div class="staffbar">
+      <span>This list refreshes on its own</span>
+      <span><button class="linkbtn" id="btn-exit-staff" style="margin:0;color:var(--gold)">Exit</button></span>
+    </div>
+    <div class="admin-tabs">
+      <button data-atab="live" class="active">Live<span class="tabcount" id="live-count" style="display:none">0</span></button>
+      <button data-atab="stats">Stats</button>
+      <button data-atab="setup">Setup</button>
+    </div>
+
+    <div id="atab-live">
+      <div class="queuehead">
+        Open your <b>Swish app</b> beside this list. Every gift's message field /^(FBG|FBT)-[A-Z0-9]{4,}$/ carries an <b>FBG-</b> or <b>FBT-</b> reference — match it against your Swish history, then tap <b>Received</b> here. If the amount in Swish is different, you can correct it when confirming.
+      </div>
+      <div class="filterbar" id="filter-bar">
+        <button data-f="unreceived" class="active">Awaiting <span id="f-count-un"></span></button>
+        <button data-f="claimed">Guest confirmed <span id="f-count-cl"></span></button>
+        <button data-f="received">Received <span id="f-count-rec"></span></button>
+        <button data-f="all">All</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="live-search" placeholder="Search name, reference or size…">
+        <button class="btn small ghost" id="btn-refresh" style="flex:0 0 auto">Refresh</button>
+      </div>
+      <div id="live-list"><p class="hint center">Loading…</p></div>
+    </div>
+
+    <div id="atab-stats" style="display:none">
+      <div class="headline-row">
+        <div class="headline big">
+          <div class="l">Received</div>
+          <div class="n" id="st-received">0 kr</div>
+          <div class="sub" id="st-received-sub">from 0 contributions · matched in Swish</div>
+        </div>
+        <div class="headline">
+          <div class="l">Gifts</div>
+          <div class="n" id="st-gift-recv">0 kr</div>
+          <div class="sub" id="st-gift-sub">0 received</div>
+        </div>
+        <div class="headline">
+          <div class="l">Shirts</div>
+          <div class="n" id="st-shirt-recv">0 kr</div>
+          <div class="sub" id="st-shirt-sub">0 sold</div>
+        </div>
+      </div>
+      <div class="stats-mini">
+        <div class="stat"><div class="n" id="st-count">0</div><div class="l">Givers</div></div>
+        <div class="stat"><div class="n" id="st-avg">0 kr</div><div class="l">Avg gift</div></div>
+        <div class="stat"><div class="n" id="st-largest">0 kr</div><div class="l">Largest</div></div>
+      </div>
+      <div class="card" style="padding:15px 16px;margin-bottom:12px">
+        <h2 style="margin-bottom:4px">Awaiting match</h2>
+        <p class="sub"><span id="st-await">0 kr</span> across <span id="st-await-sub">0 to reconcile</span>.</p>
+      </div>
+      <div class="card" style="padding:15px 16px">
+        <h2 style="margin-bottom:4px">Shirts by size</h2>
+        <p class="sub" id="sz-hint">Paid and pending orders.</p>
+        <div class="size-totals" id="size-totals">
+          <div class="size-box"><div class="sz" data-sz="S">0</div><div class="ct">S</div></div>
+          <div class="size-box"><div class="sz" data-sz="M">0</div><div class="ct">M</div></div>
+          <div class="size-box"><div class="sz" data-sz="L">0</div><div class="ct">L</div></div>
+          <div class="size-box"><div class="sz" data-sz="XL">0</div><div class="ct">XL</div></div>
+          <div class="size-box"><div class="sz" data-sz="XXL">0</div><div class="ct">XXL</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="atab-setup" style="display:none">
+      <div class="card">
+        <h2>Add by hand</h2>
+        <p class="sub">For someone giving in cash or ordering a shirt in person. Marks it as received immediately.</p>
+
+        <label>What is it?</label>
+        <div class="kind-picker" id="a-kind-picker">
+          <button type="button" data-kind="gift" class="active">Gift</button>
+          <button type="button" data-kind="shirt">Shirt</button>
+        </div>
+
+        <label for="a-name">Name</label>
+        <input id="a-name" placeholder="Name">
+
+        <!-- Gift-only: amount -->
+        <div id="a-gift-fields">
+          <label for="a-amount">Amount (kr)</label>
+          <input id="a-amount" type="number" min="1" inputmode="numeric" placeholder="e.g. 500">
+        </div>
+
+        <!-- Shirt-only: per-size steppers -->
+        <div id="a-shirt-fields" style="display:none">
+          <div class="order-lines" id="a-size-lines" style="margin-top:22px"></div>
+          <button type="button" class="addline" id="a-btn-add-line">Add another size</button>
+          <div class="total-line">
+            <span class="tl-label">Total<span class="tl-count" id="a-total-break">No shirts chosen yet</span></span>
+            <span class="total-amt" id="a-shirt-total">0 kr</span>
+          </div>
+        </div>
+
+        <label for="a-contact">Phone or email <span class="opt">(optional)</span></label>
+        <input id="a-contact" placeholder="For a thank-you or pickup reminder">
+        <p class="error" id="a-error"></p>
+        <button class="btn" id="btn-add-gift">Record</button>
+      </div>
+
+      <div class="card">
+        <h2>Shirt price</h2>
+        <p class="sub">The price shown to guests and used to work out the Swish total. Change it here any time.</p>
+        <label for="set-shirt-price">Price per shirt (kr)</label>
+        <input id="set-shirt-price" type="number" min="1" inputmode="numeric" placeholder="e.g. 200">
+        <button class="btn ghost" id="btn-save-price">Update price</button>
+      </div>
+
+      <div class="card">
+        <h2>Export records</h2>
+        <p class="sub">A CSV with every row on the sheet. Handy for post-month reconciliation.</p>
+        <button class="btn ghost" id="btn-export">Download CSV</button>
+      </div>
+
+      <div class="card">
+        <h2>Change staff PIN</h2>
+        <p class="sub">Stored as a one-way hash — it can't be read back out of the app.</p>
+        <label for="set-pin">New PIN or passphrase <span class="opt">(at least 6 characters)</span></label>
+        <input id="set-pin" type="password" autocomplete="off" placeholder="New PIN or passphrase">
+        <label for="set-pin2">Repeat it</label>
+        <input id="set-pin2" type="password" autocomplete="off" placeholder="Repeat it">
+        <button class="btn ghost" id="btn-save-pin">Update PIN</button>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer id="footer">ccistockholm.se &nbsp;&nbsp; 0853480700</footer>
+
+<script>
+/* ============================================================
+   1. PASTE YOUR APPS SCRIPT WEB APP URL HERE (ends in /exec)
+   ============================================================ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwhC09urXLRbPLb4fLWYj87L3JB6XrjKJtO9NfmtRvkKeaVni7sWBcnEpP4e2zOMRr0/exec';
+
+/* Swish payee. Stored digits-only (Swish wants it without + or spaces);
+   SWISH_DISPLAY is the human-readable form shown on screen. */
+const SWISH_NUMBER  = '1230038521';
+const SWISH_DISPLAY = '123-003 85 21';
+const SALT = 'cci-musicequipment-giving-2026:';
+const $ = id => document.getElementById(id);
+
+/* If anything in this script throws, say so on screen instead of failing silently. */
+window.addEventListener('error', e => {
+  const b = $('offline-banner');
+  if (b) { b.textContent = 'Something went wrong loading the page — please refresh.'; b.style.display = 'block'; }
+});
+
+/* ---------- API plumbing ---------- */
+
+const IS_FILE = (location.protocol === 'file:');
+
+async function send(method, payload, timeout){
+  const ctrl = new AbortController();
+  const t = setTimeout(()=>ctrl.abort(), timeout || 20000);
+  try{
+    let res;
+    if(method === 'GET'){
+      res = await fetch(API_URL + '?p=' + encodeURIComponent(payload), { signal: ctrl.signal, redirect:'follow' });
+    } else {
+      res = await fetch(API_URL, { method:'POST', body: payload, signal: ctrl.signal, redirect:'follow' });
+    }
+    const text = await res.text();
+    let obj; try{ obj = JSON.parse(text); } catch(e){ throw new Error('Bad response from server'); }
+    if(!obj.ok) throw new Error(obj.error || 'Server error');
+    return obj.data;
+  } finally { clearTimeout(t); }
+}
+
+async function api(action, params, timeout){
+  if(API_URL.indexOf('PASTE_') === 0) throw new Error('The app is not connected yet — API_URL is not set.');
+  const payload = JSON.stringify(Object.assign({action:action}, params||{}));
+  try {
+    return await send('POST', payload, timeout);
+  } catch (e) {
+    const blocked = /failed to fetch|networkerror|load failed|cors|abort/i.test(e.message||'');
+    if (blocked) {
+      try { return await send('GET', payload, timeout); } catch (e2) {
+        const why = IS_FILE
+          ? 'Open the site over https (e.g. Vercel) — this file:// preview can\'t reach the API.'
+          : 'Network problem — please check the connection and try again.';
+        throw new Error(why);
+      }
+    }
+    throw e;
+  }
+}
+
+/* ---------- tiny helpers ---------- */
+
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+function toast(m){
+  const t = $('toast'); t.textContent = m; t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(()=>t.style.display='none', 3000);
+}
+/* Replaces window.confirm, which renders an unstyled OS dialog. */
+let askResolve = null;
+function ask(title, body, confirmLabel){
+  $('ask-title').textContent = title;
+  $('ask-body').textContent = body || '';
+  $('btn-ask-yes').textContent = confirmLabel || 'Confirm';
+  $('ask-modal').classList.add('open');
+  setTimeout(() => $('btn-ask-yes').focus(), 60);
+  return new Promise(res => { askResolve = res; });
+}
+function closeAsk(answer){
+  $('ask-modal').classList.remove('open');
+  if (askResolve) { askResolve(answer); askResolve = null; }
+}
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtKr(n){ return (Number(n)||0).toLocaleString('sv-SE') + ' kr'; }
+
+/* Shirt orders store sizes as a readable string in the sheet: "M:2,L:1".
+   These helpers convert between that and an object so display code is
+   clean. Unknown or malformed parts are ignored. */
+function parseSizes(str){
+  const out = {};
+  if (!str) return out;
+  String(str).split(',').forEach(part => {
+    const m = part.trim().match(/^(XS|S|M|L|XL|XXL|3XL):(\d+)$/i);
+    if (m) out[m[1].toUpperCase()] = Number(m[2]);
+  });
+  return out;
+}
+function formatSizes(str){
+  const s = parseSizes(str);
+  const parts = [];
+  ['XS','S','M','L','XL','XXL','3XL'].forEach(k => { if (s[k] > 0) parts.push(k + '×' + s[k]); });
+  return parts.join(', ');
+}
+function fmtTime(v){
+  if(!v) return '';
+  const d = new Date(v);
+  if(isNaN(d)) return String(v);
+  return d.toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'});
+}
+function timeAgo(v){
+  if(!v) return '';
+  const d = new Date(v);
+  if(isNaN(d)) return '';
+  const sec = Math.max(0, (Date.now() - d.getTime())/1000);
+  if(sec < 60)  return Math.floor(sec) + 's ago';
+  if(sec < 3600) return Math.floor(sec/60) + 'm ago';
+  if(sec < 86400) return Math.floor(sec/3600) + 'h ago';
+  return Math.floor(sec/86400) + 'd ago';
+}
+async function sha256Hex(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ---------- online / offline banner ---------- */
+function paintOnline(){
+  const b = $('offline-banner');
+  if(!navigator.onLine){ b.textContent='You appear to be offline. Your gift can\'t be recorded until the connection is back.'; b.style.display='block'; }
+  else b.style.display='none';
+}
+window.addEventListener('online', paintOnline);
+window.addEventListener('offline', paintOnline);
+
+/* ---------- view switching ---------- */
+
+const GUEST_VIEWS = ['give','pay','thanks','lookup'];
+const STAFF_VIEWS = ['admin-login','admin'];
+
+function show(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  const el = $('view-' + v);
+  if(el) el.classList.add('active');
+  window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' });
+}
+
+/* Triple-tap the DINNER word ('Give') to open staff login. Same pattern as V3. */
+let taps = 0, tapTimer = null;
+function countTap(){
+  taps++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(()=>{ taps = 0; }, 600);
+  if (taps >= 3) {
+    taps = 0;
+    show('admin-login');
+    setTimeout(()=>$('admin-pin').focus(), 100);
+  }
+}
+$('dinner-word').addEventListener('click', countTap);
+
+/* ---------- state ---------- */
+
+let currentGift = null;         // record being paid or just paid (gift or shirt)
+let pinHash = LS.get('pinHash', null);
+let allGifts = [];              // staff cache (gifts + shirts)
+let liveFilter = 'unreceived';
+let liveSearch = '';
+let refreshTimer = null;
+let currentReceiveId = null;    // id being confirmed in modal
+
+/* Give-page UI state */
+let giveTab = 'gift';           // 'gift' | 'shirt'
+let shirtPrice = 200;           // fetched from server config; staff can edit
+
+/* Staff Setup — add-by-hand state */
+let addKind = 'gift';           // 'gift' | 'shirt'
+
+/* If a saved PIN is present, jump straight to staff. Otherwise start on give. */
+function bootView(){
+  if (pinHash) {
+    setChrome(true);
+    show('admin');
+    loadGifts();
+  } else {
+    setChrome(false);
+    show('give');
+    /* Fetch the public shirt price so the guest sees the current number
+       even if staff has changed it. Fail-quiet — the default stays. */
+    fetchPublicConfig();
+  }
+}
+
+async function fetchPublicConfig(){
+  try {
+    const cfg = await api('config', {});
+    if (cfg && Number(cfg.shirtPrice) > 0) {
+      shirtPrice = Number(cfg.shirtPrice);
+      updateShirtPriceDisplay();
+    }
+  } catch (e) {
+    /* Stay quiet — the giving page still works; the price shown is the
+       default from the file. Staff can correct via the Setup tab. */
+  }
+}
+
+function updateShirtPriceDisplay(){
+  updateShirtTotal();
+  updateAddShirtTotal();
+}
+
+function setChrome(isStaff){
+  document.body.classList.toggle('staff', !!isStaff);
+  $('dinner-word').textContent = isStaff ? 'Staff console' : 'Music Equipment';
+  /* .verse-line is hidden via CSS (body.staff .verse-line). */
+  if (isStaff) startAutoRefresh(); else stopAutoRefresh();
+}
+
+/* ---------- give-page tabs (Gift vs Shirt) ---------- */
+document.querySelectorAll('#give-tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#give-tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    giveTab = btn.dataset.gtab;
+    $('gtab-gift').style.display  = giveTab === 'gift'  ? '' : 'none';
+    $('gtab-shirt').style.display = giveTab === 'shirt' ? '' : 'none';
+  };
+});
+
+/* ---------- amount chips (gift) ---------- */
+document.querySelectorAll('#chips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#chips .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('g-amount').value = btn.dataset.amt;
+    $('give-error').style.display = 'none';
+  });
+});
+$('g-amount').addEventListener('input', () => {
+  document.querySelectorAll('#chips .chip').forEach(b => {
+    b.classList.toggle('active', b.dataset.amt === $('g-amount').value);
+  });
+});
+
+/* ---------- custom dropdown ----------
+   Browser-native <select> popups are rendered by the OS and can't be themed,
+   so sizes and quantities use this instead. It's a button plus a styled menu,
+   closed on outside click or Escape, with arrow-key navigation. */
+
+let openSelect = null;   // only one menu open at a time
+
+function closeOpenSelect(){
+  if (openSelect) { openSelect.classList.remove('open'); openSelect = null; }
+}
+document.addEventListener('click', e => {
+  if (openSelect && !openSelect.contains(e.target)) closeOpenSelect();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && openSelect) {
+    const btn = openSelect.querySelector('.sel-btn');
+    closeOpenSelect();
+    if (btn) btn.focus();
+  }
+});
+
+/**
+ * buildSelect(options, value, onPick, ariaLabel)
+ *   options: [{value, label, disabled}]
+ * Returns the wrapper element.
+ */
+function buildSelect(options, value, onPick, ariaLabel){
+  const wrap = document.createElement('div');
+  wrap.className = 'sel';
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sel-btn';
+  btn.setAttribute('role', 'combobox');
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-expanded', 'false');
+  if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+  const chosen = options.find(o => o.value === value);
+  btn.textContent = chosen ? chosen.label : '';
+
+  const menu = document.createElement('div');
+  menu.className = 'sel-menu';
+  menu.setAttribute('role', 'listbox');
+
+  options.forEach(opt => {
+    const o = document.createElement('button');
+    o.type = 'button';
+    o.className = 'sel-opt';
+    o.setAttribute('role', 'option');
+    o.textContent = opt.label;
+    o.setAttribute('aria-selected', opt.value === value ? 'true' : 'false');
+    if (opt.disabled) o.disabled = true;
+    o.onclick = ev => {
+      ev.stopPropagation();
+      if (opt.disabled) return;
+      closeOpenSelect();
+      btn.focus();
+      onPick(opt.value);
+    };
+    menu.appendChild(o);
+  });
+
+  btn.onclick = ev => {
+    ev.stopPropagation();
+    const wasOpen = wrap.classList.contains('open');
+    closeOpenSelect();
+    if (!wasOpen) {
+      wrap.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      openSelect = wrap;
+      /* Bring the selected row into view in a long list. */
+      const sel = menu.querySelector('[aria-selected="true"]');
+      if (sel) sel.scrollIntoView({ block:'nearest' });
+    } else {
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  };
+
+  /* Arrow keys move through the enabled options. */
+  wrap.addEventListener('keydown', e => {
+    if (!wrap.classList.contains('open')) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      return;
+    }
+    const opts = Array.from(menu.querySelectorAll('.sel-opt:not(:disabled)'));
+    if (!opts.length) return;
+    const here = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown'){ e.preventDefault(); opts[Math.min(opts.length-1, here+1)].focus(); }
+    if (e.key === 'ArrowUp'){ e.preventDefault(); here <= 0 ? btn.focus() : opts[here-1].focus(); }
+  });
+
+  wrap.appendChild(btn); wrap.appendChild(menu);
+  return wrap;
+}
+
+/* ---------- shirt order lines ----------
+   A buyer picks a size and a quantity, and can add more lines to mix sizes
+   in one order. Sizes already on the order are disabled in the other menus. */
+
+const SIZE_ORDER = ['S','M','L','XL','XXL'];
+const MAX_PER_LINE = 10;
+
+function createLineGroup(containerId, addBtnId, onChange){
+  const lines = [{ size:'M', qty:1 }];
+
+  function render(){
+    const host = $(containerId);
+    if (!host) return;
+    closeOpenSelect();
+    host.innerHTML = '';
+
+    lines.forEach((line, idx) => {
+      const taken = lines.filter((l,i) => i !== idx).map(l => l.size);
+      const row = document.createElement('div');
+      row.className = 'order-line' + (idx > 0 ? ' subsequent' : '');
+
+      /* Size */
+      const sizeWrap = document.createElement('div');
+      sizeWrap.innerHTML = '<span class="ln-lbl">Size</span>';
+      sizeWrap.appendChild(buildSelect(
+        SIZE_ORDER.map(sz => ({ value:sz, label:sz, disabled: taken.indexOf(sz) >= 0 })),
+        line.size,
+        v => { line.size = v; render(); onChange && onChange(); },
+        'Shirt size'
+      ));
+
+      /* Quantity */
+      const qtyWrap = document.createElement('div');
+      qtyWrap.innerHTML = '<span class="ln-lbl">Qty</span>';
+      const qtyOpts = [];
+      for (let n = 1; n <= MAX_PER_LINE; n++) qtyOpts.push({ value:n, label:String(n) });
+      qtyWrap.appendChild(buildSelect(
+        qtyOpts, line.qty,
+        v => { line.qty = Number(v) || 1; render(); onChange && onChange(); },
+        'Quantity'
+      ));
+
+      /* Remove — hidden on the only line so one always remains. */
+      const rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'line-remove';
+      rm.innerHTML = '&times;';
+      rm.setAttribute('aria-label', 'Remove this size');
+      if (lines.length === 1) rm.hidden = true;
+      rm.onclick = () => { lines.splice(idx,1); render(); onChange && onChange(); };
+
+      row.appendChild(sizeWrap); row.appendChild(qtyWrap); row.appendChild(rm);
+      host.appendChild(row);
+    });
+
+    const addBtn = $(addBtnId);
+    if (addBtn) addBtn.disabled = lines.length >= SIZE_ORDER.length;
+  }
+
+  function addLine(){
+    const taken = lines.map(l => l.size);
+    const next = SIZE_ORDER.find(s => taken.indexOf(s) < 0);
+    if (!next) return;
+    lines.push({ size: next, qty: 1 });
+    render(); onChange && onChange();
+  }
+
+  const addBtn = $(addBtnId);
+  if (addBtn) addBtn.onclick = addLine;
+
+  return {
+    render: render,
+    total: function(){ return lines.reduce((s,l) => s + (Number(l.qty)||0), 0); },
+    sizes: function(){
+      const out = {};
+      lines.forEach(l => { out[l.size] = (out[l.size] || 0) + (Number(l.qty)||0); });
+      return out;
+    },
+    reset: function(){ lines.length = 0; lines.push({ size:'M', qty:1 }); render(); }
+  };
+}
+
+let shirtLines = null;   // public form
+let addLines   = null;   // admin add-by-hand
+
+function updateShirtTotal(){
+  if (!shirtLines) return;
+  const n = shirtLines.total();
+  const t  = $('s-total');       if (t)  t.textContent  = fmtKr(n * shirtPrice);
+  const br = $('s-total-break'); if (br) br.textContent = n
+    ? n + ' shirt' + (n === 1 ? '' : 's') + ' at ' + shirtPrice + ' kr'
+    : 'No shirts chosen yet';
+  const pr = $('shirt-price-line'); if (pr) pr.textContent = shirtPrice + ' kr';
+}
+
+function updateAddShirtTotal(){
+  if (!addLines) return;
+  const n = addLines.total();
+  const t  = $('a-shirt-total'); if (t)  t.textContent  = fmtKr(n * shirtPrice);
+  const br = $('a-total-break'); if (br) br.textContent = n
+    ? n + ' shirt' + (n === 1 ? '' : 's') + ' at ' + shirtPrice + ' kr'
+    : 'No shirts chosen yet';
+}
+
+function initSizeRows(){
+  shirtLines = createLineGroup('size-lines',   'btn-add-line',   updateShirtTotal);
+  addLines   = createLineGroup('a-size-lines', 'a-btn-add-line', updateAddShirtTotal);
+  shirtLines.render();
+  addLines.render();
+  updateShirtTotal();
+  updateAddShirtTotal();
+}
+
+$('btn-shirt').onclick = async () => {
+  const name = $('s-name').value.trim();
+  const contact = $('s-contact').value.trim();
+  const totalShirts = shirtLines.total();
+  const err = $('shirt-error');
+
+  if (name.length < 2) { err.textContent = 'Enter your name so we know whose shirt this is.'; err.style.display='block'; return; }
+  if (totalShirts < 1) { err.textContent = 'Choose at least one shirt.';                      err.style.display='block'; return; }
+  err.style.display = 'none';
+
+  const sizes = shirtLines.sizes();
+
+  const b = $('btn-shirt'); b.disabled = true; b.classList.add('loading');
+  try {
+    const rec = await api('pledge', { kind:'shirt', name, contact, sizes });
+    currentGift = rec;
+    buildPay(rec);
+    show('pay');
+  } catch (e) {
+    err.textContent = e.message || 'Could not save that. Please try again.';
+    err.style.display = 'block';
+  } finally {
+    b.disabled = false; b.classList.remove('loading');
+  }
+};
+
+/* ---------- give: submit ---------- */
+
+$('btn-give').onclick = async () => {
+  const name = $('g-name').value.trim();
+  const contact = $('g-contact').value.trim();
+  const amount = parseInt($('g-amount').value, 10);
+  const err = $('give-error');
+
+  if (name.length < 2) { err.textContent = 'Please enter your name.'; err.style.display='block'; return; }
+  if (!(amount > 0))   { err.textContent = 'Please pick or enter an amount.'; err.style.display='block'; return; }
+  err.style.display = 'none';
+
+  const b = $('btn-give'); b.disabled = true; b.classList.add('loading');
+  try {
+    const gift = await api('pledge', { kind:'gift', name, contact, amount });
+    currentGift = gift;
+    buildPay(gift);
+    show('pay');
+  } catch (e) {
+    err.textContent = e.message || 'Could not save that. Please try again.';
+    err.style.display = 'block';
+  } finally {
+    b.disabled = false; b.classList.remove('loading');
+  }
+};
+
+/* ---------- pay screen ---------- */
+
+function buildPay(gift){
+  const pn = $('pay-num'); if (pn) pn.textContent = SWISH_DISPLAY;
+  const pn2 = $('pay-num-2'); if (pn2) pn2.textContent = SWISH_DISPLAY;
+  $('pay-amount').textContent = fmtKr(gift.amount);
+  $('pay-ref').textContent = gift.id;
+  const h = $('swish-qr'); h.innerHTML = '';
+  /* Swish "commercial" QR string: C<number>;<amount>;<message>;0 */
+  new QRCode(h, {
+    text: 'C' + SWISH_NUMBER + ';' + gift.amount + ';' + gift.id + ';0',
+    width: 190, height: 190,
+    colorDark: '#1f2d24', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+/* Same-phone Swish handoff: try the prefilled app-switch link, then a plain
+   open. Personal Swish numbers may ignore prefill — this is best-effort. */
+function openSwish(gift){
+  const payload = {
+    version: 1,
+    payee:  { value: SWISH_NUMBER },
+    amount: { value: Number(gift.amount) },
+    message:{ value: gift.id, editable: false }
+  };
+  const prefill = 'swish://payment?data=' + encodeURIComponent(JSON.stringify(payload));
+  let switched = false;
+  const onHide = () => { if (document.hidden) switched = true; };
+  document.addEventListener('visibilitychange', onHide, { once:true });
+
+  window.location.href = prefill;
+
+  setTimeout(() => {
+    if (switched) { document.removeEventListener('visibilitychange', onHide); return; }
+    window.location.href = 'swish://';
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!document.hidden) toast('If Swish didn\u2019t open filled in, scan the code above or copy the reference');
+    }, 700);
+  }, 600);
+}
+
+$('btn-open-swish').onclick = () => { if (currentGift) openSwish(currentGift); };
+$('btn-copy-ref').onclick = async () => {
+  if (!currentGift) return;
+  try { await navigator.clipboard.writeText(currentGift.id); toast('Reference copied'); }
+  catch (e) { toast('Please type ' + currentGift.id); }
+};
+
+$('btn-sent').onclick = async () => {
+  if (!currentGift) return;
+  const b = $('btn-sent'); b.disabled = true; b.classList.add('loading');
+  try {
+    await api('claimSent', { id: currentGift.id });
+    /* remember locally so 'check my record' works even if network drops */
+    const saved = LS.get('myGifts', []);
+    saved.unshift({ id: currentGift.id, kind: currentGift.kind, name: currentGift.name, amount: currentGift.amount, at: Date.now() });
+    LS.set('myGifts', saved.slice(0, 5));
+    const isShirt = currentGift.kind === 'shirt';
+    $('thanks-title').textContent = isShirt
+      ? ((currentGift.qty > 1 ? 'Your shirts are reserved' : 'Your shirt is reserved'))
+      : 'Thank you for your gift';
+    const sizeBreak = isShirt ? formatSizes(currentGift.size) : '';
+    $('thanks-line').textContent  = isShirt
+      ? 'Order of ' + sizeBreak + ' (' + currentGift.qty + ' shirt' + (currentGift.qty === 1 ? '' : 's') + ') for ' + fmtKr(currentGift.amount) + ' \u2014 we\u2019ll be in touch about pickup.'
+      : 'Your gift of ' + fmtKr(currentGift.amount) + ' is recorded.';
+    $('thanks-ref').textContent = currentGift.id;
+    show('thanks');
+  } catch (e) {
+    toast('Could not save that: ' + (e.message || 'try again'));
+  } finally {
+    b.disabled = false; b.classList.remove('loading');
+  }
+};
+
+$('btn-pay-back').onclick = () => { show('give'); };
+
+/* ---------- thanks ---------- */
+
+$('btn-give-again').onclick = () => {
+  /* Clear BOTH forms so the next giver at the same phone starts fresh. */
+  ['g-name','g-contact','g-amount','s-name','s-contact'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  document.querySelectorAll('#chips .chip').forEach(b => b.classList.remove('active'));
+  shirtLines.reset();
+  updateShirtTotal();
+  currentGift = null;
+  show('give');
+};
+
+$('btn-check-later').onclick = () => {
+  if (!currentGift) { toast('No record to save'); return; }
+  const label = currentGift.kind === 'shirt' ? 'shirt order' : 'gift';
+  const text = 'CCI Music Equipment ' + label + ' reference: ' + currentGift.id + ' (' + fmtKr(currentGift.amount) + ')';
+  try {
+    if (navigator.share) navigator.share({ text: text }).catch(()=>{});
+    else { navigator.clipboard.writeText(currentGift.id); toast('Reference copied'); }
+  } catch (e) { toast('Please write down: ' + currentGift.id); }
+};
+
+/* ---------- lookup ---------- */
+
+$('btn-open-lookup').onclick = () => {
+  const my = LS.get('myGifts', []);
+  if (my[0]) $('lu-ref').value = my[0].id;
+  show('lookup');
+};
+$('btn-lookup-back').onclick = () => show('give');
+
+$('btn-lookup').onclick = async () => {
+  const ref = $('lu-ref').value.trim().toUpperCase();
+  const err = $('lu-error'); err.style.display = 'none';
+  if (!/^(GIFT|TEE)-[A-Z0-9]{4,}$/.test(ref)) {
+    err.textContent = 'That doesn\u2019t look like a reference. It starts with FBG- or FBT-.';
+    err.style.display = 'block'; return;
+  }
+  const b = $('btn-lookup'); b.disabled = true; b.classList.add('loading');
+  try {
+    const g = await api('lookup', { id: ref });
+    const statusText = g.status === 'received' ? 'Received' : g.status === 'claimed' ? 'Awaiting confirmation' : 'Pending';
+    const cls = g.status === 'received' ? 'received' : g.status === 'claimed' ? 'claimed' : 'pending';
+    const kindBadge = g.kind === 'shirt'
+      ? '<span class="kindflag shirt">Shirt · ' + esc(formatSizes(g.size) || ('?×' + (g.qty||1))) + '</span>'
+      : '<span class="kindflag gift">Gift</span>';
+    $('lu-result').innerHTML =
+      '<div class="giftrow"><div class="g-top">' +
+        '<div><div class="g-name">' + esc(g.name) + '</div><div class="g-ref">' + esc(g.id) + '</div></div>' +
+        '<div class="g-amt">' + fmtKr(g.received || g.amount) + '</div>' +
+      '</div>' +
+      '<div class="g-meta">' + kindBadge + ' <span class="pill ' + cls + '">' + statusText + '</span></div></div>';
+  } catch (e) {
+    err.textContent = e.message || 'Couldn\u2019t find that record.';
+    err.style.display = 'block';
+    $('lu-result').innerHTML = '';
+  } finally {
+    b.disabled = false; b.classList.remove('loading');
+  }
+};
+
+/* ============ STAFF ============ */
+
+$('btn-login-cancel').onclick = () => { setChrome(false); show('give'); };
+
+$('btn-admin-login').onclick = async () => {
+  const pin = $('admin-pin').value.trim();
+  const err = $('pin-error');
+  if (pin.length < 4) { err.textContent = 'Enter the PIN.'; err.style.display='block'; return; }
+  err.style.display = 'none';
+  const b = $('btn-admin-login'); b.disabled = true; b.classList.add('loading');
+  try {
+    const hash = await sha256Hex(SALT + pin);
+    await api('staffLogin', { pin: hash });
+    pinHash = hash; LS.set('pinHash', hash);
+    setChrome(true);
+    show('admin');
+    await loadGifts();
+  } catch (e) {
+    err.textContent = e.message || 'Wrong PIN.';
+    err.style.display = 'block';
+  } finally {
+    b.disabled = false; b.classList.remove('loading');
+  }
+};
+$('admin-pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-admin-login').click(); });
+
+/* Exit staff mode */
+$('btn-exit-staff').onclick = () => { $('exit-modal').classList.add('open'); };
+$('btn-exit-cancel').onclick = () => { $('exit-modal').classList.remove('open'); };
+$('btn-exit-confirm').onclick = () => {
+  $('exit-modal').classList.remove('open');
+  pinHash = null; LS.del('pinHash');
+  setChrome(false); show('give');
+};
+
+/* Tab switching */
+document.querySelectorAll('.admin-tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.atab;
+    ['live','stats','setup'].forEach(t => { $('atab-' + t).style.display = t === tab ? '' : 'none'; });
+    if (tab === 'stats') renderStats();
+    if (tab === 'live')  renderLive();
+  };
+});
+
+/* Filter bar */
+document.querySelectorAll('#filter-bar button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#filter-bar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    liveFilter = btn.dataset.f;
+    renderLive();
+  };
+});
+$('live-search').addEventListener('input', () => { liveSearch = $('live-search').value.trim().toLowerCase(); renderLive(); });
+$('btn-refresh').onclick = () => loadGifts();
+
+/* ---------- loading ---------- */
+
+async function loadGifts(){
+  if (!pinHash) return;
+  try {
+    const res = await api('staffList', { pin: pinHash });
+    /* Backend returns {gifts, shirtPrice}. */
+    allGifts = (res && res.gifts) || [];
+    if (res && Number(res.shirtPrice) > 0) {
+      shirtPrice = Number(res.shirtPrice);
+      const inp = $('set-shirt-price');
+      if (inp && !inp.value) inp.value = shirtPrice;
+    }
+    renderLive();
+    if ($('atab-stats').style.display !== 'none') renderStats();
+    updateLiveCount();
+  } catch (e) {
+    if (/Not authorised/i.test(e.message)) {
+      pinHash = null; LS.del('pinHash');
+      setChrome(false); show('admin-login');
+      toast('Session ended — please sign in again.');
+    } else {
+      toast('Couldn\u2019t refresh: ' + (e.message || 'network error'));
+    }
+  }
+}
+
+function startAutoRefresh(){
+  stopAutoRefresh();
+  refreshTimer = setInterval(() => {
+    if (document.body.classList.contains('staff') && !document.hidden) loadGifts();
+  }, 25000);
+}
+function stopAutoRefresh(){ if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; } }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && document.body.classList.contains('staff')) loadGifts();
+});
+
+function updateLiveCount(){
+  const pending = allGifts.filter(g => g.status !== 'received').length;
+  const el = $('live-count');
+  if (pending > 0) { el.style.display = 'inline-block'; el.textContent = pending; }
+  else el.style.display = 'none';
+  /* Filter chip counts */
+  $('f-count-un').textContent  = '(' + allGifts.filter(g => g.status !== 'received').length + ')';
+  $('f-count-cl').textContent  = '(' + allGifts.filter(g => g.status === 'claimed').length + ')';
+  $('f-count-rec').textContent = '(' + allGifts.filter(g => g.status === 'received').length + ')';
+}
+
+/* ---------- live list rendering ---------- */
+
+function giftMatchesFilter(g){
+  if (liveFilter === 'all')        return true;
+  if (liveFilter === 'unreceived') return g.status !== 'received';
+  if (liveFilter === 'claimed')    return g.status === 'claimed';
+  if (liveFilter === 'received')   return g.status === 'received';
+  return true;
+}
+function giftMatchesSearch(g){
+  if (!liveSearch) return true;
+  const q = liveSearch;
+  return String(g.name||'').toLowerCase().includes(q)
+      || String(g.id||'').toLowerCase().includes(q)
+      || String(g.size||'').toLowerCase().includes(q)
+      || formatSizes(g.size||'').toLowerCase().includes(q)
+      || String(g.contact||'').toLowerCase().includes(q);
+}
+
+function renderLive(){
+  const list = allGifts
+    .filter(giftMatchesFilter)
+    .filter(giftMatchesSearch)
+    .slice()
+    .sort((a,b) => {
+      /* Newest first, but push received to the bottom when in unreceived/all view */
+      const ra = a.status === 'received' ? 1 : 0;
+      const rb = b.status === 'received' ? 1 : 0;
+      if (liveFilter !== 'received' && ra !== rb) return ra - rb;
+      return String(b.createdAt||'').localeCompare(String(a.createdAt||''));
+    });
+
+  const host = $('live-list');
+  if (!list.length) {
+    host.innerHTML = '<p class="hint center">No gifts to show for this filter.</p>';
+    return;
+  }
+  host.innerHTML = list.map(giftRowHTML).join('');
+  /* Wire up action buttons */
+  host.querySelectorAll('[data-act]').forEach(btn => {
+    btn.onclick = () => giftAction(btn.dataset.id, btn.dataset.act);
+  });
+}
+
+function giftRowHTML(g){
+  const cls = g.status === 'received' ? 'received' : g.status === 'claimed' ? 'claimed' : 'pending';
+  const statusText = g.status === 'received' ? 'Received' : g.status === 'claimed' ? 'Confirmed by giver' : 'Pending';
+  const displayAmt = g.status === 'received' ? g.received : g.amount;
+  const amtNote = (g.status === 'received' && g.received !== g.amount) ? ' <span class="g-meta" style="margin:0">(pledged ' + fmtKr(g.amount) + ')</span>' : '';
+  const isShirt = g.kind === 'shirt';
+  const kindFlag = isShirt
+    ? '<span class="kindflag shirt">Shirt · ' + esc(formatSizes(g.size) || ('?×' + (g.qty||1))) + '</span>'
+    : '<span class="kindflag gift">Gift</span>';
+  const contactBit = g.contact ? ', ' + esc(g.contact) : '';
+  const timeBit = g.status === 'received' ? 'Received ' + timeAgo(g.receivedAt)
+                : g.status === 'claimed'  ? 'Sent ' + timeAgo(g.claimedAt)
+                : 'Started ' + timeAgo(g.createdAt);
+
+  let actions = '';
+  if (g.status === 'received') {
+    actions =
+      '<button class="btn small ghost" data-id="' + esc(g.id) + '" data-act="unreceive">Undo</button>' +
+      '<button class="btn small ghost" data-id="' + esc(g.id) + '" data-act="delete">Delete</button>';
+  } else {
+    actions =
+      '<button class="btn small" data-id="' + esc(g.id) + '" data-act="receive">Mark received</button>' +
+      (g.status === 'claimed'
+        ? '<button class="btn small ghost" data-id="' + esc(g.id) + '" data-act="notfound">Not in Swish</button>'
+        : '') +
+      '<button class="btn small ghost" data-id="' + esc(g.id) + '" data-act="delete">Delete</button>';
+  }
+
+  return '<div class="giftrow">' +
+    '<div class="g-top">' +
+      '<div style="min-width:0;flex:1">' +
+        '<div class="g-name">' + esc(g.name) + '</div>' +
+        '<div class="g-ref">' + esc(g.id) + '</div>' +
+      '</div>' +
+      '<div style="text-align:right"><div class="g-amt">' + fmtKr(displayAmt) + '</div>' + amtNote + '</div>' +
+    '</div>' +
+    '<div class="g-meta">' +
+      kindFlag + ' <span class="pill ' + cls + '">' + statusText + '</span>' +
+      '<br>' + timeBit + contactBit +
+    '</div>' +
+    '<div class="g-actions">' + actions + '</div>' +
+  '</div>';
+}
+
+async function giftAction(id, act){
+  if (act === 'delete') {
+    const yes = await ask('Delete this record?', 'This removes it from the sheet and cannot be undone.', 'Delete');
+    if (!yes) return;
+    try {
+      await api('staffAction', { pin: pinHash, id: id, act: 'delete' });
+      allGifts = allGifts.filter(g => g.id !== id);
+      renderLive(); updateLiveCount();
+      if ($('atab-stats').style.display !== 'none') renderStats();
+      toast('Deleted');
+    } catch (e) { toast('Could not delete: ' + (e.message || 'try again')); }
+    return;
+  }
+
+  if (act === 'receive') {
+    /* Open the confirm modal so staff can adjust the amount if needed. */
+    const g = allGifts.find(x => x.id === id);
+    if (!g) return;
+    currentReceiveId = id;
+    $('crm-title').textContent = 'Confirm gift from ' + g.name;
+    $('crm-amt').value = g.amount;
+    $('confirm-receive-modal').classList.add('open');
+    setTimeout(() => $('crm-amt').select(), 50);
+    return;
+  }
+
+  /* unreceive / notfound — no confirm modal */
+  try {
+    const updated = await api('staffAction', { pin: pinHash, id: id, act: act });
+    const idx = allGifts.findIndex(g => g.id === id);
+    if (idx >= 0) allGifts[idx] = updated;
+    renderLive(); updateLiveCount();
+    if ($('atab-stats').style.display !== 'none') renderStats();
+  } catch (e) { toast('Could not update: ' + (e.message || 'try again')); }
+}
+
+/* Receive confirm modal */
+$('btn-crm-cancel').onclick = () => { $('confirm-receive-modal').classList.remove('open'); currentReceiveId = null; };
+$('btn-crm-confirm').onclick = async () => {
+  if (!currentReceiveId) return;
+  const amt = Math.max(0, Math.floor(Number($('crm-amt').value) || 0));
+  const b = $('btn-crm-confirm'); b.disabled = true; b.classList.add('loading');
+  try {
+    const updated = await api('staffAction', { pin: pinHash, id: currentReceiveId, act: 'receive', amount: amt });
+    const idx = allGifts.findIndex(g => g.id === currentReceiveId);
+    if (idx >= 0) allGifts[idx] = updated;
+    $('confirm-receive-modal').classList.remove('open');
+    currentReceiveId = null;
+    renderLive(); updateLiveCount();
+    if ($('atab-stats').style.display !== 'none') renderStats();
+    toast('Marked received');
+  } catch (e) { toast('Could not confirm: ' + (e.message || 'try again')); }
+  finally { b.disabled = false; b.classList.remove('loading'); }
+};
+
+/* ---------- stats ---------- */
+
+function renderStats(){
+  const received = allGifts.filter(g => g.status === 'received');
+  const claimed  = allGifts.filter(g => g.status === 'claimed');
+  const pending  = allGifts.filter(g => g.status === 'pending');
+
+  const totalRecv    = received.reduce((s,g) => s + (Number(g.received) || 0), 0);
+  const awaiting     = claimed.concat(pending).reduce((s,g) => s + (Number(g.amount) || 0), 0);
+  const avg          = received.length ? Math.round(totalRecv / received.length) : 0;
+
+  /* Gift-only totals (avg + largest exclude shirts to keep them meaningful). */
+  const giftsRecv  = received.filter(g => g.kind !== 'shirt');
+  const giftsAll   = allGifts.filter(g => g.kind !== 'shirt');
+  const giftRecvKr = giftsRecv.reduce((s,g) => s + (Number(g.received) || 0), 0);
+  const giftAvg    = giftsRecv.length ? Math.round(giftRecvKr / giftsRecv.length) : 0;
+  const giftLargest= giftsRecv.reduce((m,g) => Math.max(m, Number(g.received) || 0), 0);
+
+  /* Shirt-only totals (money + units). */
+  const shirtsRecv = received.filter(g => g.kind === 'shirt');
+  const shirtsAll  = allGifts.filter(g => g.kind === 'shirt');
+  const shirtRecvKr= shirtsRecv.reduce((s,g) => s + (Number(g.received) || 0), 0);
+  const shirtsSold = shirtsRecv.reduce((s,g) => s + (Number(g.qty) || 0), 0);
+  const shirtsPending = shirtsAll.filter(g => g.status !== 'received').reduce((s,g) => s + (Number(g.qty) || 0), 0);
+
+  $('st-received').textContent = fmtKr(totalRecv);
+  $('st-received-sub').textContent = 'Matched in Swish from ' + received.length + ' contribution' + (received.length === 1 ? '' : 's');
+
+  $('st-gift-recv').textContent = fmtKr(giftRecvKr);
+  $('st-gift-sub').textContent  = giftsRecv.length + ' received of ' + giftsAll.length;
+
+  $('st-shirt-recv').textContent = fmtKr(shirtRecvKr);
+  $('st-shirt-sub').textContent  = shirtsSold + ' sold'
+                                 + (shirtsPending ? ', ' + shirtsPending + ' pending' : '');
+
+  $('st-await').textContent    = fmtKr(awaiting);
+  $('st-await-sub').textContent = (claimed.length + pending.length) + ' record' + ((claimed.length + pending.length) === 1 ? '' : 's');
+
+  $('st-count').textContent    = received.length;
+  $('st-avg').textContent      = fmtKr(giftAvg);
+  $('st-largest').textContent  = fmtKr(giftLargest);
+
+  /* Shirts by size (all orders — paid + pending — counted by qty).
+     Each shirt row's `size` field holds "M:2,L:1" so we tally per piece. */
+  const sizes = { S:0, M:0, L:0, XL:0, XXL:0 };
+  shirtsAll.forEach(g => {
+    const parsed = parseSizes(g.size);
+    Object.keys(parsed).forEach(k => { if (sizes[k] != null) sizes[k] += parsed[k]; });
+  });
+  document.querySelectorAll('#size-totals .size-box').forEach(box => {
+    const el = box.querySelector('.sz');
+    const sz = el.getAttribute('data-sz');
+    const n = sizes[sz] || 0;
+    el.textContent = n;
+    box.classList.toggle('has', n > 0);
+  });
+  const sum = Object.keys(sizes).reduce((s,k) => s + sizes[k], 0);
+  $('sz-hint').textContent = sum
+    ? sum + ' shirt' + (sum === 1 ? '' : 's') + ' ordered so far, paid and pending'
+    : 'No shirt orders yet.';
+}
+
+/* ---------- setup: walk-up add ---------- */
+
+/* Kind picker (Gift / Shirt) toggles which fields show. */
+document.querySelectorAll('#a-kind-picker button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#a-kind-picker button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    addKind = btn.dataset.kind;
+    $('a-gift-fields').style.display  = addKind === 'gift'  ? '' : 'none';
+    $('a-shirt-fields').style.display = addKind === 'shirt' ? '' : 'none';
+    $('btn-add-gift').textContent = addKind === 'shirt' ? 'Record shirt order' : 'Record gift';
+  };
+});
+
+$('btn-add-gift').onclick = async () => {
+  const name = $('a-name').value.trim();
+  const contact = $('a-contact').value.trim();
+  const err = $('a-error');
+  if (name.length < 2) { err.textContent = 'Enter a name.'; err.style.display='block'; return; }
+
+  let payload = { pin: pinHash, by: 'staff', status: 'received', name, contact, kind: addKind };
+  let summaryAmt;
+
+  if (addKind === 'shirt') {
+    const total = addLines.total();
+    if (total < 1) { err.textContent = 'Choose at least one shirt.'; err.style.display='block'; return; }
+    payload.sizes = addLines.sizes();
+    summaryAmt    = total * shirtPrice;
+  } else {
+    const amount = parseInt($('a-amount').value, 10);
+    if (!(amount > 0)) { err.textContent = 'Enter an amount.'; err.style.display='block'; return; }
+    payload.amount = amount;
+    summaryAmt = amount;
+  }
+  err.style.display = 'none';
+
+  const b = $('btn-add-gift'); b.disabled = true; b.classList.add('loading');
+  try {
+    const g = await api('pledge', payload);
+    allGifts.unshift(g);
+    /* Reset fields */
+    ['a-name','a-contact','a-amount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+    addLines.reset();
+    updateAddShirtTotal();
+    renderLive(); updateLiveCount();
+    if ($('atab-stats').style.display !== 'none') renderStats();
+    const label = addKind === 'shirt' ? 'Shirt order' : 'Gift';
+    toast(label + ' recorded — ' + fmtKr(summaryAmt) + ' from ' + name);
+  } catch (e) {
+    err.textContent = e.message || 'Could not save.';
+    err.style.display = 'block';
+  } finally { b.disabled = false; b.classList.remove('loading'); }
+};
+
+/* Update the shirt price shown to guests (and used for the Swish total). */
+$('btn-save-price').onclick = async () => {
+  const p = parseInt($('set-shirt-price').value, 10);
+  if (!(p > 0)) { toast('Enter a valid price'); return; }
+  const b = $('btn-save-price'); b.disabled = true; b.classList.add('loading');
+  try {
+    const res = await api('staffSetShirtPrice', { pin: pinHash, price: p });
+    shirtPrice = Number(res.shirtPrice) || p;
+    updateShirtPriceDisplay();
+    toast('Shirt price updated to ' + fmtKr(shirtPrice));
+  } catch (e) { toast('Could not update: ' + (e.message || 'try again')); }
+  finally { b.disabled = false; b.classList.remove('loading'); }
+};
+
+/* ---------- setup: export CSV ---------- */
+
+$('btn-export').onclick = () => {
+  const cols = ['id','kind','name','contact','amount','received','size','qty','status','createdAt','claimedAt','receivedAt','by','note'];
+  const header = cols.join(',');
+  const rows = allGifts.map(g => cols.map(c => {
+    const v = g[c] == null ? '' : String(g[c]);
+    return /[,\"\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+  }).join(','));
+  const csv = [header].concat(rows).join('\n');
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'musicequipment-' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+};
+
+/* ---------- setup: change PIN ---------- */
+
+$('btn-save-pin').onclick = async () => {
+  const p1 = $('set-pin').value.trim();
+  const p2 = $('set-pin2').value.trim();
+  if (p1.length < 6) { toast('Use at least 6 characters'); return; }
+  if (p1 !== p2)    { toast('The two entries don\u2019t match'); return; }
+  const b = $('btn-save-pin'); b.disabled = true; b.classList.add('loading');
+  try {
+    await api('staffSetPin', { pin: pinHash, newPin: p1 });
+    pinHash = await sha256Hex(SALT + p1);
+    LS.set('pinHash', pinHash);
+    $('set-pin').value = ''; $('set-pin2').value = '';
+    toast('PIN updated');
+  } catch (e) { toast('Could not update: ' + (e.message || 'try again')); }
+  finally { b.disabled = false; b.classList.remove('loading'); }
+};
+
+$('btn-ask-yes').onclick = () => closeAsk(true);
+$('btn-ask-no').onclick  = () => closeAsk(false);
+$('ask-modal').addEventListener('click', e => { if (e.target.id === 'ask-modal') closeAsk(false); });
+
+/* Number fields otherwise change value when the wheel passes over a focused
+   field, or when a trackpad scroll lands on them — easy way to send the wrong
+   amount without noticing. The spinner arrows are removed in CSS; this stops
+   the wheel too. */
+document.querySelectorAll('input[type=number]').forEach(el => {
+  el.addEventListener('wheel', e => { if (document.activeElement === el) e.preventDefault(); }, { passive:false });
+  el.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); });
+});
+
+/* ---------- boot ---------- */
+
+paintOnline();
+initSizeRows();
+bootView();
+
+</script>
+</body>
+</html>
