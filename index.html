@@ -3,323 +3,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sound & Worship Studio · Music Equipment Giving — CCI Stockholm</title>
-<meta name="description" content="Equip the CCI Stockholm worship team with instruments and sound gear. Give via Swish. 2 Corinthians 9:7.">
-<meta name="theme-color" content="#0A0A0D">
+<title>Music Equipment Giving · CCI Stockholm</title>
+<meta name="description" content="Give towards new music equipment for the CCI Stockholm worship team. 2 Corinthians 9:7. 2 Corinthians 9:7.">
+<meta name="theme-color" content="#12131C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{
-    /* Acoustic Studio Dark Console Palette */
-    --page:#090A0E;
-    --surface:#12141C;
-    --surface-2:#171A24;
-    --field:#0D0F15;
-    --field-hi:#1B1F2C;
-    --ink:#F4F3EF;
-    --ink-2:#8E92A4;
-    --rule:rgba(255,255,255,.08);
-    --rule-hi:rgba(255,255,255,.16);
-    --brand:#FF5A26;          /* Signal Orange */
-    --brand-deep:#FF7447;
-    --accent:#FFB800;         /* VU Gold */
-    --accent-soft:rgba(255,90,38,.14);
-    --gold:#FFB800;
-    --hero:#090A0E;
-    --hero-ink:#F4F3EF;
-    --hero-ink-2:#8E92A4;
-    --ok:#19C37D;
-    --warn:#FFB800;
-    --bad:#FF4D4D;
-    --r-lg:20px;
-    --r-btn:12px;
-    --r-md:12px;
-    --r-sm:8px;
-    --shadow:0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07);
-    --display:"Syne",sans-serif;
-    --ui:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    --mono:"JetBrains Mono",monospace;
+    /* Soft luminous backdrop with frosted glass cards and warm amber accents */
+    --page:#EAE6DC;
+    --surface:rgba(255, 255, 255, 0.62);
+    --surface-2:rgba(255, 255, 255, 0.44);
+    --surface-solid:#FBF9F4;
+    --field:rgba(255, 255, 255, 0.52);
+    --field-hi:rgba(255, 255, 255, 0.82);
+    --glass-border:rgba(255, 255, 255, 0.72);
+    --ink:#14151D;
+    --ink-2:#5E5D66;
+    --rule:rgba(20, 21, 29, 0.09);
+    --brand:#14151D;
+    --brand-deep:#2A2C3A;
+    --accent:#E2962B;
+    --accent-soft:rgba(226, 150, 43, 0.16);
+    --gold:#B8710E;
+    --hero:#12131C;
+    --hero-ink:#FFFFFF;
+    --hero-ink-2:#B7B5C2;
+    --ok:#2F8A57;
+    --warn:#B26B0E;
+    --bad:#C2413B;
+    --r-lg:22px;
+    --r-btn:16px;
+    --r-md:14px;
+    --r-sm:10px;
+    --shadow:0 8px 32px rgba(20, 21, 29, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    --blur:blur(18px) saturate(160%);
+    --display:"Fraunces",Georgia,serif;
+    --ui:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   }
   body.staff{
-    --brand:#FFB800;
-    --brand-deep:#FFC83B;
-    --accent:#FFB800;
-    --accent-soft:rgba(255,184,0,.14);
+    --page:#0D0E14;
+    --surface:rgba(25, 27, 38, 0.62);
+    --surface-2:rgba(32, 34, 48, 0.48);
+    --surface-solid:#1B1D29;
+    --field:rgba(255, 255, 255, 0.07);
+    --field-hi:rgba(255, 255, 255, 0.13);
+    --glass-border:rgba(255, 255, 255, 0.12);
+    --ink:#F4F2EE;
+    --ink-2:#9A99A6;
+    --rule:rgba(255, 255, 255, 0.09);
+    --brand:#E2962B;
+    --brand-deep:#F0AE4E;
+    --gold:#F0AE4E;
+    --accent:#E2962B;
+    --accent-soft:rgba(226, 150, 43, 0.18);
+    --hero:#0D0E14;
+    --hero-ink:#FFFFFF;
+    --hero-ink-2:#9A99A6;
+    --ok:#5FD08F;
+    --warn:#F0AE4E;
+    --bad:#F07B74;
+    --shadow:0 12px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   button,h1.display{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   button:focus{outline:none}
-  button:focus-visible,[role="combobox"]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  html{background:var(--page);color-scheme:dark}
+  button:focus-visible,[role="combobox"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  html{background:var(--page)}
   body{
     font-family:var(--ui);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
     background:
-      radial-gradient(60% 50% at 15% 12%, rgba(255,90,38,.11), transparent 70%),
-      radial-gradient(50% 45% at 85% 88%, rgba(255,184,0,.07), transparent 70%),
+      radial-gradient(55% 40% at 15% 32%, rgba(226, 150, 43, 0.18), transparent 70%),
+      radial-gradient(50% 45% at 88% 72%, rgba(95, 125, 104, 0.16), transparent 70%),
+      radial-gradient(60% 40% at 50% 100%, rgba(226, 150, 43, 0.10), transparent 70%),
       var(--page);
     background-attachment:fixed;
-    display:flex;flex-direction:column;
   }
-
-  /* ---------- Top Studio Navigation Bar ---------- */
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    padding:16px 28px;
-    background:rgba(9,10,14,.82);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--rule);
-  }
-  .tb-brand{display:flex;align-items:center;gap:12px}
-  .tb-led{
-    width:10px;height:10px;border-radius:50%;background:var(--brand);
-    box-shadow:0 0 12px var(--brand), 0 0 4px var(--brand);
-    animation:pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  .tb-title{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-  .tb-sub{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);letter-spacing:.06em;display:none}
-  @media(min-width:640px){.tb-sub{display:inline}}
-  .tb-actions{display:flex;align-items:center;gap:10px}
-  .tb-btn{
-    padding:8px 14px;border-radius:999px;border:1px solid var(--rule-hi);
-    background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:.74rem;font-weight:600;
-    letter-spacing:.04em;cursor:pointer;transition:all .15s;
-  }
-  .tb-btn:hover{border-color:var(--brand);color:var(--brand)}
-  .tb-staff-trigger{
-    padding:8px 11px;border-radius:var(--r-sm);border:1px solid transparent;
-    background:transparent;color:var(--ink-2);font-family:var(--mono);font-size:.72rem;cursor:pointer;
-  }
-  .tb-staff-trigger:hover{color:var(--ink);background:var(--surface)}
-
-  /* ---------- Split Studio Layout ---------- */
-  .studio-shell{
-    flex:1;width:100%;max-width:1180px;margin:0 auto;
-    padding:36px 22px 96px;
-    display:grid;grid-template-columns:1fr;gap:32px;align-items:start;
-  }
-  @media(min-width:920px){
-    .studio-shell{
-      grid-template-columns:1fr 520px;
-      gap:54px;padding:56px 32px 100px;
-    }
-  }
-  body.staff .studio-shell{
-    max-width:860px;grid-template-columns:1fr;padding-top:28px;
-  }
-
-  /* ---------- Left Column: Stage Poster & Equalizer ---------- */
-  header.stage-col{
-    position:relative;
-    padding:28px;border-radius:var(--r-lg);
+  body.staff{
     background:
-      linear-gradient(155deg, rgba(255,90,38,.10) 0%, rgba(18,20,28,.95) 48%, rgba(18,20,28,1) 100%);
-    border:1px solid var(--rule-hi);
-    box-shadow:var(--shadow);
-    overflow:hidden;
+      radial-gradient(60% 40% at 18% 20%, rgba(226, 150, 43, 0.14), transparent 70%),
+      radial-gradient(55% 45% at 85% 80%, rgba(76, 110, 145, 0.12), transparent 70%),
+      var(--page);
+    background-attachment:fixed;
   }
-  @media(min-width:920px){
-    header.stage-col{position:sticky;top:92px;padding:40px 36px}
+
+  /* ---------- Hero ---------- */
+  header{
+    position:relative;overflow:hidden;
+    color:var(--hero-ink);padding:56px 24px 92px;text-align:center;
+    background:
+      radial-gradient(55% 80% at 50% 0%, rgba(226,150,43,.30), transparent 70%),
+      radial-gradient(40% 60% at 90% 100%, rgba(194,65,59,.18), transparent 70%),
+      var(--hero);
   }
-  body.staff header.stage-col{
-    position:static;padding:20px 24px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    background:var(--surface);
-  }
-  .ch-tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--brand);background:var(--accent-soft);
-    padding:6px 12px;border-radius:6px;border:1px solid rgba(255,90,38,.3);
-  }
+  header .wave{position:absolute;left:0;right:0;bottom:18px;width:100%;height:90px;opacity:.35;pointer-events:none}
+  header .wave path{fill:none;stroke:var(--accent);stroke-width:1.4}
+  header .wave path + path{stroke:#fff;opacity:.35}
+  header > *:not(.wave){position:relative}
+  .brandmark{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
   h1.display{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(2.2rem,5vw,3.35rem);
-    line-height:1.02;letter-spacing:-.03em;color:var(--ink);
-    margin:18px 0 0;cursor:pointer;
+    font-family:var(--display);font-weight:500;font-size:clamp(2.5rem,11vw,3.5rem);
+    line-height:1.02;letter-spacing:-.025em;color:var(--hero-ink);-webkit-text-fill-color:var(--hero-ink);
+    margin:14px 0 0;cursor:pointer;
   }
-  .joy{
-    font-family:var(--ui);font-weight:600;font-size:1.15rem;color:var(--accent);
-    margin-top:10px;letter-spacing:.01em;
-  }
-  .hero-sub{
-    font-size:.98rem;line-height:1.65;color:var(--ink-2);
-    margin:16px 0 0;max-width:44ch;
-  }
-  /* Graphic Equalizer / VU Meter Bars */
-  .eq-rack{
-    margin-top:28px;padding-top:22px;border-top:1px solid var(--rule);
-  }
-  .eq-head{
-    display:flex;justify-content:space-between;align-items:center;
-    font-family:var(--mono);font-size:.7rem;color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;
-    margin-bottom:12px;
-  }
-  .eq-head span.peak{color:var(--ok)}
-  .eq-bars{
-    display:grid;grid-template-columns:repeat(24,1fr);gap:4px;height:46px;align-items:end;
-  }
-  .eq-bars i{
-    display:block;width:100%;border-radius:2px;
-    background:linear-gradient(to top, var(--ok) 0%, var(--accent) 70%, var(--brand) 100%);
-    opacity:.85;animation:eqbounce 1.8s ease-in-out infinite alternate;
-  }
-  .eq-bars i:nth-child(odd){animation-duration:1.3s}
-  .eq-bars i:nth-child(3n){animation-duration:2.1s}
-  .eq-bars i:nth-child(4n){animation-duration:1.5s}
-  @keyframes eqbounce{0%{transform:scaleY(.35);transform-origin:bottom}100%{transform:scaleY(1);transform-origin:bottom}}
+  .joy{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.35rem;color:var(--accent);line-height:1.2;margin-top:8px}
+  .hero-sub{font-size:.95rem;line-height:1.6;color:var(--hero-ink-2);max-width:34ch;margin:16px auto 0}
+  .hero-verse{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(183,181,194,.6);margin-top:14px}
+  body.staff header{padding:30px 22px 24px;background:transparent}
+  body.staff header .wave{display:none}
+  body.staff h1.display{font-size:1.6rem;letter-spacing:-.01em}
+  body.staff .brandmark,body.staff .joy,body.staff .hero-sub,body.staff .hero-verse{display:none}
 
-  .verse-card{
-    margin-top:24px;padding:16px 18px;border-radius:var(--r-md);
-    background:rgba(9,10,14,.55);border:1px solid var(--rule);
-    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
-  }
-  .verse-card p{font-size:.84rem;line-height:1.55;color:var(--ink-2);font-style:italic}
-  .verse-card .hero-verse{
-    font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;
-    color:var(--accent);white-space:nowrap;
-  }
-  body.staff h1.display{font-size:1.35rem;margin:0}
-  body.staff .ch-tag,body.staff .joy,body.staff .hero-sub,body.staff .eq-rack,body.staff .verse-card{display:none}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 90px}
+  .lift{margin-top:-58px;position:relative;z-index:2}
+  body.staff .lift{margin-top:0;padding-top:4px}
 
-  /* ---------- Right Column: Interactive Console ---------- */
-  .console-col{width:100%;min-width:0}
-
+  /* ---------- Simple Glass Cards ---------- */
   .card{
-    border-radius:var(--r-lg);padding:28px 24px;margin-bottom:18px;
+    border-radius:var(--r-lg);padding:26px 22px;margin-bottom:16px;
     background:var(--surface);
-    border:1px solid var(--rule-hi);
+    -webkit-backdrop-filter:var(--blur);
+    backdrop-filter:var(--blur);
+    border:1px solid var(--glass-border);
     box-shadow:var(--shadow);
-    animation:fadeIn .25s ease both;
+    animation:rise .3s ease both;
   }
-  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .card-head{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--rule);
-  }
-  .card-step{
-    font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--brand);
-  }
-  .card h2{
-    font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.2;
-    margin-bottom:6px;color:var(--ink);letter-spacing:-.02em;
-  }
-  .card .sub{color:var(--ink-2);font-size:.9rem;line-height:1.6}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card h2{font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.2;margin-bottom:7px;color:var(--ink);letter-spacing:-.015em}
+  .card .sub{color:var(--ink-2);font-size:.89rem;line-height:1.6}
   .card .sub b{color:var(--ink);font-weight:600}
 
-  /* ---------- Step-labeled Fields ---------- */
-  label{
-    display:flex;align-items:center;justify-content:space-between;
-    font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--ink-2);margin:22px 0 9px;
-  }
-  label .opt{font-family:var(--ui);font-weight:400;color:var(--ink-2);text-transform:none;letter-spacing:0;font-size:.78rem}
+  /* ---------- Fields ---------- */
+  label{display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin:22px 0 8px}
+  label .opt{font-weight:400;color:var(--ink-2)}
   input,textarea{
-    width:100%;padding:14px 16px;border:1px solid var(--rule-hi);border-radius:var(--r-md);
+    width:100%;padding:14px 16px;border:1px solid var(--glass-border);border-radius:var(--r-md);
     background:var(--field);color:var(--ink);font-size:1rem;font-family:var(--ui);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     transition:border-color .15s,background .15s,box-shadow .15s;
   }
-  textarea{resize:vertical;line-height:1.65;min-height:130px;font-family:var(--mono);font-size:.92rem}
-  input::placeholder,textarea::placeholder{color:var(--ink-2);opacity:.55}
-  input:focus,textarea:focus{
-    outline:none;background:var(--surface-2);border-color:var(--brand);
-    box-shadow:0 0 0 3px var(--accent-soft);
-  }
+  textarea{resize:vertical;line-height:1.6;min-height:120px}
+  input::placeholder,textarea::placeholder{color:var(--ink-2);opacity:.75}
+  input:focus,textarea:focus{outline:none;background:var(--field-hi);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
   input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
     -webkit-text-fill-color:var(--ink)!important;
-    -webkit-box-shadow:0 0 0 1000px var(--field) inset!important;
+    -webkit-box-shadow:0 0 0 1000px var(--surface-solid) inset!important;
     caret-color:var(--ink);transition:background-color 9999s ease-in-out 0s;
   }
   input[type=number]{-moz-appearance:textfield;appearance:textfield}
   input[type=number]::-webkit-outer-spin-button,
   input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
 
-  /* ---------- Hardware-style Buttons ---------- */
+  /* ---------- Buttons ---------- */
   .btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    width:100%;margin-top:26px;padding:16px 20px;border:0;border-radius:var(--r-btn);
-    font-family:var(--ui);font-size:.98rem;font-weight:700;letter-spacing:.01em;cursor:pointer;
-    background:linear-gradient(135deg, var(--brand) 0%, #FF3D00 100%);
-    color:#fff;
-    box-shadow:0 10px 28px -8px rgba(255,90,38,.65), inset 0 1px 0 rgba(255,255,255,.25);
-    transition:transform .12s,box-shadow .15s,filter .15s;
+    display:block;width:100%;margin-top:24px;padding:16px;border:0;border-radius:var(--r-btn);
+    font-family:var(--ui);font-size:.96rem;font-weight:700;cursor:pointer;
+    background:var(--brand);color:#fff;
+    box-shadow:0 10px 24px -10px rgba(20,21,29,.45);
+    transition:background .15s,transform .12s,box-shadow .15s;
   }
-  .btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 14px 32px -8px rgba(255,90,38,.8)}
+  .btn:hover{background:var(--brand-deep);transform:translateY(-1px)}
   .btn:active{transform:translateY(1px)}
-  body.staff .btn{
-    background:linear-gradient(135deg, var(--accent) 0%, #E59400 100%);
-    color:#090A0E;box-shadow:0 10px 24px -10px rgba(255,184,0,.55);
-  }
+  body.staff .btn{color:#14151D;box-shadow:0 10px 24px -12px rgba(226,150,43,.55)}
   .btn:disabled{opacity:.4;cursor:default;transform:none}
   .btn.loading{position:relative;color:transparent!important;pointer-events:none}
   .btn.loading::after{content:"";position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:btnspin .6s linear infinite}
-  body.staff .btn.loading::after{border-color:rgba(9,10,14,.3);border-top-color:#090A0E}
-  .btn.ghost{
-    background:var(--surface-2);color:var(--ink);
-    border:1px solid var(--rule-hi);box-shadow:none;
-  }
-  .btn.ghost:hover{background:var(--field-hi);border-color:var(--ink-2)}
-  .btn.ghost.loading::after{border-color:rgba(142,146,164,.35);border-top-color:var(--ink)}
-  .btn.small{width:auto;display:inline-flex;padding:9px 14px;font-size:.78rem;margin-top:0;border-radius:9px}
+  body.staff .btn.loading::after{border-color:rgba(20,21,29,.3);border-top-color:#14151D}
+  .btn.ghost{background:var(--field);color:var(--ink);border:1px solid var(--glass-border);box-shadow:none}
+  .btn.ghost:hover{background:var(--field-hi)}
+  .btn.ghost.loading::after{border-color:rgba(107,106,114,.35);border-top-color:var(--ink)}
+  .btn.small{width:auto;display:inline-block;padding:10px 15px;font-size:.8rem;margin-top:0;border-radius:12px}
   @keyframes btnspin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  .linkbtn{
-    display:inline-block;width:auto;margin:16px auto 0;padding:7px 4px;border:0;background:none;
-    color:var(--ink-2);font-family:var(--mono);font-size:.76rem;font-weight:500;cursor:pointer;
-    text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule-hi);
-  }
-  .linkbtn:hover{color:var(--brand);text-decoration-color:var(--brand)}
-  .hint{font-size:.8rem;color:var(--ink-2);margin-top:12px;line-height:1.6}
-  .error{
-    color:#FF8080;background:rgba(255,77,77,.12);border:1px solid rgba(255,77,77,.3);
-    padding:11px 14px;border-radius:var(--r-sm);font-size:.84rem;margin-top:14px;display:none;font-weight:500;
-  }
+  .linkbtn{display:inline-block;width:auto;margin:16px auto 0;padding:7px 4px;border:0;background:none;color:var(--ink-2);font-family:var(--ui);font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+  .linkbtn:hover{color:var(--ink);text-decoration-color:var(--accent)}
+  .hint{font-size:.82rem;color:var(--ink-2);margin-top:12px;line-height:1.6}
+  .error{color:var(--bad);font-size:.85rem;margin-top:14px;display:none;font-weight:600}
   .divider{height:1px;background:var(--rule);margin:22px 0}
   .center{text-align:center}
   .row{display:flex;gap:10px}
   .row>*{flex:1}
   #gtab-gift{margin-top:0}
 
-  /* ---------- Studio Pad Amount Chips ---------- */
+  /* ---------- Amount chips ---------- */
   .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 0}
   .chip{
-    position:relative;padding:14px 4px;border:1px solid var(--rule-hi);border-radius:var(--r-md);
+    padding:14px 4px;border:1px solid var(--glass-border);border-radius:var(--r-md);
     background:var(--field);color:var(--ink);
-    font-family:var(--mono);font-weight:700;font-size:.92rem;cursor:pointer;transition:all .15s;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    font-family:var(--ui);font-weight:700;font-size:.95rem;cursor:pointer;transition:all .15s;
   }
-  .chip::before{
-    content:"";display:block;width:16px;height:3px;border-radius:2px;
-    background:var(--rule-hi);margin:0 auto 7px;transition:all .15s;
-  }
-  .chip:hover{border-color:var(--brand);background:var(--surface-2)}
-  .chip.active{
-    background:var(--surface-2);border-color:var(--brand);color:#fff;
-    box-shadow:0 0 0 2px var(--accent-soft);
-  }
-  .chip.active::before{background:var(--brand);box-shadow:0 0 8px var(--brand)}
+  .chip:hover{background:var(--field-hi);transform:translateY(-1px)}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  body.staff .chip.active{background:var(--accent);border-color:var(--accent);color:#14151D}
   .amount-in{position:relative;margin-top:10px}
-  .amount-in .kr{
-    position:absolute;right:16px;top:50%;transform:translateY(-50%);
-    color:var(--brand);font-family:var(--mono);font-size:.88rem;font-weight:700;pointer-events:none;
-  }
-  .amount-in input{
-    padding-right:48px;text-align:right;font-family:var(--mono);font-weight:700;font-size:1.35rem;
-    letter-spacing:-.02em;
-  }
-  .amount-in input::placeholder{font-family:var(--ui);font-size:.92rem;font-weight:400;letter-spacing:0}
+  .amount-in .kr{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:.9rem;font-weight:600;pointer-events:none}
+  .amount-in input{padding-right:44px;text-align:right;font-family:var(--display);font-weight:500;font-size:1.35rem}
+  .amount-in input::placeholder{font-family:var(--ui);font-size:.95rem}
 
-  /* ---------- Custom Dropdown ---------- */
+  /* ---------- Custom dropdown (Front & Staff) ---------- */
   .sel{position:relative}
   .sel-btn{
-    width:100%;text-align:left;padding:14px 36px 14px 16px;border:1px solid var(--rule-hi);border-radius:var(--r-md);
-    background:var(--field);color:var(--ink);font-family:var(--ui);font-size:1rem;cursor:pointer;transition:background .15s,border-color .15s;
+    width:100%;text-align:left;padding:15px 40px 15px 16px;border:1px solid var(--glass-border);border-radius:var(--r-md);
+    background:var(--field);color:var(--ink);font-family:var(--ui);font-size:1rem;font-weight:600;cursor:pointer;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    transition:background .15s,border-color .15s,box-shadow .15s;
   }
-  .sel-btn:hover{background:var(--surface-2)}
-  .sel.open .sel-btn{border-color:var(--brand)}
+  .sel-btn:hover{background:var(--field-hi)}
+  .sel.open .sel-btn{background:var(--field-hi);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
   .sel-btn::after{
     content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;
     border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .18s;
@@ -327,191 +220,95 @@
   .sel.open .sel-btn::after{transform:rotate(225deg);margin-top:-2px}
   .sel-menu{
     position:absolute;z-index:60;left:0;right:0;top:calc(100% + 6px);display:none;
-    background:var(--surface-2);border:1px solid var(--rule-hi);border-radius:var(--r-md);padding:6px;
-    box-shadow:0 18px 40px rgba(0,0,0,.6);max-height:244px;overflow-y:auto;
+    background:var(--surface-solid);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:6px;
+    box-shadow:0 18px 40px rgba(0,0,0,.22);max-height:244px;overflow-y:auto;
   }
   .sel.open .sel-menu{display:block}
-  .sel-opt{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px 13px;border-radius:var(--r-sm);font-family:var(--ui);font-size:.95rem;cursor:pointer}
-  .sel-opt:hover:not(:disabled){background:var(--field-hi)}
-  .sel-opt[aria-selected="true"]{background:var(--brand);color:#fff;font-weight:700}
-  body.staff .sel-opt[aria-selected="true"]{background:var(--accent);color:#090A0E}
+  .sel-opt{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:12px 13px;border-radius:var(--r-sm);font-family:var(--ui);font-size:.95rem;cursor:pointer}
+  .sel-opt:hover:not(:disabled){background:var(--field)}
+  .sel-opt[aria-selected="true"]{background:var(--accent);color:#14151D;font-weight:700}
   .sel-opt:disabled{color:var(--ink-2);opacity:.45;cursor:default}
 
-  /* ---------- Pay / Swish Stage Pass ---------- */
-  .pay-qr{
-    background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:0 auto 18px;
-    display:flex;box-shadow:0 0 0 6px rgba(255,90,38,.16), 0 18px 40px rgba(0,0,0,.5);
-  }
-  .pay-hero{text-align:center;padding:8px 0}
-  .pay-amt{font-family:var(--mono);font-weight:700;font-size:2.7rem;color:var(--ink);line-height:1;letter-spacing:-.03em}
-  .pay-num{
-    display:inline-block;font-family:var(--mono);font-size:.95rem;font-weight:700;margin-top:12px;
-    color:var(--accent);background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.3);
-    padding:7px 14px;border-radius:8px;
-  }
-  .pay-lbl{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);margin-top:7px;letter-spacing:.08em;text-transform:uppercase}
-  .notice{
-    background:rgba(255,184,0,.09);border-left:3px solid var(--accent);
-    border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 15px;margin:16px 0 2px;
-    font-size:.84rem;line-height:1.6;color:var(--ink);
-  }
-  .copybar{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--field);border:1px solid var(--rule-hi);border-radius:var(--r-md);
-    padding:11px 12px 11px 16px;margin-top:10px;
-  }
-  .copybar .code{font-family:var(--mono);font-weight:700;letter-spacing:.1em;color:var(--brand);font-size:1.05rem}
+  /* ---------- Pay ---------- */
+  .pay-qr{background:#fff;padding:16px;border-radius:18px;width:fit-content;margin:0 auto 20px;display:flex;box-shadow:0 14px 34px rgba(20,21,29,.12)}
+  .pay-hero{text-align:center}
+  .pay-amt{font-family:var(--display);font-weight:500;font-size:2.9rem;color:var(--ink);line-height:1;letter-spacing:-.03em}
+  .pay-num{display:inline-block;font-size:1rem;font-weight:700;margin-top:12px;color:var(--ink);background:var(--accent-soft);padding:7px 14px;border-radius:999px}
+  .pay-lbl{font-size:.8rem;color:var(--ink-2);margin-top:6px}
+  .notice{background:var(--accent-soft);border-radius:var(--r-md);padding:14px 16px;margin:16px 0 2px;font-size:.85rem;line-height:1.6;color:var(--ink)}
+  .notice b{font-weight:700}
+  .copybar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--field);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:12px 12px 12px 16px;margin-top:10px}
+  .copybar .code{font-family:var(--display);font-weight:600;letter-spacing:.08em;color:var(--ink);font-size:1.1rem}
 
   /* ---------- Thanks ---------- */
-  .thanks-mark{
-    width:64px;height:64px;margin:4px auto 20px;border-radius:16px;
-    background:rgba(25,195,125,.15);border:1px solid rgba(25,195,125,.4);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 28px rgba(25,195,125,.25);
-  }
-  .thanks-mark svg{width:28px;height:28px;stroke:var(--ok);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-  .thanks-verse{font-size:.95rem;font-style:italic;color:var(--ink-2);line-height:1.65;padding:20px 4px 0;text-align:center}
-  .thanks-ref{
-    background:var(--field);border:1px solid var(--rule-hi);border-radius:var(--r-md);
-    padding:16px;margin-top:18px;text-align:center;font-family:var(--mono);
-    font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
-  }
-  .thanks-ref b{display:block;color:var(--brand);font-family:var(--mono);font-weight:700;font-size:1.3rem;letter-spacing:.1em;margin-top:6px}
+  .thanks-mark{width:60px;height:60px;margin:4px auto 18px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px var(--accent-soft)}
+  .thanks-mark svg{width:27px;height:27px;stroke:#14151D;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+  .thanks-verse{font-family:var(--display);font-style:italic;color:var(--ink-2);font-size:1rem;line-height:1.65;padding:18px 4px 0;text-align:center}
+  .thanks-ref{background:var(--field);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:16px;margin-top:18px;text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .thanks-ref b{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:.08em;margin-top:6px;text-transform:none}
 
-  /* ---------- Staff Chrome ---------- */
-  .staffbar{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-    background:var(--surface);border:1px solid var(--rule-hi);border-radius:var(--r-md);
-    padding:12px 16px;margin:0 0 14px;font-family:var(--mono);font-size:.78rem;color:var(--ink-2);
-  }
-  .admin-tabs{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-    background:var(--field);border:1px solid var(--rule-hi);padding:6px;border-radius:var(--r-md);margin-bottom:16px;
-  }
-  .admin-tabs button{
-    border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);
-    font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
-    padding:12px 4px;cursor:pointer;transition:all .15s;
-  }
+  /* ---------- Staff chrome (Glass) ---------- */
+  .staffbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:13px 16px;margin:0 0 12px;font-size:.84rem;color:var(--ink-2);font-weight:500}
+  .admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);padding:5px;border-radius:var(--r-md);margin-bottom:14px}
+  .admin-tabs button{border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font-family:var(--ui);font-weight:700;font-size:.85rem;padding:12px 4px;cursor:pointer;transition:background .15s,color .15s}
   .admin-tabs button:hover{color:var(--ink)}
-  .admin-tabs button.active{background:var(--accent);color:#090A0E}
-  .tabcount{
-    display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:999px;
-    background:var(--accent);color:#090A0E;font-size:.66rem;font-weight:800;line-height:18px;text-align:center;
-  }
-  .admin-tabs button.active .tabcount{background:#090A0E;color:var(--accent)}
-  .queuehead{
-    background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);
-    padding:15px 16px;margin-bottom:12px;font-size:.84rem;line-height:1.65;color:var(--ink-2);
-  }
+  .admin-tabs button.active{background:var(--accent);color:#14151D}
+  .tabcount{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:var(--accent);color:#14151D;font-size:.66rem;font-weight:800;line-height:18px;text-align:center}
+  .admin-tabs button.active .tabcount{background:#14151D;color:var(--accent)}
+  .queuehead{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:16px;margin-bottom:12px;font-size:.85rem;line-height:1.65;color:var(--ink-2)}
   .queuehead b{color:var(--ink);font-weight:700}
   .filterbar{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-  .filterbar button{
-    padding:8px 14px;border-radius:8px;border:1px solid var(--rule-hi);
-    background:var(--surface);color:var(--ink-2);font-family:var(--mono);font-size:.75rem;font-weight:600;cursor:pointer;
-  }
+  .filterbar button{padding:9px 14px;border-radius:999px;border:1px solid var(--glass-border);background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink-2);font-family:var(--ui);font-size:.8rem;font-weight:700;cursor:pointer}
   .filterbar button.active{background:var(--ink);color:var(--page);border-color:var(--ink)}
 
-  /* ---------- Records ---------- */
-  .giftrow{
-    background:var(--surface);border:1px solid var(--rule-hi);border-radius:var(--r-md);
-    padding:18px;margin-bottom:10px;
-  }
+  /* ---------- Records (Glass) ---------- */
+  .giftrow{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:18px;margin-bottom:10px}
   .giftrow .g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .giftrow .g-amt{font-family:var(--mono);font-weight:700;font-size:1.35rem;color:var(--ink);line-height:1}
+  .giftrow .g-amt{font-family:var(--display);font-weight:500;font-size:1.55rem;color:var(--ink);line-height:1;letter-spacing:-.02em}
   .giftrow .g-name{font-weight:700;font-size:1rem;color:var(--ink)}
-  .giftrow .g-ref{font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:.76rem;color:var(--ink-2);margin-top:4px}
+  .giftrow .g-ref{font-weight:600;letter-spacing:.06em;font-size:.8rem;color:var(--ink-2);margin-top:3px}
   .giftrow .g-meta{color:var(--ink-2);font-size:.8rem;margin-top:10px;line-height:1.6}
   .giftrow .g-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .pill{font-family:var(--mono);font-size:.7rem;font-weight:700;padding:4px 9px;border-radius:6px;white-space:nowrap;display:inline-block;text-transform:uppercase;letter-spacing:.04em}
-  .pill.pending{color:var(--warn);background:rgba(255,184,0,.14)}
-  .pill.claimed{color:#7CC4FF;background:rgba(124,196,255,.14)}
-  .pill.received{color:var(--ok);background:rgba(25,195,125,.14)}
-  .kindflag{display:inline-block;padding:4px 9px;border-radius:6px;font-family:var(--mono);font-size:.7rem;font-weight:700;background:var(--field);color:var(--ink-2)}
-  .kindflag.item{background:var(--accent-soft);color:var(--brand);border:1px solid rgba(255,90,38,.3)}
+  .pill{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .pill.pending{color:var(--warn);background:rgba(178,107,14,.14)}
+  .pill.claimed{color:var(--ink);background:var(--field-hi)}
+  .pill.received{color:var(--ok);background:rgba(47,138,87,.15)}
+  .kindflag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--field);color:var(--ink-2)}
+  .kindflag.item{background:var(--accent-soft);color:var(--gold)}
 
-  /* ---------- Stats ---------- */
+  /* ---------- Stats (Glass) ---------- */
   .headline-row{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
-  .headline{background:var(--surface);border:1px solid var(--rule-hi);border-radius:var(--r-lg);padding:20px 18px}
-  .headline.big{
-    padding:26px 22px;
-    background:radial-gradient(80% 120% at 100% 0%, rgba(255,184,0,.18), transparent 60%), var(--surface);
-  }
-  .headline .l{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-  .headline .n{font-family:var(--mono);font-weight:700;font-size:1.9rem;line-height:1.05;color:var(--ink);margin-top:8px}
-  .headline.big .n{font-size:2.8rem;color:var(--accent)}
+  .headline{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:20px 18px}
+  .headline.big{padding:26px 22px;background:radial-gradient(80% 120% at 100% 0%, rgba(226,150,43,.22), transparent 60%), var(--surface)}
+  .headline .l{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+  .headline .n{font-family:var(--display);font-weight:500;font-size:1.9rem;line-height:1.05;color:var(--ink);margin-top:8px;letter-spacing:-.02em}
+  .headline.big .n{font-size:3.1rem;color:var(--accent)}
   .headline .sub{color:var(--ink-2);font-size:.8rem;margin-top:6px;line-height:1.5}
-  .stat{background:var(--surface);border:1px solid var(--rule-hi);border-radius:var(--r-md);padding:16px 10px;text-align:center}
-  .stat .n{font-family:var(--mono);font-weight:700;font-size:1.25rem;line-height:1;color:var(--ink)}
-  .stat .l{font-family:var(--mono);font-size:.7rem;color:var(--ink-2);margin-top:7px;text-transform:uppercase;letter-spacing:.06em}
+  .stat{background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:18px 10px;text-align:center}
+  .stat .n{font-family:var(--display);font-weight:500;font-size:1.4rem;line-height:1;color:var(--ink);letter-spacing:-.02em}
+  .stat .l{font-size:.74rem;color:var(--ink-2);margin-top:7px;font-weight:600}
   .stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 
   /* ---------- Misc ---------- */
-  .banner{display:none;background:rgba(255,77,77,.15);border:1px solid rgba(255,77,77,.35);color:var(--ink);border-radius:var(--r-md);padding:13px 15px;font-size:.85rem;line-height:1.6;margin-bottom:16px}
+  .banner{display:none;background:rgba(194,65,59,.14);border:1px solid rgba(194,65,59,.3);color:var(--ink);border-radius:var(--r-md);padding:13px 15px;font-size:.85rem;line-height:1.6;margin-bottom:16px}
   .view{display:none}
   .view.active{display:block}
-  footer{
-    text-align:center;padding:18px 12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
-    color:var(--ink-2);border-top:1px solid var(--rule);background:var(--page);
-  }
-  .toast{
-    position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:140;display:none;max-width:90%;
-    background:var(--surface-2);color:var(--ink);border:1px solid var(--brand);
-    padding:13px 22px;border-radius:10px;font-family:var(--mono);font-size:.82rem;font-weight:600;
-    box-shadow:0 16px 40px rgba(0,0,0,.6);
-  }
-  .modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,6,9,.78);backdrop-filter:blur(6px)}
+  footer{position:fixed;bottom:0;left:0;right:0;z-index:3;text-align:center;padding:14px 10px;font-size:.74rem;font-weight:600;letter-spacing:.06em;color:var(--ink-2);background:linear-gradient(to top, var(--page) 60%, transparent);pointer-events:none}
+  .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:140;display:none;max-width:90%;background:var(--ink);color:var(--page);padding:14px 22px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  .modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(13,14,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .modal.open{display:flex}
-  .modal-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--rule-hi);border-radius:var(--r-lg);padding:26px 22px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
-  .modal-card h2{font-family:var(--display);font-weight:700;font-size:1.35rem;margin-bottom:8px;color:var(--ink)}
-  .modal-card .sub{color:var(--ink-2);font-size:.88rem;line-height:1.6}
+  .modal-card{width:100%;max-width:390px;background:var(--surface-solid);border:1px solid var(--glass-border);border-radius:var(--r-lg);padding:28px 24px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  .modal-card h2{font-family:var(--display);font-weight:500;font-size:1.45rem;margin-bottom:8px;color:var(--ink);letter-spacing:-.01em}
+  .modal-card .sub{color:var(--ink-2);font-size:.9rem;line-height:1.6}
 
-  /* ---------- Studio Channel Equipment Selector Cards ---------- */
-  .needs{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin-top:4px;
-  }
-  .need{
-    position:relative;display:flex;flex-direction:column;justify-content:space-between;
-    width:100%;text-align:left;
-    background:var(--field);border:1px solid var(--rule-hi);border-radius:var(--r-md);
-    padding:15px 15px 15px 18px;cursor:pointer;font:inherit;color:var(--ink);
-    transition:all .15s;overflow:hidden;
-  }
-  .need::before{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-    background:var(--rule-hi);transition:background .15s,box-shadow .15s;
-  }
-  .need:hover{border-color:rgba(255,90,38,.5);background:var(--surface-2)}
-  .need.active{
-    border-color:var(--brand);background:linear-gradient(135deg, rgba(255,90,38,.14), var(--surface-2));
-    box-shadow:0 8px 24px -10px rgba(255,90,38,.45);
-  }
-  .need.active::before{background:var(--brand);box-shadow:0 0 12px var(--brand)}
-  .need .n-dot{
-    display:inline-flex;align-items:center;gap:6px;
-    font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--ink-2);margin-bottom:8px;
-  }
-  .need .n-dot::before{
-    content:"";width:7px;height:7px;border-radius:50%;background:var(--ink-2);
-  }
-  .need.active .n-dot{color:var(--brand)}
-  .need.active .n-dot::before{background:var(--brand);box-shadow:0 0 8px var(--brand)}
-  .need .n-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-  .need .n-name{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
-  .need .n-goal{font-family:var(--mono);font-size:.74rem;color:var(--accent);white-space:nowrap}
-  .need .n-desc{font-size:.82rem;color:var(--ink-2);margin-top:5px;line-height:1.45}
-  .bar{height:5px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:11px;overflow:hidden}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg, var(--ok), var(--accent), var(--brand));border-radius:4px}
-  .need-admin{background:var(--field);border:1px solid var(--rule-hi);border-radius:var(--r-md);padding:13px 15px;margin-bottom:9px}
-  .need-admin.off{opacity:.5}
-  .need-admin .na-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-family:var(--mono);font-size:.88rem}
+  /* ---------- Giving options ---------- */
+  .bar{height:6px;border-radius:6px;background:var(--rule);margin-top:10px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--accent);border-radius:6px}
+  .need-admin{background:var(--surface-2);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:13px 15px;margin-bottom:9px}
+  .need-admin.off{opacity:.55}
+  .need-admin .na-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
   .tagrow{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{
-    display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:8px;
-    background:var(--field);border:1px solid var(--rule-hi);
-    font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--ink);
-  }
+  .tag{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:var(--field);border:1px solid var(--glass-border);font-size:.85rem;font-weight:700;color:var(--ink)}
   .tag em{font-style:normal;font-weight:600;color:var(--accent)}
 </style>
 </head>
@@ -547,280 +344,219 @@
   </div>
 </div>
 
-<!-- ============ STUDIO TOP BAR ============ -->
-<nav class="topbar">
-  <div class="tb-brand">
-    <span class="tb-led"></span>
-    <span class="tb-title">CCI STOCKHOLM // SOUND &amp; WORSHIP</span>
-    <span class="tb-sub">· SWISH +46 73-943 53 91</span>
-  </div>
-  <div class="tb-actions">
-    <button type="button" class="tb-btn" id="btn-open-lookup">Check Ref</button>
-    <button type="button" class="tb-staff-trigger" id="btn-top-staff" title="Staff console">Staff</button>
-  </div>
-</nav>
+<header>
+  <svg class="wave" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q 25 20 50 60 T 100 60 T 150 60 T 200 60 T 250 60 T 300 60 T 350 60 T 400 60 T 450 60 T 500 60 T 550 60 T 600 60"/><path d="M0 60 Q 37 95 75 60 T 150 60 T 225 60 T 300 60 T 375 60 T 450 60 T 525 60 T 600 60"/></svg>
+  <div class="brandmark">CCI Stockholm · Worship</div>
+  <h1 class="display" id="dinner-word">Music Equipment</h1>
+  <div class="joy" id="joy-word">Give with Joy.</div>
+  <p class="hero-sub">Help equip our worship team with the instruments and sound gear we need to lead the church in praise.</p>
+  <div class="hero-verse">2 Corinthians 9:7</div>
+  <span id="formlabel" style="display:none"></span>
+</header>
 
-<!-- ============ SPLIT STUDIO SHELL ============ -->
-<div class="studio-shell">
+<div class="wrap lift">
 
-  <!-- LEFT: STAGE POSTER & EQUALIZER -->
-  <header class="stage-col">
-    <div class="ch-tag">CH 01 · LIVE EQUIPMENT DRIVE</div>
-    <h1 class="display" id="dinner-word">Music Equipment</h1>
-    <div class="joy" id="joy-word">Equip the sound of praise.</div>
-    <p class="hero-sub">Help equip our worship team with the microphones, instruments and audio gear needed to lead the church clearly every Sunday.</p>
+  <div class="banner" id="offline-banner">You're offline. Your record can't be saved until the connection is back.</div>
 
-    <div class="eq-rack" aria-hidden="true">
-      <div class="eq-head">
-        <span>SIGNAL LEVEL // WORSHIP STAGE</span>
-        <span class="peak">● ACTIVE</span>
+  <!-- ============ GUEST VIEWS ============ -->
+
+  <section class="view active" id="view-give">
+    <div id="gtab-gift" class="card">
+      <h2>If you are led to give</h2>
+      <p class="sub">Choose what you'd like to give towards, then your amount. We'll open Swish for you on the next screen.</p>
+
+      <label>What are you giving towards?</label>
+      <div class="needs" id="needs-list"><p class="hint">Loading equipment needs…</p></div>
+
+      <label for="g-name">Your name</label>
+      <input id="g-name" autocomplete="name" placeholder="e.g. Grace Nabirye">
+
+      <label for="g-contact">Phone or email <span class="opt">(optional — so we can thank you later)</span></label>
+      <input id="g-contact" autocomplete="tel" placeholder="07x xxx xx xx or you@example.com">
+
+      <label>Amount</label>
+      <div class="chips" id="chips">
+        <button class="chip" data-amt="100" type="button">100</button>
+        <button class="chip" data-amt="200" type="button">200</button>
+        <button class="chip" data-amt="500" type="button">500</button>
+        <button class="chip" data-amt="1000" type="button">1000</button>
       </div>
-      <div class="eq-bars">
-        <i style="height:35%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:50%"></i>
-        <i style="height:95%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:80%"></i>
-        <i style="height:100%"></i><i style="height:65%"></i><i style="height:45%"></i><i style="height:90%"></i>
-        <i style="height:75%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:95%"></i>
-        <i style="height:60%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:88%"></i>
-        <i style="height:52%"></i><i style="height:68%"></i><i style="height:42%"></i><i style="height:30%"></i>
+      <div class="amount-in">
+        <input id="g-amount" type="number" min="1" inputmode="numeric" placeholder="Or enter any amount">
+        <span class="kr">kr</span>
+      </div>
+
+      <p class="error" id="give-error"></p>
+      <button class="btn" id="btn-give">Continue to Swish</button>
+      <p class="hint center">The Swish number and your unique reference will be filled in for you on the next screen.</p>
+    </div>
+
+    <div class="center"><button class="linkbtn" id="btn-open-lookup">Already gave? Check your record</button></div>
+  </section>
+
+  <section class="view" id="view-pay">
+    <div class="card">
+      <h2>Send with Swish</h2>
+      <p class="sub">Scan the code below <b>inside your Swish app</b> — the number, amount and reference are already filled in.</p>
+      <div class="notice">The reference in the message field is how we match your gift to your name. Please keep it there.</div>
+      <div class="divider"></div>
+      <div class="pay-hero">
+        <div class="pay-qr" id="swish-qr"></div>
+        <div class="pay-amt" id="pay-amount"></div>
+        <div class="pay-num" id="pay-num">+46 73-943 53 91</div>
+        <div class="pay-lbl">CCI Stockholm</div>
+      </div>
+      <button class="btn ghost" id="btn-open-swish" style="margin-top:18px">Open Swish with details filled in</button>
+      <div class="divider"></div>
+      <p class="sub">Paying by hand? Send the amount to <b id="pay-num-2">+46 73-943 53 91</b> and write this reference in the message field:</p>
+      <div class="copybar"><span class="code" id="pay-ref"></span><button class="btn small ghost" id="btn-copy-ref">Copy</button></div>
+      <button class="btn" id="btn-sent">I have sent my gift</button>
+      <div class="center"><button class="linkbtn" id="btn-pay-back">Change amount or details</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-thanks">
+    <div class="card center">
+      <div class="thanks-mark"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
+      <h2 id="thanks-title" style="margin-bottom:6px">Thank you for your gift</h2>
+      <p class="sub" id="thanks-line" style="color:var(--ink-2)"></p>
+      <div class="thanks-ref">Your reference<b id="thanks-ref"></b></div>
+      <p class="thanks-verse">“Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.”</p>
+      <button class="btn" id="btn-give-again">Give again</button>
+      <div class="center"><button class="linkbtn" id="btn-check-later">Save my reference for later</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-lookup">
+    <div class="card">
+      <h2>Check your record</h2>
+      <p class="sub">Enter the reference we gave you — it starts with <b>GIFT-</b>.</p>
+      <label for="lu-ref">Reference</label>
+      <input id="lu-ref" placeholder="GIFT-XXXXXX" style="text-transform:uppercase">
+      <p class="error" id="lu-error"></p>
+      <button class="btn" id="btn-lookup">Look up</button>
+      <div id="lu-result" style="margin-top:14px"></div>
+      <div class="center"><button class="linkbtn" id="btn-lookup-back">Back to give</button></div>
+    </div>
+  </section>
+
+  <!-- ============ STAFF VIEWS ============ -->
+
+  <section class="view" id="view-admin-login">
+    <div class="card">
+      <h2>Team access</h2>
+      <p class="sub">Enter the staff PIN to open the giving console.</p>
+      <label for="admin-pin">Staff PIN</label>
+      <input id="admin-pin" type="password" autocomplete="off" placeholder="Staff PIN or passphrase">
+      <p class="error" id="pin-error">Wrong PIN.</p>
+      <button class="btn" id="btn-admin-login">Unlock</button>
+      <div class="center"><button class="linkbtn" id="btn-login-cancel">Back to giving page</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-admin">
+    <div class="staffbar">
+      <span>This list refreshes on its own</span>
+      <span><button class="linkbtn" id="btn-exit-staff" style="margin:0;color:var(--gold)">Exit</button></span>
+    </div>
+    <div class="admin-tabs">
+      <button data-atab="live" class="active">Live<span class="tabcount" id="live-count" style="display:none">0</span></button>
+      <button data-atab="stats">Stats</button>
+      <button data-atab="setup">Setup</button>
+    </div>
+
+    <div id="atab-live">
+      <div class="queuehead">
+        Open your <b>Swish app</b> beside this list. Every gift's message field carries a <b>GIFT-</b> reference — match it against your Swish history, then tap <b>Received</b> here. If the amount in Swish is different, you can correct it when confirming.
+      </div>
+      <div class="filterbar" id="filter-bar">
+        <button data-f="unreceived" class="active">Awaiting <span id="f-count-un"></span></button>
+        <button data-f="claimed">Guest confirmed <span id="f-count-cl"></span></button>
+        <button data-f="received">Received <span id="f-count-rec"></span></button>
+        <button data-f="all">All</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="live-search" placeholder="Search name, reference or equipment…">
+        <button class="btn small ghost" id="btn-refresh" style="flex:0 0 auto">Refresh</button>
+      </div>
+      <div id="live-list"><p class="hint center">Loading…</p></div>
+    </div>
+
+    <div id="atab-stats" style="display:none">
+      <div class="headline-row">
+        <div class="headline big">
+          <div class="l">Received</div>
+          <div class="n" id="st-received">0 kr</div>
+          <div class="sub" id="st-received-sub">from 0 contributions · matched in Swish</div>
+        </div>
+      </div>
+      <div class="stats-mini">
+        <div class="stat"><div class="n" id="st-count">0</div><div class="l">Givers</div></div>
+        <div class="stat"><div class="n" id="st-avg">0 kr</div><div class="l">Avg gift</div></div>
+        <div class="stat"><div class="n" id="st-largest">0 kr</div><div class="l">Largest</div></div>
+      </div>
+      <div class="card" style="padding:15px 16px;margin-bottom:12px">
+        <h2 style="margin-bottom:4px">Awaiting match</h2>
+        <p class="sub"><span id="st-await">0 kr</span> across <span id="st-await-sub">0 to reconcile</span>.</p>
+      </div>
+      <div class="card" style="padding:15px 16px">
+        <h2 style="margin-bottom:4px">By equipment</h2>
+        <p class="sub">Received so far against each goal. Pending gifts shown in brackets.</p>
+        <div id="need-totals" style="margin-top:12px"></div>
       </div>
     </div>
 
-    <div class="verse-card">
-      <p>“Each of you should give what you have decided in your heart to give… for God loves a cheerful giver.”</p>
-      <span class="hero-verse">2 COR 9:7</span>
+    <div id="atab-setup" style="display:none">
+      <div class="card">
+        <h2>Add by hand</h2>
+        <p class="sub">For someone giving in cash or in person. Marks it as received immediately.</p>
+
+        <label>Giving towards</label>
+        <div id="a-need-host"></div>
+
+        <label for="a-name">Name</label>
+        <input id="a-name" placeholder="Name">
+
+        <label for="a-amount">Amount (kr)</label>
+        <input id="a-amount" type="number" min="1" inputmode="numeric" placeholder="e.g. 500">
+
+        <label for="a-contact">Phone or email <span class="opt">(optional)</span></label>
+        <input id="a-contact" placeholder="For a thank-you">
+        <p class="error" id="a-error"></p>
+        <button class="btn" id="btn-add-gift">Record gift</button>
+      </div>
+
+      <div class="card">
+        <h2>Where to give</h2>
+        <p class="sub">Enter the list of items people can give towards (one per line, or separated by commas). Givers on the front page will choose from these in a dropdown menu.</p>
+        <label for="needs-text">Giving options <span class="opt">(one per line)</span></label>
+        <textarea id="needs-text" rows="5" placeholder="Microphones&#10;Speakers&#10;Keyboard"></textarea>
+        <button class="btn" id="btn-save-needs">Save dropdown list</button>
+        <div id="needs-admin" style="margin-top:18px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Export records</h2>
+        <p class="sub">A CSV with every row on the sheet. Handy for post-month reconciliation.</p>
+        <button class="btn ghost" id="btn-export">Download CSV</button>
+      </div>
+
+      <div class="card">
+        <h2>Change staff PIN</h2>
+        <p class="sub">Stored as a one-way hash — it can't be read back out of the app.</p>
+        <label for="set-pin">New PIN or passphrase <span class="opt">(at least 6 characters)</span></label>
+        <input id="set-pin" type="password" autocomplete="off" placeholder="New PIN or passphrase">
+        <label for="set-pin2">Repeat it</label>
+        <input id="set-pin2" type="password" autocomplete="off" placeholder="Repeat it">
+        <button class="btn ghost" id="btn-save-pin">Update PIN</button>
+      </div>
     </div>
-    <span id="formlabel" style="display:none"></span>
-  </header>
 
-  <!-- RIGHT: INTERACTIVE CONSOLE -->
-  <main class="console-col">
-
-    <div class="banner" id="offline-banner">You're offline. Your record can't be saved until the connection is back.</div>
-
-    <!-- ============ GUEST VIEWS ============ -->
-
-    <section class="view active" id="view-give">
-      <div id="gtab-gift" class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-step">SIGNAL ROUTING // NEW CONTRIBUTION</div>
-            <h2>Select Gear &amp; Amount</h2>
-          </div>
-        </div>
-        <p class="sub">Pick the equipment channel you want to fund and enter your amount. We'll generate your Swish pass on the next screen.</p>
-
-        <label>01 / Equipment Channel</label>
-        <div class="needs" id="needs-list"><p class="hint">Loading equipment options…</p></div>
-
-        <label for="g-amount">02 / Contribution Amount (SEK)</label>
-        <div class="chips" id="chips">
-          <button class="chip" data-amt="100" type="button">100 kr</button>
-          <button class="chip" data-amt="200" type="button">200 kr</button>
-          <button class="chip" data-amt="500" type="button">500 kr</button>
-          <button class="chip" data-amt="1000" type="button">1000 kr</button>
-        </div>
-        <div class="amount-in">
-          <input id="g-amount" type="number" min="1" inputmode="numeric" placeholder="Or type custom amount">
-          <span class="kr">SEK</span>
-        </div>
-
-        <label for="g-name">03 / Your Name</label>
-        <input id="g-name" autocomplete="name" placeholder="e.g. Grace Nabirye">
-
-        <label for="g-contact">04 / Phone or Email <span class="opt">(optional)</span></label>
-        <input id="g-contact" autocomplete="tel" placeholder="07x xxx xx xx or you@example.com">
-
-        <p class="error" id="give-error"></p>
-        <button class="btn" id="btn-give">Continue to Swish →</button>
-        <p class="hint center">Swish number +46 73-943 53 91 &amp; your reference code are pre-loaded next.</p>
-      </div>
-    </section>
-
-    <section class="view" id="view-pay">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-step">STAGE PASS // SWISH TRANSFER</div>
-            <h2>Scan or Open Swish</h2>
-          </div>
-        </div>
-        <p class="sub">Scan inside your <b>Swish app</b> or tap the button below — the payee, amount and reference code are ready.</p>
-        <div class="notice">Keep the <b>GIFT-</b> reference in the Swish message field so we can match your contribution.</div>
-        <div class="divider"></div>
-        <div class="pay-hero">
-          <div class="pay-qr" id="swish-qr"></div>
-          <div class="pay-amt" id="pay-amount"></div>
-          <div class="pay-num" id="pay-num">+46 73-943 53 91</div>
-          <div class="pay-lbl">CCI Stockholm · Music Equipment</div>
-        </div>
-        <button class="btn ghost" id="btn-open-swish" style="margin-top:18px">Open Swish App Automatically</button>
-        <div class="divider"></div>
-        <p class="sub">Entering manually in Swish? Send to <b id="pay-num-2">+46 73-943 53 91</b> with this message:</p>
-        <div class="copybar"><span class="code" id="pay-ref"></span><button class="btn small ghost" id="btn-copy-ref">Copy Ref</button></div>
-        <button class="btn" id="btn-sent">I Have Sent My Gift ✓</button>
-        <div class="center"><button class="linkbtn" id="btn-pay-back">← Change equipment or amount</button></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-thanks">
-      <div class="card center">
-        <div class="thanks-mark"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
-        <h2 id="thanks-title" style="margin-bottom:6px">Contribution Logged</h2>
-        <p class="sub" id="thanks-line" style="color:var(--ink-2)"></p>
-        <div class="thanks-ref">Reference Code<b id="thanks-ref"></b></div>
-        <p class="thanks-verse">Thank you for helping build the sound of worship at CCI Stockholm.</p>
-        <button class="btn" id="btn-give-again">Make Another Contribution</button>
-        <div class="center"><button class="linkbtn" id="btn-check-later">Copy / share my reference</button></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-lookup">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-step">VERIFICATION // LOOKUP</div>
-            <h2>Check Your Record</h2>
-          </div>
-        </div>
-        <p class="sub">Enter your <b>GIFT-</b> reference code to see its live status.</p>
-        <label for="lu-ref">Reference Code</label>
-        <input id="lu-ref" placeholder="GIFT-XXXXXX" style="text-transform:uppercase;font-family:var(--mono)">
-        <p class="error" id="lu-error"></p>
-        <button class="btn" id="btn-lookup">Check Status</button>
-        <div id="lu-result" style="margin-top:14px"></div>
-        <div class="center"><button class="linkbtn" id="btn-lookup-back">← Back to giving console</button></div>
-      </div>
-    </section>
-
-    <!-- ============ STAFF VIEWS ============ -->
-
-    <section class="view" id="view-admin-login">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-step">RESTRICTED // SOUND DESK</div>
-            <h2>Staff Console Login</h2>
-          </div>
-        </div>
-        <p class="sub">Enter the staff PIN to manage equipment options and reconcile Swish gifts.</p>
-        <label for="admin-pin">Staff PIN</label>
-        <input id="admin-pin" type="password" autocomplete="off" placeholder="Enter PIN">
-        <p class="error" id="pin-error">Wrong PIN.</p>
-        <button class="btn" id="btn-admin-login">Unlock Console</button>
-        <div class="center"><button class="linkbtn" id="btn-login-cancel">← Back to giving page</button></div>
-      </div>
-    </section>
-
-    <section class="view" id="view-admin">
-      <div class="staffbar">
-        <span>● AUTO-SYNC ACTIVE</span>
-        <span><button class="linkbtn" id="btn-exit-staff" style="margin:0;color:var(--gold)">Exit Staff Mode</button></span>
-      </div>
-      <div class="admin-tabs">
-        <button data-atab="live" class="active">Live Queue<span class="tabcount" id="live-count" style="display:none">0</span></button>
-        <button data-atab="stats">Meters</button>
-        <button data-atab="setup">Gear &amp; Setup</button>
-      </div>
-
-      <div id="atab-live">
-        <div class="queuehead">
-          Match each <b>GIFT-</b> reference against your <b>Swish app (+46 73-943 53 91)</b>, then tap <b>Mark received</b>.
-        </div>
-        <div class="filterbar" id="filter-bar">
-          <button data-f="unreceived" class="active">Awaiting <span id="f-count-un"></span></button>
-          <button data-f="claimed">Guest confirmed <span id="f-count-cl"></span></button>
-          <button data-f="received">Received <span id="f-count-rec"></span></button>
-          <button data-f="all">All</button>
-        </div>
-        <div class="row" style="margin-bottom:12px">
-          <input id="live-search" placeholder="Filter by name, GIFT- ref or equipment…">
-          <button class="btn small ghost" id="btn-refresh" style="flex:0 0 auto">Sync</button>
-        </div>
-        <div id="live-list"><p class="hint center">Loading…</p></div>
-      </div>
-
-      <div id="atab-stats" style="display:none">
-        <div class="headline-row">
-          <div class="headline big">
-            <div class="l">Total Reconciled</div>
-            <div class="n" id="st-received">0 kr</div>
-            <div class="sub" id="st-received-sub">from 0 contributions · matched in Swish</div>
-          </div>
-        </div>
-        <div class="stats-mini">
-          <div class="stat"><div class="n" id="st-count">0</div><div class="l">Givers</div></div>
-          <div class="stat"><div class="n" id="st-avg">0 kr</div><div class="l">Avg gift</div></div>
-          <div class="stat"><div class="n" id="st-largest">0 kr</div><div class="l">Largest</div></div>
-        </div>
-        <div class="card" style="padding:18px 20px;margin-bottom:14px">
-          <h2 style="margin-bottom:4px;font-size:1.15rem">Awaiting Swish Match</h2>
-          <p class="sub"><span id="st-await">0 kr</span> across <span id="st-await-sub">0 to reconcile</span>.</p>
-        </div>
-        <div class="card" style="padding:18px 20px">
-          <h2 style="margin-bottom:4px;font-size:1.15rem">Breakdown by Equipment</h2>
-          <p class="sub">Confirmed totals per equipment option (pending in brackets).</p>
-          <div id="need-totals" style="margin-top:14px"></div>
-        </div>
-      </div>
-
-      <div id="atab-setup" style="display:none">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-step">EQUIPMENT CHANNELS // LIVE OPTIONS</div>
-              <h2>Where to Give</h2>
-            </div>
-          </div>
-          <p class="sub">Type each equipment option on its own line. Givers on the front page will <b>only</b> see the options listed in this box. Add or adjust lines anytime as needs change.</p>
-          <label for="needs-text">Active Equipment Options <span class="opt">(one per line)</span></label>
-          <textarea id="needs-text" rows="5" placeholder="Microphones&#10;In-Ear Monitors&#10;Stage Cables&#10;Keyboard Stand"></textarea>
-          <button class="btn" id="btn-save-needs">Save Equipment Options</button>
-          <div id="needs-admin" style="margin-top:18px"></div>
-        </div>
-
-        <div class="card">
-          <h2>Log In-Person / Cash Gift</h2>
-          <p class="sub">Record a contribution directly as received.</p>
-
-          <label>Equipment Channel</label>
-          <div id="a-need-host"></div>
-
-          <label for="a-name">Giver Name</label>
-          <input id="a-name" placeholder="Name">
-
-          <label for="a-amount">Amount (kr)</label>
-          <input id="a-amount" type="number" min="1" inputmode="numeric" placeholder="e.g. 500">
-
-          <label for="a-contact">Phone or email <span class="opt">(optional)</span></label>
-          <input id="a-contact" placeholder="For a thank-you">
-          <p class="error" id="a-error"></p>
-          <button class="btn ghost" id="btn-add-gift">Record Received Gift</button>
-        </div>
-
-        <div class="card">
-          <h2>Export Sheet CSV</h2>
-          <p class="sub">Download all rows as a CSV file for accounting.</p>
-          <button class="btn ghost" id="btn-export">Download CSV</button>
-        </div>
-
-        <div class="card">
-          <h2>Change Staff PIN</h2>
-          <p class="sub">Stored as a one-way SHA-256 hash.</p>
-          <label for="set-pin">New PIN <span class="opt">(6+ characters)</span></label>
-          <input id="set-pin" type="password" autocomplete="off" placeholder="New PIN or passphrase">
-          <label for="set-pin2">Confirm New PIN</label>
-          <input id="set-pin2" type="password" autocomplete="off" placeholder="Repeat it">
-          <button class="btn ghost" id="btn-save-pin">Update PIN</button>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
+  </section>
 
 </div>
 
-<footer id="footer">CCI STOCKHOLM · SOUND &amp; WORSHIP · CCISTOCKHOLM.SE · 0853480700</footer>
+<footer id="footer">ccistockholm.se &nbsp;&nbsp; 0853480700</footer>
 
 <script>
 /* ============================================================
@@ -893,13 +629,14 @@ function toast(m){
   const t = $('toast'); t.textContent = m; t.style.display = 'block';
   clearTimeout(t._h); t._h = setTimeout(()=>t.style.display='none', 3000);
 }
-
+/* Replaces window.confirm, which renders an unstyled OS dialog. */
 let askResolve = null;
 function ask(title, body, confirmLabel){
-  $('ask-title').textContent = title || 'Are you sure?';
-  $('ask-body').textContent  = body  || '';
+  $('ask-title').textContent = title;
+  $('ask-body').textContent = body || '';
   $('btn-ask-yes').textContent = confirmLabel || 'Confirm';
   $('ask-modal').classList.add('open');
+  setTimeout(() => $('btn-ask-yes').focus(), 60);
   return new Promise(res => { askResolve = res; });
 }
 function closeAsk(answer){
@@ -952,7 +689,7 @@ function show(v){
   window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' });
 }
 
-/* Open staff login via topbar button or triple-tapping the title */
+/* Triple-tap the DINNER word ('Give') to open staff login. Same pattern as V3. */
 let taps = 0, tapTimer = null;
 function countTap(){
   taps++;
@@ -960,21 +697,11 @@ function countTap(){
   tapTimer = setTimeout(()=>{ taps = 0; }, 600);
   if (taps >= 3) {
     taps = 0;
-    openStaffTrigger();
-  }
-}
-function openStaffTrigger(){
-  if (pinHash) {
-    setChrome(true);
-    show('admin');
-    loadGifts();
-  } else {
     show('admin-login');
     setTimeout(()=>$('admin-pin').focus(), 100);
   }
 }
 $('dinner-word').addEventListener('click', countTap);
-$('btn-top-staff').addEventListener('click', openStaffTrigger);
 
 /* ---------- state ---------- */
 
@@ -1024,29 +751,34 @@ function needProgress(n){
   return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
 }
 
-/* Guest picker: strictly shows only the active options configured by the admin. */
+/* Guest picker: renders a dropdown with only the active options configured by staff. */
 function renderNeedPicker(){
   const host = $('needs-list'); if (!host) return;
   const active = needs.filter(n => n.active);
   if (selectedNeed && !active.some(n => n.id === selectedNeed)) selectedNeed = '';
   if (!selectedNeed && active.length) selectedNeed = active[0].id;
-  if (!active.length) { host.innerHTML = '<p class="hint">Equipment options are being configured — please check back shortly.</p>'; return; }
-  const cards = active.map((n, idx) => {
-    const chNum = String(idx + 1).padStart(2, '0');
-    const isSel = selectedNeed === n.id;
-    return '<button type="button" class="need' + (isSel ? ' active' : '') + '" data-need="' + esc(n.id) + '">' +
-      '<span class="n-dot">CH ' + chNum + ' · ' + (isSel ? 'SELECTED' : 'READY') + '</span>' +
-      '<div class="n-top"><span class="n-name">' + esc(n.name) + '</span>' +
-        (Number(n.goal) ? '<span class="n-goal">' + fmtKr(n.raised) + ' / ' + fmtKr(n.goal) + '</span>' : '') +
-      '</div>' +
-      (n.description ? '<div class="n-desc">' + esc(n.description) + '</div>' : '') +
-      needProgress(n) +
-    '</button>';
-  });
-  host.innerHTML = cards.join('');
-  host.querySelectorAll('.need').forEach(b => {
-    b.onclick = () => { selectedNeed = b.dataset.need; renderNeedPicker(); };
-  });
+  if (!active.length) {
+    host.innerHTML = '<p class="hint">Giving options are being set up — please check back soon.</p>';
+    return;
+  }
+  const opts = active.map(n => ({
+    value: n.id,
+    label: n.name + (Number(n.goal) ? ' (' + fmtKr(n.raised) + ' of ' + fmtKr(n.goal) + ')' : '')
+  }));
+  host.innerHTML = '';
+  host.appendChild(buildSelect(opts, selectedNeed, v => {
+    selectedNeed = v;
+    renderNeedPicker();
+  }, 'What are you giving towards?'));
+  const chosen = active.find(n => n.id === selectedNeed);
+  if (chosen && (chosen.description || Number(chosen.goal))) {
+    const meta = document.createElement('div');
+    meta.style.marginTop = '8px';
+    meta.innerHTML =
+      (chosen.description ? '<div class="hint" style="margin-top:4px">' + esc(chosen.description) + '</div>' : '') +
+      needProgress(chosen);
+    host.appendChild(meta);
+  }
 }
 
 function needName(id){
@@ -1057,7 +789,8 @@ function itemLabel(g){ return g.item || 'Music Equipment'; }
 
 function setChrome(isStaff){
   document.body.classList.toggle('staff', !!isStaff);
-  $('dinner-word').textContent = isStaff ? 'Sound Desk · Staff Console' : 'Music Equipment';
+  $('dinner-word').textContent = isStaff ? 'Staff console' : 'Music Equipment';
+  /* .verse-line is hidden via CSS (body.staff .verse-line). */
   if (isStaff) startAutoRefresh(); else stopAutoRefresh();
 }
 
@@ -1076,9 +809,12 @@ $('g-amount').addEventListener('input', () => {
   });
 });
 
-/* ---------- custom dropdown ---------- */
+/* ---------- custom dropdown ----------
+   Browser-native <select> popups are rendered by the OS and can't be themed,
+   so sizes and quantities use this instead. It's a button plus a styled menu,
+   closed on outside click or Escape, with arrow-key navigation. */
 
-let openSelect = null;
+let openSelect = null;   // only one menu open at a time
 
 function closeOpenSelect(){
   if (openSelect) { openSelect.classList.remove('open'); openSelect = null; }
@@ -1094,6 +830,11 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/**
+ * buildSelect(options, value, onPick, ariaLabel)
+ *   options: [{value, label, disabled}]
+ * Returns the wrapper element.
+ */
 function buildSelect(options, value, onPick, ariaLabel){
   const wrap = document.createElement('div');
   wrap.className = 'sel';
@@ -1138,6 +879,7 @@ function buildSelect(options, value, onPick, ariaLabel){
       wrap.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       openSelect = wrap;
+      /* Bring the selected row into view in a long list. */
       const sel = menu.querySelector('[aria-selected="true"]');
       if (sel) sel.scrollIntoView({ block:'nearest' });
     } else {
@@ -1145,6 +887,7 @@ function buildSelect(options, value, onPick, ariaLabel){
     }
   };
 
+  /* Arrow keys move through the enabled options. */
   wrap.addEventListener('keydown', e => {
     if (!wrap.classList.contains('open')) {
       if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
@@ -1169,9 +912,9 @@ $('btn-give').onclick = async () => {
   const amount = parseInt($('g-amount').value, 10);
   const err = $('give-error');
 
-  if (!selectedNeed)   { err.textContent = 'Please choose an equipment channel.'; err.style.display='block'; return; }
-  if (!(amount > 0))   { err.textContent = 'Please pick or enter an amount.'; err.style.display='block'; return; }
   if (name.length < 2) { err.textContent = 'Please enter your name.'; err.style.display='block'; return; }
+  if (!selectedNeed)   { err.textContent = 'Please choose what you\u2019re giving towards.'; err.style.display='block'; return; }
+  if (!(amount > 0))   { err.textContent = 'Please pick or enter an amount.'; err.style.display='block'; return; }
   err.style.display = 'none';
 
   const b = $('btn-give'); b.disabled = true; b.classList.add('loading');
@@ -1201,11 +944,13 @@ function buildPay(gift){
   new QRCode(h, {
     text: 'C' + SWISH_NUMBER + ';' + gift.amount + ';' + gift.id + ';0',
     width: 190, height: 190,
-    colorDark: '#090A0E', colorLight: '#ffffff',
+    colorDark: '#1f2d24', colorLight: '#ffffff',
     correctLevel: QRCode.CorrectLevel.M
   });
 }
 
+/* Same-phone Swish handoff: try the prefilled app-switch link, then a plain
+   open. Personal Swish numbers may ignore prefill — this is best-effort. */
 function openSwish(gift){
   const payload = {
     version: 1,
@@ -1225,7 +970,7 @@ function openSwish(gift){
     window.location.href = 'swish://';
     setTimeout(() => {
       document.removeEventListener('visibilitychange', onHide);
-      if (!document.hidden) toast('If Swish didn\u2019t open filled in, scan the QR code or copy the reference');
+      if (!document.hidden) toast('If Swish didn\u2019t open filled in, scan the code above or copy the reference');
     }, 700);
   }, 600);
 }
@@ -1242,6 +987,7 @@ $('btn-sent').onclick = async () => {
   const b = $('btn-sent'); b.disabled = true; b.classList.add('loading');
   try {
     await api('claimSent', { id: currentGift.id });
+    /* remember locally so 'check my record' works even if network drops */
     const saved = LS.get('myGifts', []);
     saved.unshift({ id: currentGift.id, kind: currentGift.kind, name: currentGift.name, amount: currentGift.amount, at: Date.now() });
     LS.set('myGifts', saved.slice(0, 5));
@@ -1262,6 +1008,7 @@ $('btn-pay-back').onclick = () => { show('give'); };
 /* ---------- thanks ---------- */
 
 $('btn-give-again').onclick = () => {
+  /* Clear BOTH forms so the next giver at the same phone starts fresh. */
   ['g-name','g-contact','g-amount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
   document.querySelectorAll('#chips .chip').forEach(b => b.classList.remove('active'));
   fetchPublicConfig();
@@ -1271,7 +1018,8 @@ $('btn-give-again').onclick = () => {
 
 $('btn-check-later').onclick = () => {
   if (!currentGift) { toast('No record to save'); return; }
-  const text = 'CCI Music Equipment gift reference: ' + currentGift.id + ' (' + fmtKr(currentGift.amount) + ')';
+  const label = 'gift';
+  const text = 'CCI Music Equipment ' + label + ' reference: ' + currentGift.id + ' (' + fmtKr(currentGift.amount) + ')';
   try {
     if (navigator.share) navigator.share({ text: text }).catch(()=>{});
     else { navigator.clipboard.writeText(currentGift.id); toast('Reference copied'); }
@@ -1281,9 +1029,6 @@ $('btn-check-later').onclick = () => {
 /* ---------- lookup ---------- */
 
 $('btn-open-lookup').onclick = () => {
-  if (document.body.classList.contains('staff')) {
-    setChrome(false);
-  }
   const my = LS.get('myGifts', []);
   if (my[0]) $('lu-ref').value = my[0].id;
   show('lookup');
@@ -1384,12 +1129,14 @@ async function loadGifts(){
   if (!pinHash) return;
   try {
     const res = await api('staffList', { pin: pinHash });
+    /* Backend returns {gifts, needs}. */
     allGifts = (res && res.gifts) || [];
     if (res && Array.isArray(res.needs) && res.needs.length) {
       needs = res.needs;
     }
     renderNeedsAdmin();
     renderAddNeedPicker();
+    renderNeedPicker();
     renderLive();
     if ($('atab-stats').style.display !== 'none') renderStats();
     updateLiveCount();
@@ -1420,6 +1167,7 @@ function updateLiveCount(){
   const el = $('live-count');
   if (pending > 0) { el.style.display = 'inline-block'; el.textContent = pending; }
   else el.style.display = 'none';
+  /* Filter chip counts */
   $('f-count-un').textContent  = '(' + allGifts.filter(g => g.status !== 'received').length + ')';
   $('f-count-cl').textContent  = '(' + allGifts.filter(g => g.status === 'claimed').length + ')';
   $('f-count-rec').textContent = '(' + allGifts.filter(g => g.status === 'received').length + ')';
@@ -1449,6 +1197,7 @@ function renderLive(){
     .filter(giftMatchesSearch)
     .slice()
     .sort((a,b) => {
+      /* Newest first, but push received to the bottom when in unreceived/all view */
       const ra = a.status === 'received' ? 1 : 0;
       const rb = b.status === 'received' ? 1 : 0;
       if (liveFilter !== 'received' && ra !== rb) return ra - rb;
@@ -1461,6 +1210,7 @@ function renderLive(){
     return;
   }
   host.innerHTML = list.map(giftRowHTML).join('');
+  /* Wire up action buttons */
   host.querySelectorAll('[data-act]').forEach(btn => {
     btn.onclick = () => giftAction(btn.dataset.id, btn.dataset.act);
   });
@@ -1472,7 +1222,7 @@ function giftRowHTML(g){
   const displayAmt = g.status === 'received' ? g.received : g.amount;
   const amtNote = (g.status === 'received' && g.received !== g.amount) ? ' <span class="g-meta" style="margin:0">(pledged ' + fmtKr(g.amount) + ')</span>' : '';
   const kindFlag = '<span class="kindflag item">' + esc(itemLabel(g)) + '</span>';
-  const contactBit = g.contact ? ' · ' + esc(g.contact) : '';
+  const contactBit = g.contact ? ', ' + esc(g.contact) : '';
   const timeBit = g.status === 'received' ? 'Received ' + timeAgo(g.receivedAt)
                 : g.status === 'claimed'  ? 'Sent ' + timeAgo(g.claimedAt)
                 : 'Started ' + timeAgo(g.createdAt);
@@ -1522,6 +1272,7 @@ async function giftAction(id, act){
   }
 
   if (act === 'receive') {
+    /* Open the confirm modal so staff can adjust the amount if needed. */
     const g = allGifts.find(x => x.id === id);
     if (!g) return;
     currentReceiveId = id;
@@ -1532,6 +1283,7 @@ async function giftAction(id, act){
     return;
   }
 
+  /* unreceive / notfound — no confirm modal */
   try {
     const updated = await api('staffAction', { pin: pinHash, id: id, act: act });
     const idx = allGifts.findIndex(g => g.id === id);
@@ -1570,7 +1322,9 @@ function renderStats(){
   const totalRecv    = received.reduce((s,g) => s + (Number(g.received) || 0), 0);
   const awaiting     = claimed.concat(pending).reduce((s,g) => s + (Number(g.amount) || 0), 0);
   const avg          = received.length ? Math.round(totalRecv / received.length) : 0;
-  const giftLargest  = received.reduce((m,g) => Math.max(m, Number(g.received) || 0), 0);
+
+  const giftAvg    = avg;
+  const giftLargest= received.reduce((m,g) => Math.max(m, Number(g.received) || 0), 0);
 
   $('st-received').textContent = fmtKr(totalRecv);
   $('st-received-sub').textContent = 'Matched in Swish from ' + received.length + ' contribution' + (received.length === 1 ? '' : 's');
@@ -1579,9 +1333,11 @@ function renderStats(){
   $('st-await-sub').textContent = (claimed.length + pending.length) + ' record' + ((claimed.length + pending.length) === 1 ? '' : 's');
 
   $('st-count').textContent    = received.length;
-  $('st-avg').textContent      = fmtKr(avg);
+  $('st-avg').textContent      = fmtKr(giftAvg);
   $('st-largest').textContent  = fmtKr(giftLargest);
 
+  /* Per-equipment totals: every configured need plus anything given to an
+     item that has since been removed. */
   const rows = {};
   needs.forEach(n => { rows[n.name] = { name:n.name, goal:Number(n.goal)||0, recv:0, pend:0, off:!n.active }; });
   allGifts.forEach(g => {
@@ -1600,13 +1356,14 @@ function renderStats(){
 
 /* ---------- setup: walk-up add ---------- */
 
+/* Add-by-hand: pick which need the cash gift is for. */
 function renderAddNeedPicker(){
   const host = $('a-need-host'); if (!host) return;
   const opts = needs.filter(n => n.active).map(n => ({ value:n.id, label:n.name }));
-  if (!opts.length) { host.innerHTML = '<p class="hint">Add equipment options above first.</p>'; addNeed = ''; return; }
+  if (!opts.length) { host.innerHTML = '<p class="hint">Add giving options below first.</p>'; addNeed = ''; return; }
   if (!opts.some(o => o.value === addNeed)) addNeed = opts[0].value;
   host.innerHTML = '';
-  host.appendChild(buildSelect(opts, addNeed, v => { addNeed = v; renderAddNeedPicker(); }, 'Equipment Channel'));
+  host.appendChild(buildSelect(opts, addNeed, v => { addNeed = v; renderAddNeedPicker(); }, 'Giving towards'));
 }
 
 $('btn-add-gift').onclick = async () => {
@@ -1614,6 +1371,7 @@ $('btn-add-gift').onclick = async () => {
   const contact = $('a-contact').value.trim();
   const err = $('a-error');
   if (name.length < 2) { err.textContent = 'Enter a name.'; err.style.display='block'; return; }
+
   const amount = parseInt($('a-amount').value, 10);
   if (!(amount > 0)) { err.textContent = 'Enter an amount.'; err.style.display='block'; return; }
   if (!addNeed) { err.textContent = 'Add a giving option first.'; err.style.display='block'; return; }
@@ -1625,6 +1383,7 @@ $('btn-add-gift').onclick = async () => {
   try {
     const g = await api('pledge', payload);
     allGifts.unshift(g);
+    /* Reset fields */
     ['a-name','a-contact','a-amount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
     renderLive(); updateLiveCount();
     if ($('atab-stats').style.display !== 'none') renderStats();
@@ -1635,7 +1394,7 @@ $('btn-add-gift').onclick = async () => {
   } finally { b.disabled = false; b.classList.remove('loading'); }
 };
 
-/* ---------- setup: equipment needs text box ---------- */
+/* ---------- setup: equipment needs ---------- */
 
 function renderNeedsAdmin(){
   const ta = $('needs-text');
@@ -1643,17 +1402,17 @@ function renderNeedsAdmin(){
   if (ta && document.activeElement !== ta) ta.value = active.map(n => n.name).join('\n');
   const host = $('needs-admin'); if (!host) return;
   host.innerHTML = active.length
-    ? '<p class="hint" style="margin:0 0 8px">Live channels visible to givers:</p><div class="tagrow">' +
+    ? '<p class="hint" style="margin:0 0 8px">Dropdown options shown to givers:</p><div class="tagrow">' +
         active.map(n => '<span class="tag">' + esc(n.name) + ' <em>' + fmtKr(n.raised) + '</em></span>').join('') + '</div>'
-    : '<p class="hint">No active options — add at least one line above.</p>';
+    : '<p class="hint">No giving options yet — guests can\u2019t give until you add at least one.</p>';
 }
 
 $('btn-save-needs').onclick = async () => {
   const seen = {};
-  const names = $('needs-text').value.split('\n').map(x => x.trim()).filter(x => {
+  const names = $('needs-text').value.split(/[\n,]+/).map(x => x.trim()).filter(x => {
     const k = x.toLowerCase(); if (!x || seen[k]) return false; seen[k] = 1; return true;
   });
-  if (!names.length) { toast('Type at least one equipment option'); return; }
+  if (!names.length) { toast('Type at least one giving option'); return; }
   const b = $('btn-save-needs'); b.disabled = true; b.classList.add('loading');
   try {
     const res = await api('staffSetNeeds', { pin: pinHash, names: names });
@@ -1661,7 +1420,7 @@ $('btn-save-needs').onclick = async () => {
     $('needs-text').blur();
     renderNeedsAdmin(); renderAddNeedPicker(); renderNeedPicker();
     if ($('atab-stats').style.display !== 'none') renderStats();
-    toast('Saved — ' + names.length + ' option' + (names.length === 1 ? '' : 's') + ' live');
+    toast('Saved — ' + names.length + ' option' + (names.length === 1 ? '' : 's') + ' in dropdown');
   } catch (e) { toast('Could not save: ' + (e.message || 'try again')); }
   finally { b.disabled = false; b.classList.remove('loading'); }
 };
@@ -1707,6 +1466,10 @@ $('btn-ask-yes').onclick = () => closeAsk(true);
 $('btn-ask-no').onclick  = () => closeAsk(false);
 $('ask-modal').addEventListener('click', e => { if (e.target.id === 'ask-modal') closeAsk(false); });
 
+/* Number fields otherwise change value when the wheel passes over a focused
+   field, or when a trackpad scroll lands on them — easy way to send the wrong
+   amount without noticing. The spinner arrows are removed in CSS; this stops
+   the wheel too. */
 document.querySelectorAll('input[type=number]').forEach(el => {
   el.addEventListener('wheel', e => { if (document.activeElement === el) e.preventDefault(); }, { passive:false });
   el.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); });
