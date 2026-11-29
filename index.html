@@ -70,124 +70,46 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   button,h1.display{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   button:focus{outline:none}
-  button:focus-visible,[role="combobox"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button:focus-visible,[role="combobox"]:focus-visible{outline:none}
   html{background:var(--page)}
   body{
     font-family:var(--ui);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
     background:
-      radial-gradient(55% 40% at 15% 32%, rgba(226, 150, 43, 0.18), transparent 70%),
-      radial-gradient(50% 45% at 88% 72%, rgba(95, 125, 104, 0.16), transparent 70%),
-      radial-gradient(60% 40% at 50% 100%, rgba(226, 150, 43, 0.10), transparent 70%),
+      radial-gradient(55% 40% at 15% 32%, rgba(226, 150, 43, 0.14), transparent 70%),
+      radial-gradient(50% 45% at 88% 72%, rgba(95, 125, 104, 0.14), transparent 70%),
       var(--page);
     background-attachment:fixed;
   }
   body.staff{
     background:
-      radial-gradient(60% 40% at 18% 20%, rgba(226, 150, 43, 0.14), transparent 70%),
-      radial-gradient(55% 45% at 85% 80%, rgba(76, 110, 145, 0.12), transparent 70%),
+      radial-gradient(60% 40% at 18% 20%, rgba(226, 150, 43, 0.10), transparent 70%),
+      radial-gradient(55% 45% at 85% 80%, rgba(76, 110, 145, 0.10), transparent 70%),
       var(--page);
     background-attachment:fixed;
   }
 
-  /* ---------- Hero with Music & Acoustic Stage Effects ---------- */
+  /* ---------- Clean, Simple Hero ---------- */
   header{
-    position:relative;overflow:hidden;
-    color:var(--hero-ink);padding:64px 24px 104px;text-align:center;
+    color:var(--hero-ink);padding:54px 22px 72px;text-align:center;
     background:
-      radial-gradient(60% 90% at 50% -10%, rgba(226,150,43,.38), transparent 68%),
-      radial-gradient(45% 70% at 12% 20%, rgba(126,156,134,.22), transparent 70%),
-      radial-gradient(50% 75% at 88% 85%, rgba(194,65,59,.24), transparent 72%),
-      linear-gradient(180deg, #0D0E17 0%, #151726 60%, #191B2C 100%);
+      radial-gradient(70% 70% at 50% 8%, rgba(226,150,43,.22), rgba(226,150,43,0) 72%),
+      var(--hero);
   }
-  .hero-bg{
-    position:absolute;inset:0;pointer-events:none;overflow:hidden;
-  }
-  /* Soft pulsing stage spotlight beams */
-  .hero-glow{
-    position:absolute;left:50%;top:-30%;width:540px;height:360px;
-    transform:translateX(-50%);border-radius:50%;
-    background:radial-gradient(circle, rgba(226,150,43,.28) 0%, rgba(226,150,43,0) 70%);
-    filter:blur(28px);
-    animation:stageGlow 6s ease-in-out infinite alternate;
-  }
-  @keyframes stageGlow{
-    0%{opacity:.7;transform:translateX(-50%) scale(.94)}
-    100%{opacity:1;transform:translateX(-50%) scale(1.08)}
-  }
-  /* Multi-string harmonic wave ribbons across the hero */
-  .hero-waves{
-    position:absolute;left:-5%;right:-5%;bottom:10px;width:110%;height:145px;
-    opacity:.55;
-  }
-  .hero-waves path{fill:none;stroke-linecap:round}
-  .hero-waves .w1{stroke:url(#wg1);stroke-width:2.2;animation:waveFloat 7s ease-in-out infinite alternate}
-  .hero-waves .w2{stroke:url(#wg2);stroke-width:1.6;opacity:.75;animation:waveFloat 9s ease-in-out infinite alternate-reverse}
-  .hero-waves .w3{stroke:rgba(255,255,255,.22);stroke-width:1.1;stroke-dasharray:4 6}
-  @keyframes waveFloat{
-    0%{transform:translateY(-4px)}
-    100%{transform:translateY(5px)}
-  }
-  /* Animated equalizer spectrum bars along the lower stage edge */
-  .hero-eq{
-    position:absolute;left:50%;bottom:0;transform:translateX(-50%);
-    width:min(520px,92%);height:58px;
-    display:flex;align-items:flex-end;justify-content:center;gap:5px;
-    opacity:.28;
-    mask-image:linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
-    -webkit-mask-image:linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
-  }
-  .hero-eq i{
-    display:block;flex:1;max-width:6px;border-radius:4px 4px 0 0;
-    background:linear-gradient(to top, rgba(226,150,43,.2), #E2962B 70%, #FFD485 100%);
-    transform-origin:bottom;
-    animation:eqPulse 1.6s ease-in-out infinite alternate;
-  }
-  .hero-eq i:nth-child(odd){animation-duration:1.25s}
-  .hero-eq i:nth-child(3n){animation-duration:1.95s}
-  .hero-eq i:nth-child(4n){animation-duration:1.45s}
-  .hero-eq i:nth-child(5n){animation-duration:2.2s}
-  @keyframes eqPulse{
-    0%{transform:scaleY(.22)}
-    100%{transform:scaleY(1)}
-  }
-  /* Floating musical notes & acoustic icons */
-  .hero-notes{position:absolute;inset:0}
-  .hero-notes svg{
-    position:absolute;fill:none;stroke:rgba(255,212,133,.32);stroke-width:1.6;
-    stroke-linecap:round;stroke-linejoin:round;
-    filter:drop-shadow(0 4px 12px rgba(226,150,43,.25));
-    animation:noteDrift 8s ease-in-out infinite alternate;
-  }
-  .hero-notes .n1{left:8%;top:22%;width:28px;height:28px;animation-duration:7s}
-  .hero-notes .n2{right:10%;top:18%;width:32px;height:32px;animation-duration:9s;animation-delay:-2s}
-  .hero-notes .n3{left:16%;bottom:26%;width:22px;height:22px;opacity:.65;animation-duration:6.5s;animation-delay:-4s}
-  .hero-notes .n4{right:17%;bottom:28%;width:26px;height:26px;opacity:.7;animation-duration:8.5s;animation-delay:-1.5s}
-  @keyframes noteDrift{
-    0%{transform:translateY(4px) rotate(-6deg)}
-    100%{transform:translateY(-8px) rotate(6deg)}
-  }
-  header > *:not(.hero-bg){position:relative;z-index:2}
-  .brandmark{
-    display:inline-block;
-    font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:#FFD485;
-  }
+  .brandmark{font-size:.82rem;font-weight:500;color:var(--hero-ink-2)}
   h1.display{
-    font-family:var(--display);font-weight:500;font-size:clamp(2.55rem,11vw,3.65rem);
-    line-height:1.02;letter-spacing:-.025em;color:var(--hero-ink);-webkit-text-fill-color:var(--hero-ink);
-    margin:16px 0 0;cursor:pointer;
-    text-shadow:0 8px 28px rgba(0,0,0,.45);
+    font-family:var(--display);font-weight:500;font-size:clamp(2.5rem,11vw,3.5rem);
+    line-height:1.04;letter-spacing:-.025em;color:var(--hero-ink);-webkit-text-fill-color:var(--hero-ink);
+    margin:12px 0 0;cursor:pointer;
   }
-  .joy{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.4rem;color:#FFD485;line-height:1.2;margin-top:8px}
-  .hero-sub{font-size:.96rem;line-height:1.6;color:var(--hero-ink-2);max-width:36ch;margin:14px auto 0}
-  .hero-verse{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,212,133,.65);margin-top:14px}
-  body.staff header{padding:30px 22px 24px;background:transparent}
-  body.staff header .hero-bg{display:none}
+  .joy{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.45rem;color:#FFD485;line-height:1.15;margin-top:8px}
+  .hero-sub{font-size:.96rem;line-height:1.55;color:var(--hero-ink-2);max-width:34ch;margin:16px auto 0}
+  .hero-verse{font-size:.74rem;font-weight:500;color:rgba(183,181,194,.72);margin-top:12px}
+  body.staff header{padding:34px 22px 26px;background:transparent}
   body.staff h1.display{font-size:1.6rem;letter-spacing:-.01em}
   body.staff .brandmark,body.staff .joy,body.staff .hero-sub,body.staff .hero-verse{display:none}
 
   .wrap{max-width:520px;margin:0 auto;padding:0 18px 90px}
-  .lift{margin-top:-58px;position:relative;z-index:2}
+  .lift{margin-top:-44px;position:relative;z-index:2}
   body.staff .lift{margin-top:0;padding-top:4px}
 
   /* ---------- Simple Glass Cards ---------- */
@@ -205,18 +127,18 @@
   .card .sub{color:var(--ink-2);font-size:.89rem;line-height:1.6}
   .card .sub b{color:var(--ink);font-weight:600}
 
-  /* ---------- Fields ---------- */
+  /* ---------- Fields (no gold outlines) ---------- */
   label{display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin:22px 0 8px}
   label .opt{font-weight:400;color:var(--ink-2)}
   input,textarea{
     width:100%;padding:14px 16px;border:1px solid var(--glass-border);border-radius:var(--r-md);
     background:var(--field);color:var(--ink);font-size:1rem;font-family:var(--ui);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-    transition:border-color .15s,background .15s;
+    transition:background .15s,border-color .15s;
   }
   textarea{resize:vertical;line-height:1.6;min-height:120px}
   input::placeholder,textarea::placeholder{color:var(--ink-2);opacity:.75}
-  input:focus,textarea:focus{outline:none;background:var(--field-hi);border-color:var(--accent)}
+  input:focus,textarea:focus{outline:none;background:var(--field-hi);border-color:var(--glass-border)}
   input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
     -webkit-text-fill-color:var(--ink)!important;
     -webkit-box-shadow:0 0 0 1000px var(--surface-solid) inset!important;
@@ -226,7 +148,7 @@
   input[type=number]::-webkit-outer-spin-button,
   input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
 
-  /* ---------- Buttons ---------- */
+  /* ---------- Buttons (no gold outlines) ---------- */
   .btn{
     display:block;width:100%;margin-top:24px;padding:16px;border:0;border-radius:var(--r-btn);
     font-family:var(--ui);font-size:.96rem;font-weight:700;cursor:pointer;
@@ -242,16 +164,16 @@
   .btn.loading{position:relative;color:transparent!important;pointer-events:none}
   .btn.loading::after{content:"";position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:btnspin .6s linear infinite}
   body.staff .btn.loading::after{border-color:rgba(20,21,29,.3);border-top-color:#14151D}
-  .btn.ghost{background:rgba(226,150,43,.14);color:var(--ink);border:1px solid rgba(226,150,43,.35);box-shadow:none}
+  .btn.ghost{background:rgba(226,150,43,.14);color:var(--ink);border:0;box-shadow:none}
   .btn.ghost:hover{background:rgba(226,150,43,.24)}
-  body.staff .btn.ghost{background:rgba(226,150,43,.16);color:#F4F2EE;border:1px solid rgba(226,150,43,.38);box-shadow:none}
-  body.staff .btn.ghost:hover{background:rgba(226,150,43,.26)}
+  body.staff .btn.ghost{background:rgba(226,150,43,.18);color:#F4F2EE;border:0;box-shadow:none}
+  body.staff .btn.ghost:hover{background:rgba(226,150,43,.28)}
   .btn.ghost.loading::after{border-color:rgba(107,106,114,.35);border-top-color:var(--ink)}
   .btn.small{width:auto;display:inline-block;padding:10px 15px;font-size:.8rem;margin-top:0;border-radius:12px}
   @keyframes btnspin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   .linkbtn{display:inline-block;width:auto;margin:16px auto 0;padding:7px 4px;border:0;background:none;color:var(--ink-2);font-family:var(--ui);font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
-  .linkbtn:hover{color:var(--ink);text-decoration-color:var(--accent)}
+  .linkbtn:hover{color:var(--ink)}
   .hint{font-size:.82rem;color:var(--ink-2);margin-top:12px;line-height:1.6}
   .error{color:var(--bad);font-size:.85rem;margin-top:14px;display:none;font-weight:600}
   .divider{height:1px;background:var(--rule);margin:22px 0}
@@ -272,10 +194,10 @@
     width:100%;text-align:left;padding:15px 40px 15px 16px;border:1px solid var(--glass-border);border-radius:var(--r-md);
     background:var(--field);color:var(--ink);font-family:var(--ui);font-size:1rem;font-weight:600;cursor:pointer;
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-    transition:background .15s,border-color .15s,box-shadow .15s;
+    transition:background .15s,border-color .15s;
   }
   .sel-btn:hover{background:var(--field-hi)}
-  .sel.open .sel-btn{background:var(--field-hi);border-color:var(--accent)}
+  .sel.open .sel-btn{background:var(--field-hi);border-color:var(--glass-border)}
   .sel-btn::after{
     content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;
     border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .18s;
@@ -304,7 +226,7 @@
   .copybar .code{font-family:var(--display);font-weight:600;letter-spacing:.08em;color:var(--ink);font-size:1.1rem}
 
   /* ---------- Thanks ---------- */
-  .thanks-mark{width:60px;height:60px;margin:4px auto 18px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px var(--accent-soft)}
+  .thanks-mark{width:60px;height:60px;margin:4px auto 18px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
   .thanks-mark svg{width:27px;height:27px;stroke:#14151D;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
   .thanks-verse{font-family:var(--display);font-style:italic;color:var(--ink-2);font-size:1rem;line-height:1.65;padding:18px 4px 0;text-align:center}
   .thanks-ref{background:var(--field);border:1px solid var(--glass-border);border-radius:var(--r-md);padding:16px;margin-top:18px;text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
@@ -408,46 +330,6 @@
 </div>
 
 <header>
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hero-glow"></div>
-    <svg class="hero-waves" viewBox="0 0 800 160" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#E2962B" stop-opacity="0"/>
-          <stop offset="30%" stop-color="#E2962B" stop-opacity="0.9"/>
-          <stop offset="70%" stop-color="#FFD485" stop-opacity="0.95"/>
-          <stop offset="100%" stop-color="#E2962B" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#FFD485" stop-opacity="0.65"/>
-          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path class="w1" d="M 0 85 C 110 20, 210 145, 320 75 C 430 5, 530 145, 640 78 C 710 35, 760 95, 800 75"/>
-      <path class="w2" d="M 0 100 C 130 150, 240 25, 360 95 C 480 160, 590 30, 700 95 C 750 120, 780 90, 800 95"/>
-      <path class="w3" d="M 0 65 Q 100 115 200 65 T 400 65 T 600 65 T 800 65"/>
-    </svg>
-    <div class="hero-eq">
-      <i style="height:32%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:46%"></i>
-      <i style="height:95%"></i><i style="height:68%"></i><i style="height:38%"></i><i style="height:76%"></i>
-      <i style="height:100%"></i><i style="height:62%"></i><i style="height:44%"></i><i style="height:88%"></i>
-      <i style="height:72%"></i><i style="height:52%"></i><i style="height:92%"></i><i style="height:64%"></i>
-      <i style="height:40%"></i><i style="height:82%"></i><i style="height:96%"></i><i style="height:58%"></i>
-      <i style="height:74%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:34%"></i>
-      <i style="height:54%"></i><i style="height:78%"></i><i style="height:42%"></i><i style="height:28%"></i>
-    </div>
-    <div class="hero-notes">
-      <!-- Beamed Eighth Notes -->
-      <svg class="n1" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      <!-- Studio Condenser Microphone -->
-      <svg class="n2" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
-      <!-- Single Quarter Note -->
-      <svg class="n3" viewBox="0 0 24 24"><path d="M12 18V4l7 3"/><circle cx="9" cy="18" r="3"/></svg>
-      <!-- Sound Wave Pulse Icon -->
-      <svg class="n4" viewBox="0 0 24 24"><path d="M2 12h2m4-7v14m4-10v6m4-11v16m4-9v2"/></svg>
-    </div>
-  </div>
   <div class="brandmark">CCI Stockholm</div>
   <h1 class="display" id="dinner-word">Music Equipment</h1>
   <div class="joy" id="joy-word">Give with Joy.</div>
