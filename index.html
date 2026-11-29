@@ -381,8 +381,8 @@
 <div class="modal" id="exit-modal">
   <div class="modal-card">
     <h2>Leave staff console?</h2>
-    <p class="sub" style="color:var(--ink-2)">You'll go back to the guest giving page.</p>
-    <button class="btn" id="btn-exit-confirm">Exit to guest page</button>
+    <p class="sub" style="color:var(--ink-2)">You'll go back to the giving page.</p>
+    <button class="btn" id="btn-exit-confirm">Exit to giving page</button>
     <div class="center"><button class="linkbtn" id="btn-exit-cancel">Stay in the console</button></div>
   </div>
 </div>
@@ -398,7 +398,7 @@
 
 <div class="modal" id="confirm-receive-modal">
   <div class="modal-card">
-    <h2 id="crm-title">Confirm gift received</h2>
+    <h2 id="crm-title">Confirm contribution received</h2>
     <p class="sub" style="color:var(--ink-2)">If the amount in Swish is different from what the giver entered, correct it here.</p>
     <label for="crm-amt">Amount received (kr)</label>
     <input id="crm-amt" type="number" min="0" inputmode="numeric">
@@ -460,7 +460,7 @@
 
   <div class="banner" id="offline-banner">You're offline. Your record can't be saved until the connection is back.</div>
 
-  <!-- ============ GUEST VIEWS ============ -->
+  <!-- ============ PUBLIC VIEWS ============ -->
 
   <section class="view active" id="view-give">
     <div id="gtab-gift" class="card">
@@ -494,7 +494,7 @@
     <div class="card">
       <h2>Send with Swish</h2>
       <p class="sub">Scan the code below <b>inside your Swish app</b> — the number, amount and reference are already filled in.</p>
-      <div class="notice">The reference in the message field is how we match your gift to your name. Please keep it there.</div>
+      <div class="notice">The reference in the message field is how we match your contribution to your name. Please keep it there.</div>
       <div class="divider"></div>
       <div class="pay-hero">
         <div class="pay-qr" id="swish-qr"></div>
@@ -506,7 +506,7 @@
       <div class="divider"></div>
       <p class="sub">Paying by hand? Send the amount to <b id="pay-num-2">+46 73-943 53 91</b> and write this reference in the message field:</p>
       <div class="copybar"><span class="code" id="pay-ref"></span><button class="btn small ghost" id="btn-copy-ref">Copy</button></div>
-      <button class="btn" id="btn-sent">I have sent my gift</button>
+      <button class="btn" id="btn-sent">I have sent my contribution</button>
       <div class="center"><button class="linkbtn" id="btn-pay-back">Change amount or details</button></div>
     </div>
   </section>
@@ -514,7 +514,7 @@
   <section class="view" id="view-thanks">
     <div class="card center">
       <div class="thanks-mark"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
-      <h2 id="thanks-title" style="margin-bottom:6px">Thank you for your gift</h2>
+      <h2 id="thanks-title" style="margin-bottom:6px">Thank you for giving</h2>
       <p class="sub" id="thanks-line" style="color:var(--ink-2)"></p>
       <div class="thanks-ref">Your reference<b id="thanks-ref"></b></div>
       <p class="thanks-verse">“Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.”</p>
@@ -526,9 +526,9 @@
   <section class="view" id="view-lookup">
     <div class="card">
       <h2>Check your record</h2>
-      <p class="sub">Enter the reference we gave you — it starts with <b>GIFT-</b>.</p>
+      <p class="sub">Enter the reference we gave you — it starts with <b>REF-</b>.</p>
       <label for="lu-ref">Reference</label>
-      <input id="lu-ref" placeholder="GIFT-XXXXXX" style="text-transform:uppercase">
+      <input id="lu-ref" placeholder="REF-XXXXXX" style="text-transform:uppercase">
       <p class="error" id="lu-error"></p>
       <button class="btn" id="btn-lookup">Look up</button>
       <div id="lu-result" style="margin-top:14px"></div>
@@ -563,11 +563,11 @@
 
     <div id="atab-live">
       <div class="queuehead">
-        Open your <b>Swish app</b> beside this list. Every gift's message field carries a <b>GIFT-</b> reference — match it against your Swish history, then tap <b>Received</b> here. If the amount in Swish is different, you can correct it when confirming.
+        Open your <b>Swish app</b> beside this list. Every message field carries a reference code — match it against your Swish history, then tap <b>Mark received</b> here. If the amount in Swish is different, you can correct it when confirming.
       </div>
       <div class="filterbar" id="filter-bar">
         <button data-f="unreceived" class="active">Awaiting <span id="f-count-un"></span></button>
-        <button data-f="claimed">Guest confirmed <span id="f-count-cl"></span></button>
+        <button data-f="claimed">Confirmed by giver <span id="f-count-cl"></span></button>
         <button data-f="received">Received <span id="f-count-rec"></span></button>
         <button data-f="all">All</button>
       </div>
@@ -588,7 +588,7 @@
       </div>
       <div class="stats-mini">
         <div class="stat"><div class="n" id="st-count">0</div><div class="l">Givers</div></div>
-        <div class="stat"><div class="n" id="st-avg">0 kr</div><div class="l">Avg gift</div></div>
+        <div class="stat"><div class="n" id="st-avg">0 kr</div><div class="l">Average</div></div>
         <div class="stat"><div class="n" id="st-largest">0 kr</div><div class="l">Largest</div></div>
       </div>
       <div class="card" style="padding:15px 16px;margin-bottom:12px">
@@ -597,7 +597,7 @@
       </div>
       <div class="card" style="padding:15px 16px">
         <h2 style="margin-bottom:4px">By equipment</h2>
-        <p class="sub">Received so far against each goal. Pending gifts shown in brackets.</p>
+        <p class="sub">Received so far against each goal. Pending contributions shown in brackets.</p>
         <div id="need-totals" style="margin-top:12px"></div>
       </div>
     </div>
@@ -619,7 +619,7 @@
         <label for="a-contact">Phone or email <span class="opt">(optional)</span></label>
         <input id="a-contact" placeholder="For a thank-you">
         <p class="error" id="a-error"></p>
-        <button class="btn" id="btn-add-gift">Record gift</button>
+        <button class="btn" id="btn-add-gift">Record contribution</button>
       </div>
 
       <div class="card">
@@ -767,7 +767,7 @@ async function sha256Hex(s){
 /* ---------- online / offline banner ---------- */
 function paintOnline(){
   const b = $('offline-banner');
-  if(!navigator.onLine){ b.textContent='You appear to be offline. Your gift can\'t be recorded until the connection is back.'; b.style.display='block'; }
+  if(!navigator.onLine){ b.textContent='You appear to be offline. Your contribution can\'t be recorded until the connection is back.'; b.style.display='block'; }
   else b.style.display='none';
 }
 window.addEventListener('online', paintOnline);
@@ -775,7 +775,7 @@ window.addEventListener('offline', paintOnline);
 
 /* ---------- view switching ---------- */
 
-const GUEST_VIEWS = ['give','pay','thanks','lookup'];
+const PUBLIC_VIEWS = ['give','pay','thanks','lookup'];
 const STAFF_VIEWS = ['admin-login','admin'];
 
 function show(v){
@@ -785,7 +785,7 @@ function show(v){
   window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' });
 }
 
-/* Triple-tap the DINNER word ('Give') to open staff login. Same pattern as V3. */
+/* Triple-tap the title to open staff login. */
 let taps = 0, tapTimer = null;
 function countTap(){
   taps++;
@@ -847,7 +847,7 @@ function needProgress(n){
   return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
 }
 
-/* Guest picker: renders a dropdown with only the active options configured by staff. */
+/* Giver picker: renders a dropdown with only the active options configured by staff. */
 function renderNeedPicker(){
   const host = $('needs-list'); if (!host) return;
   const active = needs.filter(n => n.active);
@@ -897,7 +897,7 @@ $('g-amount').addEventListener('input', () => {
 
 /* ---------- custom dropdown ----------
    Browser-native <select> popups are rendered by the OS and can't be themed,
-   so sizes and quantities use this instead. It's a button plus a styled menu,
+   so dropdown menus use this instead. It's a button plus a styled menu,
    closed on outside click or Escape, with arrow-key navigation. */
 
 let openSelect = null;   // only one menu open at a time
@@ -1005,10 +1005,10 @@ $('btn-give').onclick = async () => {
 
   const b = $('btn-give'); b.disabled = true; b.classList.add('loading');
   try {
-    const gift = await api('pledge', { kind:'gift', name, contact, amount, needId: selectedNeed });
-    if (!gift.item) gift.item = needName(selectedNeed);
-    currentGift = gift;
-    buildPay(gift);
+    const rec = await api('pledge', { kind:'gift', name, contact, amount, needId: selectedNeed });
+    if (!rec.item) rec.item = needName(selectedNeed);
+    currentGift = rec;
+    buildPay(rec);
     show('pay');
   } catch (e) {
     err.textContent = e.message || 'Could not save that. Please try again.';
@@ -1020,15 +1020,15 @@ $('btn-give').onclick = async () => {
 
 /* ---------- pay screen ---------- */
 
-function buildPay(gift){
+function buildPay(rec){
   const pn = $('pay-num'); if (pn) pn.textContent = SWISH_DISPLAY;
   const pn2 = $('pay-num-2'); if (pn2) pn2.textContent = SWISH_DISPLAY;
-  $('pay-amount').textContent = fmtKr(gift.amount);
-  $('pay-ref').textContent = gift.id;
+  $('pay-amount').textContent = fmtKr(rec.amount);
+  $('pay-ref').textContent = rec.id;
   const h = $('swish-qr'); h.innerHTML = '';
   /* Swish "commercial" QR string: C<number>;<amount>;<message>;0 */
   new QRCode(h, {
-    text: 'C' + SWISH_NUMBER + ';' + gift.amount + ';' + gift.id + ';0',
+    text: 'C' + SWISH_NUMBER + ';' + rec.amount + ';' + rec.id + ';0',
     width: 190, height: 190,
     colorDark: '#1f2d24', colorLight: '#ffffff',
     correctLevel: QRCode.CorrectLevel.M
@@ -1037,12 +1037,12 @@ function buildPay(gift){
 
 /* Same-phone Swish handoff: try the prefilled app-switch link, then a plain
    open. Personal Swish numbers may ignore prefill — this is best-effort. */
-function openSwish(gift){
+function openSwish(rec){
   const payload = {
     version: 1,
     payee:  { value: SWISH_NUMBER },
-    amount: { value: Number(gift.amount) },
-    message:{ value: gift.id, editable: false }
+    amount: { value: Number(rec.amount) },
+    message:{ value: rec.id, editable: false }
   };
   const prefill = 'swish://payment?data=' + encodeURIComponent(JSON.stringify(payload));
   let switched = false;
@@ -1077,8 +1077,8 @@ $('btn-sent').onclick = async () => {
     const saved = LS.get('myGifts', []);
     saved.unshift({ id: currentGift.id, kind: currentGift.kind, name: currentGift.name, amount: currentGift.amount, at: Date.now() });
     LS.set('myGifts', saved.slice(0, 5));
-    $('thanks-title').textContent = 'Thank you for your gift';
-    $('thanks-line').textContent  = 'Your gift of ' + fmtKr(currentGift.amount) + ' towards ' +
+    $('thanks-title').textContent = 'Thank you for giving';
+    $('thanks-line').textContent  = 'Your contribution of ' + fmtKr(currentGift.amount) + ' towards ' +
       (currentGift.item ? currentGift.item : 'Music Equipment') + ' is recorded.';
     $('thanks-ref').textContent = currentGift.id;
     show('thanks');
@@ -1103,8 +1103,7 @@ $('btn-give-again').onclick = () => {
 
 $('btn-check-later').onclick = () => {
   if (!currentGift) { toast('No record to save'); return; }
-  const label = 'gift';
-  const text = 'CCI Music Equipment ' + label + ' reference: ' + currentGift.id + ' (' + fmtKr(currentGift.amount) + ')';
+  const text = 'CCI Music Equipment reference: ' + currentGift.id + ' (' + fmtKr(currentGift.amount) + ')';
   try {
     if (navigator.share) navigator.share({ text: text }).catch(()=>{});
     else { navigator.clipboard.writeText(currentGift.id); toast('Reference copied'); }
@@ -1123,8 +1122,8 @@ $('btn-lookup-back').onclick = () => show('give');
 $('btn-lookup').onclick = async () => {
   const ref = $('lu-ref').value.trim().toUpperCase();
   const err = $('lu-error'); err.style.display = 'none';
-  if (!/^GIFT-[A-Z0-9]{4,}$/.test(ref)) {
-    err.textContent = 'That doesn\u2019t look like a reference. It starts with GIFT-.';
+  if (!/^(REF|GIFT|MEC)-[A-Z0-9]{4,}$/.test(ref)) {
+    err.textContent = 'That doesn\u2019t look like a valid reference code.';
     err.style.display = 'block'; return;
   }
   const b = $('btn-lookup'); b.disabled = true; b.classList.add('loading');
@@ -1214,7 +1213,6 @@ async function loadGifts(){
   if (!pinHash) return;
   try {
     const res = await api('staffList', { pin: pinHash });
-    /* Backend returns {gifts, needs}. */
     allGifts = (res && res.gifts) || [];
     if (res && Array.isArray(res.needs) && res.needs.length) {
       needs = res.needs;
@@ -1252,7 +1250,7 @@ function updateLiveCount(){
   const el = $('live-count');
   if (pending > 0) { el.style.display = 'inline-block'; el.textContent = pending; }
   else el.style.display = 'none';
-  /* Filter chip counts */
+  /* Filter counts */
   $('f-count-un').textContent  = '(' + allGifts.filter(g => g.status !== 'received').length + ')';
   $('f-count-cl').textContent  = '(' + allGifts.filter(g => g.status === 'claimed').length + ')';
   $('f-count-rec').textContent = '(' + allGifts.filter(g => g.status === 'received').length + ')';
@@ -1291,7 +1289,7 @@ function renderLive(){
 
   const host = $('live-list');
   if (!list.length) {
-    host.innerHTML = '<p class="hint center">No gifts to show for this filter.</p>';
+    host.innerHTML = '<p class="hint center">No records to show for this filter.</p>';
     return;
   }
   host.innerHTML = list.map(giftRowHTML).join('');
@@ -1305,7 +1303,7 @@ function giftRowHTML(g){
   const cls = g.status === 'received' ? 'received' : g.status === 'claimed' ? 'claimed' : 'pending';
   const statusText = g.status === 'received' ? 'Received' : g.status === 'claimed' ? 'Confirmed by giver' : 'Pending';
   const displayAmt = g.status === 'received' ? g.received : g.amount;
-  const amtNote = (g.status === 'received' && g.received !== g.amount) ? ' <span class="g-meta" style="margin:0">(pledged ' + fmtKr(g.amount) + ')</span>' : '';
+  const amtNote = (g.status === 'received' && g.received !== g.amount) ? ' <span class="g-meta" style="margin:0">(entered ' + fmtKr(g.amount) + ')</span>' : '';
   const kindFlag = '<span class="kindflag item">' + esc(itemLabel(g)) + '</span>';
   const contactBit = g.contact ? ', ' + esc(g.contact) : '';
   const timeBit = g.status === 'received' ? 'Received ' + timeAgo(g.receivedAt)
@@ -1361,7 +1359,7 @@ async function giftAction(id, act){
     const g = allGifts.find(x => x.id === id);
     if (!g) return;
     currentReceiveId = id;
-    $('crm-title').textContent = 'Confirm gift from ' + g.name;
+    $('crm-title').textContent = 'Confirm contribution from ' + g.name;
     $('crm-amt').value = g.amount;
     $('confirm-receive-modal').classList.add('open');
     setTimeout(() => $('crm-amt').select(), 50);
@@ -1436,12 +1434,12 @@ function renderStats(){
     '<div class="need-admin' + (r.off ? ' off' : '') + '"><div class="na-top"><b>' + esc(r.name) + '</b><span>' +
       fmtKr(r.recv) + (r.goal ? ' of ' + fmtKr(r.goal) : '') + (r.pend ? ' <span class="hint">(+' + fmtKr(r.pend) + ')</span>' : '') +
     '</span></div>' + (r.goal ? needProgress({ goal:r.goal, raised:r.recv }) : '') + '</div>'
-  ).join('') : '<p class="hint">No gifts yet.</p>';
+  ).join('') : '<p class="hint">No contributions yet.</p>';
 }
 
 /* ---------- setup: walk-up add ---------- */
 
-/* Add-by-hand: pick which need the cash gift is for. */
+/* Add-by-hand: pick which need the cash contribution is for. */
 function renderAddNeedPicker(){
   const host = $('a-need-host'); if (!host) return;
   const opts = needs.filter(n => n.active).map(n => ({ value:n.id, label:n.name }));
@@ -1472,7 +1470,7 @@ $('btn-add-gift').onclick = async () => {
     ['a-name','a-contact','a-amount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
     renderLive(); updateLiveCount();
     if ($('atab-stats').style.display !== 'none') renderStats();
-    toast('Gift recorded — ' + fmtKr(summaryAmt) + ' from ' + name);
+    toast('Contribution recorded — ' + fmtKr(summaryAmt) + ' from ' + name);
   } catch (e) {
     err.textContent = e.message || 'Could not save.';
     err.style.display = 'block';
@@ -1489,7 +1487,7 @@ function renderNeedsAdmin(){
   host.innerHTML = active.length
     ? '<p class="hint" style="margin:0 0 8px">Dropdown options shown to givers:</p><div class="tagrow">' +
         active.map(n => '<span class="tag">' + esc(n.name) + ' <em>' + fmtKr(n.raised) + '</em></span>').join('') + '</div>'
-    : '<p class="hint">No giving options yet — guests can\u2019t give until you add at least one.</p>';
+    : '<p class="hint">No giving options yet — people can\u2019t give until you add at least one.</p>';
 }
 
 $('btn-save-needs').onclick = async () => {

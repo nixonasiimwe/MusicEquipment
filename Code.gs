@@ -370,7 +370,7 @@ function route_(req) {
         const ids = last > 1
           ? sh.getRange(2, 1, last - 1, 1).getValues().map(function(r){ return String(r[0]); })
           : [];
-        const prefix = 'GIFT';
+        const prefix = 'REF';
         const id = newId_(prefix, ids);
         const now = new Date().toISOString();
         const isStaff = req.by === 'staff';
@@ -382,7 +382,7 @@ function route_(req) {
           createdAt: now,
           claimedAt: '',
           receivedAt: (isStaff && req.status === 'received') ? now : '',
-          by: isStaff ? 'staff' : 'guest',
+          by: isStaff ? 'staff' : 'giver',
           note: ''
         };
         if (row.status === 'received') row.received = amount;
