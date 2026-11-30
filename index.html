@@ -366,7 +366,7 @@
 
       <p class="error" id="give-error"></p>
       <button class="btn" id="btn-give">Continue to Swish</button>
-      <p class="hint center">The Swish number and your unique reference will be filled in for you on the next screen.</p>
+      <p class="hint center">The Swish number and your chosen item will be filled in for you on the next screen.</p>
     </div>
 
     <div class="center"><button class="linkbtn" id="btn-open-lookup">Already gave? Check your record</button></div>
@@ -375,18 +375,18 @@
   <section class="view" id="view-pay">
     <div class="card">
       <h2>Send with Swish</h2>
-      <p class="sub">Scan the code below <b>inside your Swish app</b> — the number, amount and reference are already filled in.</p>
-      <div class="notice">The reference in the message field is how we match your contribution to your name. Please keep it there.</div>
+      <p class="sub">Scan the code below <b>inside your Swish app</b> — the number, amount and message are already filled in.</p>
+      <div class="notice">The selected item in the message field helps us know what you are giving towards.</div>
       <div class="divider"></div>
       <div class="pay-hero">
         <div class="pay-qr" id="swish-qr"></div>
         <div class="pay-amt" id="pay-amount"></div>
-        <div class="pay-num" id="pay-num">+46 73-943 53 91</div>
+        <div class="pay-num" id="pay-num">123-003 85 21</div>
         <div class="pay-lbl">CCI Stockholm</div>
       </div>
       <button class="btn ghost" id="btn-open-swish" style="margin-top:18px">Open Swish with details filled in</button>
       <div class="divider"></div>
-      <p class="sub">Paying by hand? Send the amount to <b id="pay-num-2">+46 73-943 53 91</b> and write this reference in the message field:</p>
+      <p class="sub">Paying by hand? Send the amount to <b id="pay-num-2">123-003 85 21</b> and write this in the message field:</p>
       <div class="copybar"><span class="code" id="pay-ref"></span><button class="btn small ghost" id="btn-copy-ref">Copy</button></div>
       <button class="btn" id="btn-sent">I have sent my contribution</button>
       <div class="center"><button class="linkbtn" id="btn-pay-back">Change amount or details</button></div>
@@ -445,7 +445,7 @@
 
     <div id="atab-live">
       <div class="queuehead">
-        Open your <b>Swish app</b> beside this list. Every message field carries a reference code — match it against your Swish history, then tap <b>Mark received</b> here. If the amount in Swish is different, you can correct it when confirming.
+        Open your <b>Swish app (123-003 85 21)</b> beside this list. Match each giver's name, amount and selected item against your Swish history, then tap <b>Mark received</b> here. If the amount in Swish is different, you can correct it when confirming.
       </div>
       <div class="filterbar" id="filter-bar">
         <button data-f="unreceived" class="active">Awaiting <span id="f-count-un"></span></button>
@@ -544,8 +544,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxMWP27V52m8jwU44Hf7AiZ
 
 /* Swish payee. Stored digits-only (Swish wants it without + or spaces);
    SWISH_DISPLAY is the human-readable form shown on screen. */
-const SWISH_NUMBER  = '46739435391';
-const SWISH_DISPLAY = '+46 73-943 53 91';
+const SWISH_NUMBER  = '1230038521';
+const SWISH_DISPLAY = '123-003 85 21';
 const SALT = 'cci-musicequipment-giving-2026:';
 const $ = id => document.getElementById(id);
 
@@ -902,15 +902,21 @@ $('btn-give').onclick = async () => {
 
 /* ---------- pay screen ---------- */
 
+function swishMessage(rec){
+  const m = String((rec && rec.item) || 'Microphones').trim();
+  return (m || 'Microphones').replace(/;/g, ' ').slice(0, 50);
+}
+
 function buildPay(rec){
+  const msg = swishMessage(rec);
   const pn = $('pay-num'); if (pn) pn.textContent = SWISH_DISPLAY;
   const pn2 = $('pay-num-2'); if (pn2) pn2.textContent = SWISH_DISPLAY;
   $('pay-amount').textContent = fmtKr(rec.amount);
-  $('pay-ref').textContent = rec.id;
+  $('pay-ref').textContent = msg;
   const h = $('swish-qr'); h.innerHTML = '';
   /* Swish "commercial" QR string: C<number>;<amount>;<message>;0 */
   new QRCode(h, {
-    text: 'C' + SWISH_NUMBER + ';' + rec.amount + ';' + rec.id + ';0',
+    text: 'C' + SWISH_NUMBER + ';' + rec.amount + ';' + msg + ';0',
     width: 190, height: 190,
     colorDark: '#1f2d24', colorLight: '#ffffff',
     correctLevel: QRCode.CorrectLevel.M
@@ -918,13 +924,14 @@ function buildPay(rec){
 }
 
 /* Same-phone Swish handoff: try the prefilled app-switch link, then a plain
-   open. Personal Swish numbers may ignore prefill — this is best-effort. */
+   open. */
 function openSwish(rec){
+  const msg = swishMessage(rec);
   const payload = {
     version: 1,
     payee:  { value: SWISH_NUMBER },
     amount: { value: Number(rec.amount) },
-    message:{ value: rec.id, editable: false }
+    message:{ value: msg, editable: true }
   };
   const prefill = 'swish://payment?data=' + encodeURIComponent(JSON.stringify(payload));
   let switched = false;
@@ -938,7 +945,7 @@ function openSwish(rec){
     window.location.href = 'swish://';
     setTimeout(() => {
       document.removeEventListener('visibilitychange', onHide);
-      if (!document.hidden) toast('If Swish didn\u2019t open filled in, scan the code above or copy the reference');
+      if (!document.hidden) toast('If Swish didn\u2019t open filled in, scan the code above or copy the message');
     }, 700);
   }, 600);
 }
@@ -946,8 +953,9 @@ function openSwish(rec){
 $('btn-open-swish').onclick = () => { if (currentGift) openSwish(currentGift); };
 $('btn-copy-ref').onclick = async () => {
   if (!currentGift) return;
-  try { await navigator.clipboard.writeText(currentGift.id); toast('Reference copied'); }
-  catch (e) { toast('Please type ' + currentGift.id); }
+  const msg = swishMessage(currentGift);
+  try { await navigator.clipboard.writeText(msg); toast('Message copied'); }
+  catch (e) { toast('Please type ' + msg); }
 };
 
 $('btn-sent').onclick = async () => {
